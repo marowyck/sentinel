@@ -74,13 +74,13 @@ function View({ repository, analysis }: { repository: Repository; analysis: Anal
 function Scanner({ tool }: { tool: ToolRun }) {
   const ran = tool.status === "completed";
   return (
-    <div className="bg-panel p-4">
+    <div className="flex flex-col bg-panel p-4">
       <p className="flex justify-between gap-3">
         <span className="font-medium">{tool.tool}</span>
         <span className="narrow text-xs text-muted">{tool.version}</span>
       </p>
       <p className="mt-1 text-xs text-muted">{COVERS[tool.tool]}</p>
-      <p className="dot mt-3 text-3xl leading-none">{ran ? tool.findings : "--"}</p>
+      <p className="dot mt-auto pt-3 text-3xl leading-none">{ran ? tool.findings : "--"}</p>
       <p className="mt-2 text-xs">{ran ? "matches" : `Did not run: ${tool.reason || tool.status}`}</p>
     </div>
   );

@@ -9,7 +9,7 @@ import { Loading } from "../ui/panel";
 
 const NODE = { width: 190, height: 46 };
 /** Embedded graphs stay readable and may start cropped. */
-const FIT = { full: { padding: 0.12, maxZoom: 1.2 }, embedded: { padding: 0.04, minZoom: 0.8 } };
+const FIT = { full: { padding: "32px", maxZoom: 1.2 }, embedded: { padding: "12px", minZoom: 0.8 } } as const;
 type FlowNode = Node<ViewNode, "module">;
 
 const nodeTypes = { module: ModuleNode };
@@ -51,6 +51,7 @@ export async function layout(view: View): Promise<{ nodes: FlowNode[]; edges: Ed
     nodes: (result.children ?? []).map((n) => ({
       id: n.id,
       type: "module",
+      ...NODE, // known sizes, so the first fit does not wait for a measurement
       position: { x: n.x ?? 0, y: n.y ?? 0 },
       data: data.get(n.id)!,
       ariaLabel: `${n.id}${data.get(n.id)!.inCycle ? ", in a cycle" : ""}`,

@@ -38,7 +38,9 @@ function View({ repository, analysis }: { repository: Repository; analysis: Anal
   if (files.error) return <Failure message={files.error.message} onRetry={() => files.mutate()} />;
   if (!files.data) return <Loading />;
   const { summary, thresholds } = analysis;
+  // Tests are left out, as in the totals above.
   const functions = files.data
+    .filter((file) => !file.test)
     .flatMap((file) => file.functions.map((f) => ({ ...f, path: file.path })))
     .sort((a, b) => b.cognitive - a.cognitive);
 

@@ -55,7 +55,7 @@ export function FindingsTable({
             <Td className="min-w-72">
               <Link href={`/findings/${finding.id}`} className="font-medium underline-offset-4 hover:underline">
                 {finding.title}
-                {finding.symbol && <span className="font-normal text-muted"> {finding.symbol}</span>}
+                {finding.symbol && <span className="font-normal text-muted"> {finding.symbol.replaceAll("|", ", ")}</span>}
               </Link>
               <p className="break-all text-muted">{location(finding)}</p>
             </Td>
