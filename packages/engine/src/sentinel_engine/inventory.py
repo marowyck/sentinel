@@ -85,9 +85,13 @@ def is_test(path: str) -> bool:
     return TEST_PATTERN.search(path) is not None
 
 
+def excluded(config: Config) -> pathspec.PathSpec:
+    return pathspec.PathSpec.from_lines("gitignore", config.exclude)
+
+
 def take(root: Path, config: Config) -> Inventory:
     inventory = Inventory()
-    ignored = pathspec.PathSpec.from_lines("gitignore", config.exclude)
+    ignored = excluded(config)
     sizes: Counter[str] = Counter()
     for path in _walk(root):
         relative = path.relative_to(root).as_posix()

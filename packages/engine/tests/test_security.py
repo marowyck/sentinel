@@ -3,6 +3,7 @@
 import json
 
 from sentinel_engine import pipeline, score, security
+from sentinel_engine.config import Config
 from sentinel_engine.model import Category, Finding, Origin, Severity
 from sentinel_engine.security import osv
 from sentinel_engine.security.runner import ToolRun
@@ -128,3 +129,17 @@ def test_suppressed_findings_do_not_affect_the_score(scan):
     again = scan(files, suppressed=[f["fingerprint"] for f in first["findings"]])
     assert again["score"]["value"] > first["score"]["value"]
     assert len(again["findings"]) == len(first["findings"])
+
+
+def test_excluded_paths_have_no_scanner_findings(tmp_path, monkeypatch):
+    found = []
+    for name in ("app/a.py", "legacy/b.py"):
+        (tmp_path / name).parent.mkdir()
+        (tmp_path / name).write_text("x = 1\n")
+        found.append(finding())
+        found[-1].path, found[-1].source = name, "semgrep"
+    run = ToolRun("semgrep", "completed", findings=found)
+    monkeypatch.setattr(security, "scan", lambda root, enabled: [run])
+    result = pipeline.analyse(tmp_path, Config(exclude=["legacy/**"]))
+    assert {f["path"] for f in result["findings"] if f["source"] == "semgrep"} == {"app/a.py"}
+    assert result["tools"][0]["findings"] == 1

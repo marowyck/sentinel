@@ -60,6 +60,9 @@ def analyse(
         findings.extend(broken)
     progress("security", 75)
     tools = security.scan(root, options.security)
+    ignored = inventory.excluded(config)
+    for tool in tools:
+        tool.findings = [f for f in tool.findings if not ignored.match_file(f.path)]
     disabled = config.disabled_rules
     findings.extend(f for t in tools for f in t.findings if f.rule_id not in disabled)
     progress("scoring", 95)
