@@ -59,11 +59,12 @@ export function buildView(graph: Graph, filter: GraphFilter): View {
 }
 
 function collect(nodes: GraphNode[], keyOf: (n: GraphNode) => string, mode: GraphFilter["mode"]): ViewNode[] {
+  const tail = (path: string) => path.split("/").slice(-2).join("/");
   const groups = Map.groupBy(nodes, keyOf);
   return [...groups].map(([id, members]) => ({
     id,
-    label: mode === "files" ? id.slice(id.lastIndexOf("/") + 1) : id,
-    detail: mode === "files" ? members[0].directory || "(root)" : `${members.length} ${members.length === 1 ? "file" : "files"}`,
+    label: mode === "files" ? id.slice(id.lastIndexOf("/") + 1) : tail(id),
+    detail: mode === "files" ? tail(members[0].directory) || "(root)" : `${members.length} ${members.length === 1 ? "file" : "files"}`,
     inCycle: members.some((m) => m.in_cycle),
     test: members.every((m) => m.test),
     files: members.length,

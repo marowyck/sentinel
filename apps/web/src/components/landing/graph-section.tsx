@@ -12,31 +12,41 @@ const GraphCanvas = dynamic(() => import("../app/graph-canvas").then((m) => m.Gr
   ssr: false,
   loading: () => <Loading label="Loading the graph" />,
 });
-const { graph } = selfScan;
+const FOLDER = "packages/engine/src/";
+
+/** The engine alone: small enough to read, and the part that everything else depends on. */
+const nodes = selfScan.graph.nodes.filter((n) => n.id.startsWith(FOLDER) && n.fan_in + n.fan_out > 0);
+const inside = new Set(nodes.map((n) => n.id));
+const graph = {
+  ...selfScan.graph,
+  nodes,
+  edges: selfScan.graph.edges.filter((e) => inside.has(e.source) && inside.has(e.target)),
+  cycles: selfScan.graph.cycles.filter((cycle) => cycle.every((id) => inside.has(id))),
+};
 
 export function GraphSection() {
   const [selected, setSelected] = useState<string | null>(null);
   const view = useMemo(
-    () => buildView(graph, { mode: "folders", search: "", tests: false, cyclesOnly: false, kinds: ["static", "type", "lazy"], focus: null }),
+    () => buildView(graph, { mode: "files", search: "", tests: false, cyclesOnly: false, kinds: ["static", "type", "lazy"], focus: null }),
     [],
   );
   const uses = view.edges.filter((e) => e.source === selected);
   const usedBy = view.edges.filter((e) => e.target === selected);
   return (
     <Section id="graph">
-      <Heading text="Folders of this repository and the imports between them. Drag to move around, and select a folder to see what depends on it.">
+      <Heading text="The files of the analysis engine and the imports between them. Drag to move around, and select a file to see what depends on it.">
         See what breaks before you touch it.
       </Heading>
       <div className="mt-14 border">
-        <div className="h-[34rem]">
+        <div className="h-96 sm:h-[36rem]">
           <GraphCanvas view={view} selected={selected} onSelect={setSelected} embedded />
         </div>
         <p aria-live="polite" className="min-h-12 border-t bg-panel px-5 py-3 text-xs">
           {selected
-            ? `${selected} uses ${plural(uses.length, "folder")} and is used by ${formatNumber(usedBy.length)}.`
+            ? `${selected.slice(FOLDER.length)} uses ${plural(uses.length, "file")} and is used by ${formatNumber(usedBy.length)}.`
             : graph.cycles.length === 0
-              ? "No import cycles in this commit."
-              : `${plural(graph.cycles.length, "import cycle")} in this commit, drawn in orange.`}
+              ? "No import cycles in the engine."
+              : `${plural(graph.cycles.length, "import cycle")} in the engine, drawn in orange.`}
         </p>
       </div>
     </Section>

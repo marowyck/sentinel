@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@theme inline {
+/* static: charts use these variables directly, so all of them have to be in the output. */
+@theme static {
   --color-ground: #191a19;
   --color-panel: #1e201e;
   --color-raised: #272a27;

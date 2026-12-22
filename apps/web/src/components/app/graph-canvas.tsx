@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 import { Loading } from "../ui/panel";
 
 const NODE = { width: 190, height: 46 };
+/** Embedded graphs stay readable and may start cropped. */
+const FIT = { full: { padding: 0.12, maxZoom: 1.2 }, embedded: { padding: 0.04, minZoom: 0.8 } };
 type FlowNode = Node<ViewNode, "module">;
 
 const nodeTypes = { module: ModuleNode };
@@ -95,12 +97,12 @@ function Canvas({ view, selected, onSelect, embedded }: GraphCanvasProps) {
     void layout(view).then((next) => {
       if (!current) return;
       setPlaced(next);
-      requestAnimationFrame(() => void fitView({ padding: 0.12 }));
+      requestAnimationFrame(() => void fitView(FIT[embedded ? "embedded" : "full"]));
     });
     return () => {
       current = false;
     };
-  }, [view, fitView]);
+  }, [view, fitView, embedded]);
 
   if (!placed) return <Loading label="Arranging the graph" />;
   return (
@@ -123,6 +125,7 @@ function Canvas({ view, selected, onSelect, embedded }: GraphCanvasProps) {
       minZoom={0.05}
       maxZoom={2}
       fitView
+      fitViewOptions={FIT[embedded ? "embedded" : "full"]}
       onlyRenderVisibleElements={view.nodes.length > 150}
     >
       <Background color="var(--color-line)" gap={24} size={1} />

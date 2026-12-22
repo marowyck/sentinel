@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Loaded by Node before the server, so it cannot be a module.
+    "forwarded.cjs",
+    // Vendored from React Bits and kept as published.
+    "src/components/reactbits/**",
   ]),
 ]);
 

@@ -19,7 +19,7 @@ export function Examples() {
         It does not spare its own code.
       </Heading>
       {finding && (
-        <div className="mt-14 grid border lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] border lg:grid-cols-[22rem_minmax(0,1fr)]">
           <ul className="divide-y border-b lg:border-b-0 lg:border-r">
             {examples.map((item, i) => (
               <li key={item.rule_id}>

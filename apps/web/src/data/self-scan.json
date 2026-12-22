@@ -1,1 +1,5664 @@
-{}
+{
+ "commit": "93620f3b76553dc7f1ca33153cb8bee3a3cdf692",
+ "date": "2026-12-22T17:22:49-03:00",
+ "engine_version": "0.1.0",
+ "examples": [
+  {
+   "end_line": 219,
+   "lines": [
+    "function Findings() {",
+    "  const { repository } = useRepository();",
+    "  const params = useSearchParams();",
+    "  const router = useRouter();",
+    "  const [selected, setSelected] = useState<Set<string>>(new Set());",
+    "  const [editing, setEditing] = useState(false);",
+    "  const read = (name: string) => params.get(name) ?? \"\";",
+    "  // Open work first. \"all\" is explicit, so the address always says what is shown.",
+    "  const status = read(\"status\") || \"open\";",
+    "  const page = Math.max(1, Number(read(\"page\")) || 1);",
+    "",
+    "  const search = query({",
+    "    repository_id: repository?.id,",
+    "    severity: read(\"severity\"),"
+   ],
+   "message": "`Findings` has a cyclomatic complexity of 24; the limit is 10.",
+   "origin": "deterministic",
+   "path": "apps/web/src/components/app/findings.tsx",
+   "recommendation": "Split the function by responsibility, or replace branches with data.",
+   "rule_id": "SNT-CX001",
+   "severity": "high",
+   "start_line": 34,
+   "symbol": "Findings",
+   "title": "High cyclomatic complexity"
+  },
+  {
+   "end_line": 219,
+   "lines": [
+    "function Findings() {",
+    "  const { repository } = useRepository();",
+    "  const params = useSearchParams();",
+    "  const router = useRouter();",
+    "  const [selected, setSelected] = useState<Set<string>>(new Set());",
+    "  const [editing, setEditing] = useState(false);",
+    "  const read = (name: string) => params.get(name) ?? \"\";",
+    "  // Open work first. \"all\" is explicit, so the address always says what is shown.",
+    "  const status = read(\"status\") || \"open\";",
+    "  const page = Math.max(1, Number(read(\"page\")) || 1);",
+    "",
+    "  const search = query({",
+    "    repository_id: repository?.id,",
+    "    severity: read(\"severity\"),"
+   ],
+   "message": "`Findings` has a cognitive complexity of 42; the limit is 15.",
+   "origin": "deterministic",
+   "path": "apps/web/src/components/app/findings.tsx",
+   "recommendation": "Flatten nesting first, then extract the steps that remain.",
+   "rule_id": "SNT-CX002",
+   "severity": "high",
+   "start_line": 34,
+   "symbol": "Findings",
+   "title": "High cognitive complexity"
+  },
+  {
+   "end_line": 52,
+   "lines": [
+    "def _filtered(",
+    "    query: Select, user_id: uuid.UUID, repository_id: uuid.UUID | None, severity: list | None,",
+    "    status: list | None, category: Many, origin: Many, rule: str | None, path: str | None,",
+    "    q: str | None,",
+    ") -> Select:  # fmt: skip",
+    "    query = query.join(Repository, Finding.repository_id == Repository.id)",
+    "    query = query.where(Repository.owner_id == user_id)",
+    "    if repository_id:",
+    "        query = query.where(Finding.repository_id == repository_id)",
+    "    if rule:",
+    "        query = query.where(Finding.rule_id == rule)",
+    "    if path:",
+    "        query = query.where(Finding.path == path)",
+    "    pairs = ((Finding.severity, severity), (Finding.status, status),"
+   ],
+   "message": "`_filtered` has a parameter count of 10; the limit is 5.",
+   "origin": "deterministic",
+   "path": "apps/api/src/sentinel_api/routers/findings.py",
+   "recommendation": "Group related parameters into an object, or split the function.",
+   "rule_id": "SNT-SM002",
+   "severity": "medium",
+   "start_line": 31,
+   "symbol": "_filtered",
+   "title": "Excessive parameters"
+  },
+  {
+   "end_line": 6,
+   "lines": [
+    "const Radar = dynamic(() => import(\"../reactbits/Radar\"), { ssr: false });",
+    "",
+    "const FACTS = [",
+    "  [\"Never runs your code\", \"No installs, no build scripts, no git hooks. Files are read as text and that is all.\"],",
+    "  [\"Works in a sealed container\", \"No root, no extra privileges, a read-only system, and limits on memory, processor and time.\"],",
+    "  [\"Hides secrets at once\", \"A key found in your code is masked before it is saved, shown, exported or sent anywhere.\"],",
+    "  [\"Refuses hostile archives\", \"Path tricks, links and zip bombs are rejected before anything is written.\"],",
+    "  [\"Admits what it missed\", \"If a scanner fails, the analysis is marked partial. It never shows zero for something it did not check.\"],",
+    "];",
+    "",
+    "export function Isolation() {",
+    "  return (",
+    "    <Section>",
+    "      <div className=\"grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]\">"
+   ],
+   "message": "`../reactbits/Radar` does not match any file.",
+   "origin": "deterministic",
+   "path": "apps/web/src/components/landing/isolation.tsx",
+   "recommendation": "Fix the path, or exclude the file if it is generated during the build.",
+   "rule_id": "SNT-DP004",
+   "severity": "medium",
+   "start_line": 6,
+   "symbol": "../reactbits/Radar",
+   "title": "Unresolved relative import"
+  }
+ ],
+ "graph": {
+  "cycles": [],
+  "edges": [
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/api/migrations/env.py",
+    "target": "apps/api/src/sentinel_api/db.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/api/migrations/env.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/src/sentinel_api/crypto.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/db.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/deps.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/api/src/sentinel_api/deps.py",
+    "target": "apps/api/src/sentinel_api/db.py"
+   },
+   {
+    "kind": "static",
+    "line": 18,
+    "source": "apps/api/src/sentinel_api/deps.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 19,
+    "source": "apps/api/src/sentinel_api/deps.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/logs.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/middleware.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/analyses.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/auth.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/findings.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/github.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/overview.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/repositories.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/reviews.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/rules.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/routers/tokens.py"
+   },
+   {
+    "kind": "static",
+    "line": 21,
+    "source": "apps/api/src/sentinel_api/main.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/schemas.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/schemas.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/worker.py",
+    "target": "apps/api/src/sentinel_api/logs.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/worker.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "lazy",
+    "line": 20,
+    "source": "apps/api/src/sentinel_api/worker.py",
+    "target": "apps/api/src/sentinel_api/services/analysis.py"
+   },
+   {
+    "kind": "lazy",
+    "line": 27,
+    "source": "apps/api/src/sentinel_api/worker.py",
+    "target": "apps/api/src/sentinel_api/ai/service.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/api/src/sentinel_api/ai/context.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/ai/context.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/ai/providers.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/api/src/sentinel_api/ai/service.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/api/src/sentinel_api/ai/service.py",
+    "target": "apps/api/src/sentinel_api/db.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/ai/service.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/api/src/sentinel_api/ai/service.py",
+    "target": "apps/api/src/sentinel_api/ai/context.py"
+   },
+   {
+    "kind": "static",
+    "line": 18,
+    "source": "apps/api/src/sentinel_api/ai/service.py",
+    "target": "apps/api/src/sentinel_api/ai/providers.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/api/src/sentinel_api/reports/__init__.py",
+    "target": "apps/api/src/sentinel_api/reports/data.py"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/api/src/sentinel_api/reports/__init__.py",
+    "target": "apps/api/src/sentinel_api/reports/render.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/api/src/sentinel_api/reports/data.py",
+    "target": "packages/engine/src/sentinel_engine/rules/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/reports/data.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/api/src/sentinel_api/routers/analyses.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/routers/analyses.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/routers/analyses.py",
+    "target": "apps/api/src/sentinel_api/reports/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/analyses.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/routers/analyses.py",
+    "target": "apps/api/src/sentinel_api/services/analysis.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/src/sentinel_api/routers/analyses.py",
+    "target": "apps/api/src/sentinel_api/worker.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/api/src/sentinel_api/routers/analyses.py",
+    "target": "apps/api/src/sentinel_api/routers/repositories.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/auth.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/routers/auth.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/src/sentinel_api/routers/auth.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/api/src/sentinel_api/routers/auth.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/api/src/sentinel_api/routers/auth.py",
+    "target": "apps/api/src/sentinel_api/services/analysis.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/routers/auth.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/routers/findings.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/findings.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/routers/findings.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/src/sentinel_api/routers/findings.py",
+    "target": "apps/api/src/sentinel_api/services/findings.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/api/src/sentinel_api/routers/github.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/routers/github.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/api/src/sentinel_api/routers/github.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 18,
+    "source": "apps/api/src/sentinel_api/routers/github.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 19,
+    "source": "apps/api/src/sentinel_api/routers/github.py",
+    "target": "apps/api/src/sentinel_api/routers/auth.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/api/src/sentinel_api/routers/overview.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/routers/overview.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/routers/overview.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/overview.py",
+    "target": "apps/api/src/sentinel_api/routers/repositories.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/repositories.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/routers/repositories.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/src/sentinel_api/routers/repositories.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/api/src/sentinel_api/routers/repositories.py",
+    "target": "apps/api/src/sentinel_api/services/analysis.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/api/src/sentinel_api/routers/repositories.py",
+    "target": "apps/api/src/sentinel_api/services/ingest.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/routers/repositories.py",
+    "target": "apps/api/src/sentinel_api/worker.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/ai/context.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/ai/providers.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/ai/service.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 18,
+    "source": "apps/api/src/sentinel_api/routers/reviews.py",
+    "target": "apps/api/src/sentinel_api/worker.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/routers/rules.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/routers/rules.py",
+    "target": "packages/engine/src/sentinel_engine/rules/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/rules.py",
+    "target": "packages/engine/src/sentinel_engine/score.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/api/src/sentinel_api/routers/rules.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/api/src/sentinel_api/routers/rules.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/api/src/sentinel_api/routers/rules.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 18,
+    "source": "apps/api/src/sentinel_api/routers/rules.py",
+    "target": "apps/api/src/sentinel_api/services/findings.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/src/sentinel_api/routers/tokens.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/api/src/sentinel_api/routers/tokens.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/src/sentinel_api/routers/tokens.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/routers/tokens.py",
+    "target": "apps/api/src/sentinel_api/schemas.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "packages/engine/src/sentinel_engine/pipeline.py"
+   },
+   {
+    "kind": "static",
+    "line": 19,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 20,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "apps/api/src/sentinel_api/db.py"
+   },
+   {
+    "kind": "static",
+    "line": 21,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 22,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 23,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "apps/api/src/sentinel_api/services/findings.py"
+   },
+   {
+    "kind": "static",
+    "line": 24,
+    "source": "apps/api/src/sentinel_api/services/analysis.py",
+    "target": "apps/api/src/sentinel_api/services/ingest.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/api/src/sentinel_api/services/findings.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/api/src/sentinel_api/services/ingest.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 26,
+    "source": "apps/api/tests/conftest.py",
+    "target": "apps/api/src/sentinel_api/db.py"
+   },
+   {
+    "kind": "static",
+    "line": 27,
+    "source": "apps/api/tests/conftest.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 28,
+    "source": "apps/api/tests/conftest.py",
+    "target": "apps/api/src/sentinel_api/main.py"
+   },
+   {
+    "kind": "static",
+    "line": 29,
+    "source": "apps/api/tests/conftest.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 30,
+    "source": "apps/api/tests/conftest.py",
+    "target": "apps/api/src/sentinel_api/worker.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/api/tests/test_analysis.py",
+    "target": "apps/api/tests/conftest.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/api/tests/test_analysis.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/api/tests/test_analysis.py",
+    "target": "apps/api/src/sentinel_api/services/analysis.py"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/api/tests/test_auth.py",
+    "target": "apps/api/tests/conftest.py"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/api/tests/test_auth.py",
+    "target": "apps/api/src/sentinel_api/crypto.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/api/tests/test_auth.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "lazy",
+    "line": 137,
+    "source": "apps/api/tests/test_auth.py",
+    "target": "apps/api/src/sentinel_api/routers/github.py"
+   },
+   {
+    "kind": "lazy",
+    "line": 138,
+    "source": "apps/api/tests/test_auth.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/tests/test_ingest.py",
+    "target": "apps/api/tests/conftest.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/tests/test_ingest.py",
+    "target": "apps/api/src/sentinel_api/services/ingest.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/tests/test_ingest.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/api/tests/test_reports.py",
+    "target": "apps/api/tests/conftest.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/api/tests/test_reviews.py",
+    "target": "apps/api/tests/conftest.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/tests/test_reviews.py",
+    "target": "apps/api/src/sentinel_api/ai/providers.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/api/tests/test_reviews.py",
+    "target": "apps/api/src/sentinel_api/ai/service.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/api/tests/test_reviews.py",
+    "target": "apps/api/src/sentinel_api/models.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/api/tests/test_reviews.py",
+    "target": "apps/api/src/sentinel_api/settings.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/app/error.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/not-found.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/app/not-found.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/evidence.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/examples.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/frame.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/graph-section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/hero.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/install.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/isolation.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/process.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/score-section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/app/(app)/layout.tsx",
+    "target": "apps/web/src/components/app/shell.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/ai-review/page.tsx",
+    "target": "apps/web/src/components/app/ai-review.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/architecture/page.tsx",
+    "target": "apps/web/src/components/app/architecture.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/findings/page.tsx",
+    "target": "apps/web/src/components/app/findings.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/findings/[id]/page.tsx",
+    "target": "apps/web/src/components/app/finding-page.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/graph/page.tsx",
+    "target": "apps/web/src/components/app/graph.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/history/page.tsx",
+    "target": "apps/web/src/components/app/history.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/metrics/page.tsx",
+    "target": "apps/web/src/components/app/metrics.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/overview/page.tsx",
+    "target": "apps/web/src/components/app/overview.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/repositories/page.tsx",
+    "target": "apps/web/src/components/app/repositories.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/repositories/[id]/page.tsx",
+    "target": "apps/web/src/components/app/repository-page.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/security/page.tsx",
+    "target": "apps/web/src/components/app/security.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/app/(app)/settings/page.tsx",
+    "target": "apps/web/src/components/app/settings.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/app/(auth)/login/page.tsx",
+    "target": "apps/web/src/components/app/auth-form.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/app/(auth)/register/page.tsx",
+    "target": "apps/web/src/components/app/auth-form.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/add-repository.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 7,
+    "source": "apps/web/src/components/app/add-repository.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/add-repository.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/add-repository.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/add-repository.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/add-repository.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/add-repository.tsx",
+    "target": "apps/web/src/components/ui/use-action.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 8,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/ui/use-action.ts"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/app/findings-table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 18,
+    "source": "apps/web/src/components/app/ai-review.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/app/analysis-status.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 5,
+    "source": "apps/web/src/components/app/analysis-status.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/analysis-status.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/analysis-status.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/analysis-status.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/charts/bars.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/ui/table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/ui/use-action.ts"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/web/src/components/app/architecture.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/app/auth-form.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 6,
+    "source": "apps/web/src/components/app/auth-form.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/auth-form.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/auth-form.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/auth-form.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/auth-form.tsx",
+    "target": "apps/web/src/components/ui/use-action.ts"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/app/code.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 7,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/components/app/code.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/components/app/findings-table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/web/src/components/app/finding-page.tsx",
+    "target": "apps/web/src/components/app/status-dialog.tsx"
+   },
+   {
+    "kind": "type",
+    "line": 2,
+    "source": "apps/web/src/components/app/findings-table.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/app/findings-table.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/app/findings-table.tsx",
+    "target": "apps/web/src/components/ui/table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/components/app/findings-table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/web/src/components/app/findings.tsx",
+    "target": "apps/web/src/components/app/status-dialog.tsx"
+   },
+   {
+    "kind": "type",
+    "line": 6,
+    "source": "apps/web/src/components/app/graph-canvas.tsx",
+    "target": "apps/web/src/lib/graph.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/graph-canvas.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/graph-canvas.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/lib/graph.ts"
+   },
+   {
+    "kind": "type",
+    "line": 8,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/components/charts/bars.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "lazy",
+    "line": 16,
+    "source": "apps/web/src/components/app/graph.tsx",
+    "target": "apps/web/src/components/app/graph-canvas.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 5,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/components/charts/trend.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/components/ui/table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/history.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 6,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/charts/bars.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/charts/trend.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/ui/table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/app/history.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/web/src/components/app/metrics.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/components/charts/bars.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/components/charts/score.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/overview.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/components/ui/table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/components/app/add-repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 8,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/charts/bars.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/charts/score.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/charts/trend.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/ui/table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/app/analysis-status.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/app/history.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 18,
+    "source": "apps/web/src/components/app/repository-page.tsx",
+    "target": "apps/web/src/components/app/repository-settings.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 7,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/repository-settings.tsx",
+    "target": "apps/web/src/components/ui/use-action.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/repository.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 7,
+    "source": "apps/web/src/components/app/repository.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/repository.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/repository.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/repository.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 5,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/components/charts/bars.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/components/app/analysis-status.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/components/app/findings-table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/security.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "type",
+    "line": 7,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/components/app/settings.tsx",
+    "target": "apps/web/src/components/ui/use-action.ts"
+   },
+   {
+    "kind": "static",
+    "line": 21,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "static",
+    "line": 22,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 23,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 24,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 25,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 26,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 27,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/components/app/repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/app/status-dialog.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/app/status-dialog.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/app/status-dialog.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/app/status-dialog.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/app/status-dialog.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/app/status-dialog.tsx",
+    "target": "apps/web/src/components/ui/use-action.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/charts/bars.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/charts/bars.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/charts/bars.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "type",
+    "line": 1,
+    "source": "apps/web/src/components/charts/score.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/charts/score.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/charts/trend.tsx",
+    "target": "apps/web/src/lib/geometry.ts"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/charts/trend.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "type",
+    "line": 4,
+    "source": "apps/web/src/components/landing/evidence.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/evidence.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/evidence.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/evidence.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/landing/evidence.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/examples.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/examples.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/examples.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/examples.tsx",
+    "target": "apps/web/src/components/app/code.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/landing/examples.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/landing/examples.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/landing/frame.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/landing/frame.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/frame.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/frame.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/frame.tsx",
+    "target": "apps/web/src/components/landing/terrain.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/graph-section.tsx",
+    "target": "apps/web/src/lib/graph.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/graph-section.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/graph-section.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/landing/graph-section.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/landing/graph-section.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "lazy",
+    "line": 11,
+    "source": "apps/web/src/components/landing/graph-section.tsx",
+    "target": "apps/web/src/components/app/graph-canvas.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/landing/hero.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/landing/hero.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/hero.tsx",
+    "target": "apps/web/src/components/micro/frame.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/hero.tsx",
+    "target": "apps/web/src/components/micro/globe.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/hero.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/hero.tsx",
+    "target": "apps/web/src/components/landing/reveal.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/install.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/install.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/install.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/install.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/isolation.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/components/landing/number.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/components/charts/score.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/components/micro/frame.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/landing/section.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/micro/frame.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/micro/globe.tsx",
+    "target": "apps/web/src/lib/geometry.ts"
+   },
+   {
+    "kind": "type",
+    "line": 5,
+    "source": "apps/web/src/components/micro/globe.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/micro/marks.tsx",
+    "target": "apps/web/src/lib/geometry.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/micro/marks.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/ui/button.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/ui/dialog.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/ui/dialog.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/ui/dialog.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/ui/field.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/ui/marks.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/ui/marks.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/ui/panel.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/ui/panel.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/ui/panel.tsx",
+    "target": "apps/web/src/components/ui/button.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/ui/table.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "type",
+    "line": 3,
+    "source": "apps/web/src/lib/api.ts",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "type",
+    "line": 1,
+    "source": "apps/web/src/lib/graph.ts",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "type",
+    "line": 4,
+    "source": "apps/web/src/lib/self-scan.ts",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "packages/engine/src/sentinel_engine/cli.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "packages/engine/src/sentinel_engine/cli.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "packages/engine/src/sentinel_engine/cli.py",
+    "target": "packages/engine/src/sentinel_engine/pipeline.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "packages/engine/src/sentinel_engine/cli.py",
+    "target": "packages/engine/src/sentinel_engine/push.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "packages/engine/src/sentinel_engine/cli.py",
+    "target": "packages/engine/src/sentinel_engine/rules/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "packages/engine/src/sentinel_engine/duplication.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "packages/engine/src/sentinel_engine/duplication.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "packages/engine/src/sentinel_engine/graph.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "packages/engine/src/sentinel_engine/inventory.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/metrics.py",
+    "target": "packages/engine/src/sentinel_engine/languages/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "packages/engine/src/sentinel_engine/metrics.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/coverage.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/duplication.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/graph.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/inventory.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/metrics.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/score.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/security/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/languages/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/resolve.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/rules/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "packages/engine/src/sentinel_engine/pipeline.py",
+    "target": "packages/engine/src/sentinel_engine/rules/architecture.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "packages/engine/src/sentinel_engine/push.py",
+    "target": "packages/engine/src/sentinel_engine/inventory.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "packages/engine/src/sentinel_engine/push.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "packages/engine/src/sentinel_engine/push.py",
+    "target": "packages/engine/src/sentinel_engine/coverage.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/resolve.py",
+    "target": "packages/engine/src/sentinel_engine/inventory.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "packages/engine/src/sentinel_engine/resolve.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/src/sentinel_engine/score.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/score.py",
+    "target": "packages/engine/src/sentinel_engine/security/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/src/sentinel_engine/languages/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/languages/base.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/src/sentinel_engine/languages/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/languages/javascript.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/languages/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/languages/python.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "packages/engine/src/sentinel_engine/languages/base.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "packages/engine/src/sentinel_engine/languages/javascript.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/src/sentinel_engine/languages/javascript.py",
+    "target": "packages/engine/src/sentinel_engine/languages/base.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/src/sentinel_engine/languages/python.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "packages/engine/src/sentinel_engine/languages/python.py",
+    "target": "packages/engine/src/sentinel_engine/languages/base.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/rules/architecture.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/rules/classes.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/rules/dependencies.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/rules/functions.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/rules/security.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/rules/testing.py"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/rules/registry.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "packages/engine/src/sentinel_engine/rules/architecture.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "packages/engine/src/sentinel_engine/rules/architecture.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 16,
+    "source": "packages/engine/src/sentinel_engine/rules/architecture.py",
+    "target": "packages/engine/src/sentinel_engine/rules/registry.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/src/sentinel_engine/rules/classes.py",
+    "target": "packages/engine/src/sentinel_engine/languages/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/src/sentinel_engine/rules/classes.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/rules/classes.py",
+    "target": "packages/engine/src/sentinel_engine/rules/registry.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/src/sentinel_engine/rules/dependencies.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/rules/dependencies.py",
+    "target": "packages/engine/src/sentinel_engine/resolve.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "packages/engine/src/sentinel_engine/rules/dependencies.py",
+    "target": "packages/engine/src/sentinel_engine/rules/registry.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "packages/engine/src/sentinel_engine/rules/functions.py",
+    "target": "packages/engine/src/sentinel_engine/languages/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/rules/functions.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 23,
+    "source": "packages/engine/src/sentinel_engine/rules/functions.py",
+    "target": "packages/engine/src/sentinel_engine/rules/registry.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/rules/registry.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "packages/engine/src/sentinel_engine/rules/registry.py",
+    "target": "packages/engine/src/sentinel_engine/coverage.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "packages/engine/src/sentinel_engine/rules/registry.py",
+    "target": "packages/engine/src/sentinel_engine/duplication.py"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "packages/engine/src/sentinel_engine/rules/registry.py",
+    "target": "packages/engine/src/sentinel_engine/graph.py"
+   },
+   {
+    "kind": "static",
+    "line": 14,
+    "source": "packages/engine/src/sentinel_engine/rules/registry.py",
+    "target": "packages/engine/src/sentinel_engine/inventory.py"
+   },
+   {
+    "kind": "static",
+    "line": 15,
+    "source": "packages/engine/src/sentinel_engine/rules/registry.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "packages/engine/src/sentinel_engine/rules/security.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/src/sentinel_engine/rules/security.py",
+    "target": "packages/engine/src/sentinel_engine/rules/registry.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/src/sentinel_engine/rules/testing.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/rules/testing.py",
+    "target": "packages/engine/src/sentinel_engine/rules/registry.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/security/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/security/gitleaks.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/security/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/security/osv.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/security/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/security/semgrep.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "packages/engine/src/sentinel_engine/security/__init__.py",
+    "target": "packages/engine/src/sentinel_engine/security/runner.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "packages/engine/src/sentinel_engine/security/gitleaks.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/src/sentinel_engine/security/gitleaks.py",
+    "target": "packages/engine/src/sentinel_engine/rules/security.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/src/sentinel_engine/security/gitleaks.py",
+    "target": "packages/engine/src/sentinel_engine/security/runner.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/src/sentinel_engine/security/osv.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/src/sentinel_engine/security/osv.py",
+    "target": "packages/engine/src/sentinel_engine/rules/security.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/security/osv.py",
+    "target": "packages/engine/src/sentinel_engine/security/runner.py"
+   },
+   {
+    "kind": "static",
+    "line": 17,
+    "source": "packages/engine/src/sentinel_engine/security/runner.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/src/sentinel_engine/security/semgrep.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "packages/engine/src/sentinel_engine/security/semgrep.py",
+    "target": "packages/engine/src/sentinel_engine/rules/security.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/src/sentinel_engine/security/semgrep.py",
+    "target": "packages/engine/src/sentinel_engine/security/runner.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "packages/engine/tests/conftest.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/tests/conftest.py",
+    "target": "packages/engine/src/sentinel_engine/pipeline.py"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "packages/engine/tests/test_graph.py",
+    "target": "packages/engine/tests/conftest.py"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "packages/engine/tests/test_graph.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/tests/test_inventory_cli.py",
+    "target": "packages/engine/src/sentinel_engine/coverage.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "packages/engine/tests/test_inventory_cli.py",
+    "target": "packages/engine/src/sentinel_engine/cli.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/tests/test_inventory_cli.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/tests/test_inventory_cli.py",
+    "target": "packages/engine/src/sentinel_engine/inventory.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/tests/test_inventory_cli.py",
+    "target": "packages/engine/src/sentinel_engine/push.py"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "packages/engine/tests/test_languages.py",
+    "target": "packages/engine/src/sentinel_engine/languages/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "packages/engine/tests/test_metrics.py",
+    "target": "packages/engine/src/sentinel_engine/languages/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/tests/test_metrics.py",
+    "target": "packages/engine/src/sentinel_engine/metrics.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/tests/test_rules.py",
+    "target": "packages/engine/tests/conftest.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/tests/test_rules.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/tests/test_rules.py",
+    "target": "packages/engine/src/sentinel_engine/pipeline.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/tests/test_rules.py",
+    "target": "packages/engine/src/sentinel_engine/rules/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/tests/test_scanners_live.py",
+    "target": "packages/engine/src/sentinel_engine/pipeline.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/tests/test_scanners_live.py",
+    "target": "packages/engine/src/sentinel_engine/security/gitleaks.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/tests/test_scanners_live.py",
+    "target": "packages/engine/src/sentinel_engine/security/osv.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "packages/engine/tests/test_scanners_live.py",
+    "target": "packages/engine/src/sentinel_engine/security/semgrep.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "packages/engine/tests/test_security.py",
+    "target": "packages/engine/src/sentinel_engine/pipeline.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "packages/engine/tests/test_security.py",
+    "target": "packages/engine/src/sentinel_engine/score.py"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "packages/engine/tests/test_security.py",
+    "target": "packages/engine/src/sentinel_engine/security/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "packages/engine/tests/test_security.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "packages/engine/tests/test_security.py",
+    "target": "packages/engine/src/sentinel_engine/model.py"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "packages/engine/tests/test_security.py",
+    "target": "packages/engine/src/sentinel_engine/security/osv.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "packages/engine/tests/test_security.py",
+    "target": "packages/engine/src/sentinel_engine/security/runner.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "scripts/landing_data.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "scripts/landing_data.py",
+    "target": "packages/engine/src/sentinel_engine/pipeline.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "scripts/landing_data.py",
+    "target": "packages/engine/src/sentinel_engine/rules/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "scripts/landing_data.py",
+    "target": "packages/engine/src/sentinel_engine/score.py"
+   }
+  ],
+  "externals": [
+   {
+    "importers": 40,
+    "name": "next"
+   },
+   {
+    "importers": 28,
+    "name": "typing"
+   },
+   {
+    "importers": 26,
+    "name": "pathlib"
+   },
+   {
+    "importers": 24,
+    "name": "react"
+   },
+   {
+    "importers": 22,
+    "name": "collections"
+   },
+   {
+    "importers": 21,
+    "name": "json"
+   },
+   {
+    "importers": 18,
+    "name": "sqlalchemy"
+   },
+   {
+    "importers": 16,
+    "name": "dataclasses"
+   },
+   {
+    "importers": 14,
+    "name": "uuid"
+   },
+   {
+    "importers": 13,
+    "name": "pytest"
+   },
+   {
+    "importers": 12,
+    "name": "fastapi"
+   },
+   {
+    "importers": 11,
+    "name": "re"
+   },
+   {
+    "importers": 9,
+    "name": "sonner"
+   },
+   {
+    "importers": 6,
+    "name": "tempfile"
+   },
+   {
+    "importers": 6,
+    "name": "tree_sitter"
+   },
+   {
+    "importers": 5,
+    "name": "functools"
+   },
+   {
+    "importers": 5,
+    "name": "os"
+   },
+   {
+    "importers": 5,
+    "name": "zipfile"
+   },
+   {
+    "importers": 4,
+    "name": "datetime"
+   },
+   {
+    "importers": 4,
+    "name": "dramatiq"
+   },
+   {
+    "importers": 4,
+    "name": "lucide-react"
+   },
+   {
+    "importers": 3,
+    "name": "hashlib"
+   },
+   {
+    "importers": 3,
+    "name": "secrets"
+   },
+   {
+    "importers": 3,
+    "name": "logging"
+   },
+   {
+    "importers": 3,
+    "name": "pydantic"
+   },
+   {
+    "importers": 3,
+    "name": "httpx"
+   },
+   {
+    "importers": 3,
+    "name": "subprocess"
+   },
+   {
+    "importers": 3,
+    "name": "shutil"
+   },
+   {
+    "importers": 3,
+    "name": "sys"
+   },
+   {
+    "importers": 2,
+    "name": "alembic"
+   },
+   {
+    "importers": 2,
+    "name": "base64"
+   },
+   {
+    "importers": 2,
+    "name": "time"
+   },
+   {
+    "importers": 2,
+    "name": "starlette"
+   },
+   {
+    "importers": 2,
+    "name": "anthropic"
+   },
+   {
+    "importers": 2,
+    "name": "urllib"
+   },
+   {
+    "importers": 2,
+    "name": "stat"
+   },
+   {
+    "importers": 2,
+    "name": "io"
+   },
+   {
+    "importers": 2,
+    "name": "radix-ui"
+   },
+   {
+    "importers": 2,
+    "name": "networkx"
+   },
+   {
+    "importers": 2,
+    "name": "pathspec"
+   },
+   {
+    "importers": 1,
+    "name": "argon2"
+   },
+   {
+    "importers": 1,
+    "name": "cryptography"
+   },
+   {
+    "importers": 1,
+    "name": "redis"
+   },
+   {
+    "importers": 1,
+    "name": "contextvars"
+   },
+   {
+    "importers": 1,
+    "name": "pydantic_settings"
+   },
+   {
+    "importers": 1,
+    "name": "weasyprint"
+   },
+   {
+    "importers": 1,
+    "name": "jinja2"
+   },
+   {
+    "importers": 1,
+    "name": "psycopg"
+   },
+   {
+    "importers": 1,
+    "name": "types"
+   },
+   {
+    "importers": 1,
+    "name": "eslint"
+   },
+   {
+    "importers": 1,
+    "name": "eslint-config-next"
+   },
+   {
+    "importers": 1,
+    "name": "elkjs"
+   },
+   {
+    "importers": 1,
+    "name": "@xyflow/react"
+   },
+   {
+    "importers": 1,
+    "name": "class-variance-authority"
+   },
+   {
+    "importers": 1,
+    "name": "swr"
+   },
+   {
+    "importers": 1,
+    "name": "@/data"
+   },
+   {
+    "importers": 1,
+    "name": "tailwind-merge"
+   },
+   {
+    "importers": 1,
+    "name": "clsx"
+   },
+   {
+    "importers": 1,
+    "name": "argparse"
+   },
+   {
+    "importers": 1,
+    "name": "yaml"
+   },
+   {
+    "importers": 1,
+    "name": "tomllib"
+   },
+   {
+    "importers": 1,
+    "name": "math"
+   },
+   {
+    "importers": 1,
+    "name": "enum"
+   },
+   {
+    "importers": 1,
+    "name": "posixpath"
+   },
+   {
+    "importers": 1,
+    "name": "abc"
+   },
+   {
+    "importers": 1,
+    "name": "tree_sitter_typescript"
+   },
+   {
+    "importers": 1,
+    "name": "tree_sitter_javascript"
+   },
+   {
+    "importers": 1,
+    "name": "tree_sitter_python"
+   },
+   {
+    "importers": 1,
+    "name": "itertools"
+   },
+   {
+    "importers": 1,
+    "name": "concurrent"
+   },
+   {
+    "importers": 1,
+    "name": "random"
+   }
+  ],
+  "nodes": [
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/migrations",
+    "fan_in": 0,
+    "fan_out": 2,
+    "id": "apps/api/migrations/env.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 8,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/__init__.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 0,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 8,
+    "fan_out": 1,
+    "id": "apps/api/src/sentinel_api/crypto.py",
+    "in_cycle": false,
+    "instability": 0.11,
+    "language": "python",
+    "loc": 33,
+    "test": false
+   },
+   {
+    "centrality": 8e-05,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 5,
+    "fan_out": 1,
+    "id": "apps/api/src/sentinel_api/db.py",
+    "in_cycle": false,
+    "instability": 0.17,
+    "language": "python",
+    "loc": 17,
+    "test": false
+   },
+   {
+    "centrality": 0.00088,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 11,
+    "fan_out": 4,
+    "id": "apps/api/src/sentinel_api/deps.py",
+    "in_cycle": false,
+    "instability": 0.27,
+    "language": "python",
+    "loc": 93,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 2,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/logs.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 64,
+    "test": false
+   },
+   {
+    "centrality": 0.00693,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 1,
+    "fan_out": 14,
+    "id": "apps/api/src/sentinel_api/main.py",
+    "in_cycle": false,
+    "instability": 0.93,
+    "language": "python",
+    "loc": 40,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/middleware.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 48,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 21,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/models.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 177,
+    "test": false
+   },
+   {
+    "centrality": 0.00027,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 8,
+    "fan_out": 2,
+    "id": "apps/api/src/sentinel_api/schemas.py",
+    "in_cycle": false,
+    "instability": 0.2,
+    "language": "python",
+    "loc": 107,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 14,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/settings.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 39,
+    "test": false
+   },
+   {
+    "centrality": 0.006,
+    "directory": "apps/api/src/sentinel_api",
+    "fan_in": 4,
+    "fan_out": 4,
+    "id": "apps/api/src/sentinel_api/worker.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 17,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api/ai",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/ai/__init__.py",
+    "in_cycle": false,
+    "instability": null,
+    "language": "python",
+    "loc": 0,
+    "test": false
+   },
+   {
+    "centrality": 2e-05,
+    "directory": "apps/api/src/sentinel_api/ai",
+    "fan_in": 2,
+    "fan_out": 2,
+    "id": "apps/api/src/sentinel_api/ai/context.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 144,
+    "test": false
+   },
+   {
+    "centrality": 2e-05,
+    "directory": "apps/api/src/sentinel_api/ai",
+    "fan_in": 3,
+    "fan_out": 1,
+    "id": "apps/api/src/sentinel_api/ai/providers.py",
+    "in_cycle": false,
+    "instability": 0.25,
+    "language": "python",
+    "loc": 125,
+    "test": false
+   },
+   {
+    "centrality": 0.00076,
+    "directory": "apps/api/src/sentinel_api/ai",
+    "fan_in": 3,
+    "fan_out": 5,
+    "id": "apps/api/src/sentinel_api/ai/service.py",
+    "in_cycle": false,
+    "instability": 0.62,
+    "language": "python",
+    "loc": 112,
+    "test": false
+   },
+   {
+    "centrality": 0.00084,
+    "directory": "apps/api/src/sentinel_api/reports",
+    "fan_in": 1,
+    "fan_out": 2,
+    "id": "apps/api/src/sentinel_api/reports/__init__.py",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "python",
+    "loc": 3,
+    "test": false
+   },
+   {
+    "centrality": 0.00102,
+    "directory": "apps/api/src/sentinel_api/reports",
+    "fan_in": 1,
+    "fan_out": 2,
+    "id": "apps/api/src/sentinel_api/reports/data.py",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "python",
+    "loc": 67,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api/reports",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/reports/render.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 93,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/routers/__init__.py",
+    "in_cycle": false,
+    "instability": null,
+    "language": "python",
+    "loc": 0,
+    "test": false
+   },
+   {
+    "centrality": 0.00111,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 1,
+    "fan_out": 7,
+    "id": "apps/api/src/sentinel_api/routers/analyses.py",
+    "in_cycle": false,
+    "instability": 0.88,
+    "language": "python",
+    "loc": 64,
+    "test": false
+   },
+   {
+    "centrality": 0.00206,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 2,
+    "fan_out": 6,
+    "id": "apps/api/src/sentinel_api/routers/auth.py",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "python",
+    "loc": 96,
+    "test": false
+   },
+   {
+    "centrality": 0.00013,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 1,
+    "fan_out": 4,
+    "id": "apps/api/src/sentinel_api/routers/findings.py",
+    "in_cycle": false,
+    "instability": 0.8,
+    "language": "python",
+    "loc": 143,
+    "test": false
+   },
+   {
+    "centrality": 0.00055,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 2,
+    "fan_out": 5,
+    "id": "apps/api/src/sentinel_api/routers/github.py",
+    "in_cycle": false,
+    "instability": 0.71,
+    "language": "python",
+    "loc": 129,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 1,
+    "fan_out": 4,
+    "id": "apps/api/src/sentinel_api/routers/overview.py",
+    "in_cycle": false,
+    "instability": 0.8,
+    "language": "python",
+    "loc": 25,
+    "test": false
+   },
+   {
+    "centrality": 0.00187,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 3,
+    "fan_out": 6,
+    "id": "apps/api/src/sentinel_api/routers/repositories.py",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "python",
+    "loc": 137,
+    "test": false
+   },
+   {
+    "centrality": 0.00041,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 1,
+    "fan_out": 8,
+    "id": "apps/api/src/sentinel_api/routers/reviews.py",
+    "in_cycle": false,
+    "instability": 0.89,
+    "language": "python",
+    "loc": 99,
+    "test": false
+   },
+   {
+    "centrality": 0.0035,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 1,
+    "fan_out": 7,
+    "id": "apps/api/src/sentinel_api/routers/rules.py",
+    "in_cycle": false,
+    "instability": 0.88,
+    "language": "python",
+    "loc": 102,
+    "test": false
+   },
+   {
+    "centrality": 5e-05,
+    "directory": "apps/api/src/sentinel_api/routers",
+    "fan_in": 1,
+    "fan_out": 4,
+    "id": "apps/api/src/sentinel_api/routers/tokens.py",
+    "in_cycle": false,
+    "instability": 0.8,
+    "language": "python",
+    "loc": 38,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api/services",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/api/src/sentinel_api/services/__init__.py",
+    "in_cycle": false,
+    "instability": null,
+    "language": "python",
+    "loc": 0,
+    "test": false
+   },
+   {
+    "centrality": 0.01445,
+    "directory": "apps/api/src/sentinel_api/services",
+    "fan_in": 5,
+    "fan_out": 8,
+    "id": "apps/api/src/sentinel_api/services/analysis.py",
+    "in_cycle": false,
+    "instability": 0.62,
+    "language": "python",
+    "loc": 146,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/src/sentinel_api/services",
+    "fan_in": 3,
+    "fan_out": 1,
+    "id": "apps/api/src/sentinel_api/services/findings.py",
+    "in_cycle": false,
+    "instability": 0.25,
+    "language": "python",
+    "loc": 114,
+    "test": false
+   },
+   {
+    "centrality": 1e-05,
+    "directory": "apps/api/src/sentinel_api/services",
+    "fan_in": 3,
+    "fan_out": 1,
+    "id": "apps/api/src/sentinel_api/services/ingest.py",
+    "in_cycle": false,
+    "instability": 0.25,
+    "language": "python",
+    "loc": 174,
+    "test": false
+   },
+   {
+    "centrality": 0.00983,
+    "directory": "apps/api/tests",
+    "fan_in": 5,
+    "fan_out": 5,
+    "id": "apps/api/tests/conftest.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 89,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/tests",
+    "fan_in": 0,
+    "fan_out": 3,
+    "id": "apps/api/tests/test_analysis.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 186,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/tests",
+    "fan_in": 0,
+    "fan_out": 5,
+    "id": "apps/api/tests/test_auth.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 151,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/tests",
+    "fan_in": 0,
+    "fan_out": 3,
+    "id": "apps/api/tests/test_ingest.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 98,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/tests",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/api/tests/test_reports.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 32,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/api/tests",
+    "fan_in": 0,
+    "fan_out": 5,
+    "id": "apps/api/tests/test_reviews.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 164,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/eslint.config.mjs",
+    "in_cycle": false,
+    "instability": null,
+    "language": "javascript",
+    "loc": 14,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/next.config.ts",
+    "in_cycle": false,
+    "instability": null,
+    "language": "typescript",
+    "loc": 35,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/error.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 9,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/src/app/layout.tsx",
+    "in_cycle": false,
+    "instability": null,
+    "language": "typescript",
+    "loc": 25,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app",
+    "fan_in": 0,
+    "fan_out": 2,
+    "id": "apps/web/src/app/not-found.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 15,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app",
+    "fan_in": 0,
+    "fan_out": 9,
+    "id": "apps/web/src/app/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 28,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/layout.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 4,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/ai-review",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/ai-review/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/architecture",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/architecture/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/findings",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/findings/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/findings/[id]",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/findings/[id]/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/graph",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/graph/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/history",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/history/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/metrics",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/metrics/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/overview",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/overview/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/repositories",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/repositories/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/repositories/[id]",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/repositories/[id]/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/security",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/security/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(app)/settings",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(app)/settings/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 6,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(auth)/login",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(auth)/login/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 11,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/app/(auth)/register",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "apps/web/src/app/(auth)/register/page.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 11,
+    "test": false
+   },
+   {
+    "centrality": 0.00033,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 7,
+    "id": "apps/web/src/components/app/add-repository.tsx",
+    "in_cycle": false,
+    "instability": 0.88,
+    "language": "typescript",
+    "loc": 91,
+    "test": false
+   },
+   {
+    "centrality": 0.00061,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 12,
+    "id": "apps/web/src/components/app/ai-review.tsx",
+    "in_cycle": false,
+    "instability": 0.92,
+    "language": "typescript",
+    "loc": 213,
+    "test": false
+   },
+   {
+    "centrality": 0.00013,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 2,
+    "fan_out": 5,
+    "id": "apps/web/src/components/app/analysis-status.tsx",
+    "in_cycle": false,
+    "instability": 0.71,
+    "language": "typescript",
+    "loc": 70,
+    "test": false
+   },
+   {
+    "centrality": 0.00061,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 12,
+    "id": "apps/web/src/components/app/architecture.tsx",
+    "in_cycle": false,
+    "instability": 0.92,
+    "language": "typescript",
+    "loc": 202,
+    "test": false
+   },
+   {
+    "centrality": 0.0007,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 2,
+    "fan_out": 6,
+    "id": "apps/web/src/components/app/auth-form.tsx",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "typescript",
+    "loc": 93,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 2,
+    "fan_out": 1,
+    "id": "apps/web/src/components/app/code.tsx",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "typescript",
+    "loc": 21,
+    "test": false
+   },
+   {
+    "centrality": 0.00065,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 9,
+    "id": "apps/web/src/components/app/finding-page.tsx",
+    "in_cycle": false,
+    "instability": 0.9,
+    "language": "typescript",
+    "loc": 137,
+    "test": false
+   },
+   {
+    "centrality": 0.00039,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 4,
+    "fan_out": 3,
+    "id": "apps/web/src/components/app/findings-table.tsx",
+    "in_cycle": false,
+    "instability": 0.43,
+    "language": "typescript",
+    "loc": 79,
+    "test": false
+   },
+   {
+    "centrality": 0.00065,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 10,
+    "id": "apps/web/src/components/app/findings.tsx",
+    "in_cycle": false,
+    "instability": 0.91,
+    "language": "typescript",
+    "loc": 208,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 2,
+    "fan_out": 3,
+    "id": "apps/web/src/components/app/graph-canvas.tsx",
+    "in_cycle": false,
+    "instability": 0.6,
+    "language": "typescript",
+    "loc": 120,
+    "test": false
+   },
+   {
+    "centrality": 0.00057,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 10,
+    "id": "apps/web/src/components/app/graph.tsx",
+    "in_cycle": false,
+    "instability": 0.91,
+    "language": "typescript",
+    "loc": 215,
+    "test": false
+   },
+   {
+    "centrality": 0.00065,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 3,
+    "fan_out": 9,
+    "id": "apps/web/src/components/app/history.tsx",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "typescript",
+    "loc": 90,
+    "test": false
+   },
+   {
+    "centrality": 0.00061,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 11,
+    "id": "apps/web/src/components/app/metrics.tsx",
+    "in_cycle": false,
+    "instability": 0.92,
+    "language": "typescript",
+    "loc": 173,
+    "test": false
+   },
+   {
+    "centrality": 0.00044,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 8,
+    "id": "apps/web/src/components/app/overview.tsx",
+    "in_cycle": false,
+    "instability": 0.89,
+    "language": "typescript",
+    "loc": 104,
+    "test": false
+   },
+   {
+    "centrality": 0.00061,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 7,
+    "id": "apps/web/src/components/app/repositories.tsx",
+    "in_cycle": false,
+    "instability": 0.88,
+    "language": "typescript",
+    "loc": 77,
+    "test": false
+   },
+   {
+    "centrality": 0.00083,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 12,
+    "id": "apps/web/src/components/app/repository-page.tsx",
+    "in_cycle": false,
+    "instability": 0.92,
+    "language": "typescript",
+    "loc": 203,
+    "test": false
+   },
+   {
+    "centrality": 0.00026,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 8,
+    "id": "apps/web/src/components/app/repository-settings.tsx",
+    "in_cycle": false,
+    "instability": 0.89,
+    "language": "typescript",
+    "loc": 182,
+    "test": false
+   },
+   {
+    "centrality": 0.00012,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 9,
+    "fan_out": 5,
+    "id": "apps/web/src/components/app/repository.tsx",
+    "in_cycle": false,
+    "instability": 0.36,
+    "language": "typescript",
+    "loc": 63,
+    "test": false
+   },
+   {
+    "centrality": 0.00057,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 9,
+    "id": "apps/web/src/components/app/security.tsx",
+    "in_cycle": false,
+    "instability": 0.9,
+    "language": "typescript",
+    "loc": 82,
+    "test": false
+   },
+   {
+    "centrality": 0.00044,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 8,
+    "id": "apps/web/src/components/app/settings.tsx",
+    "in_cycle": false,
+    "instability": 0.89,
+    "language": "typescript",
+    "loc": 279,
+    "test": false
+   },
+   {
+    "centrality": 0.00039,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 1,
+    "fan_out": 7,
+    "id": "apps/web/src/components/app/shell.tsx",
+    "in_cycle": false,
+    "instability": 0.88,
+    "language": "typescript",
+    "loc": 164,
+    "test": false
+   },
+   {
+    "centrality": 0.00044,
+    "directory": "apps/web/src/components/app",
+    "fan_in": 2,
+    "fan_out": 6,
+    "id": "apps/web/src/components/app/status-dialog.tsx",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "typescript",
+    "loc": 59,
+    "test": false
+   },
+   {
+    "centrality": 0.00022,
+    "directory": "apps/web/src/components/charts",
+    "fan_in": 6,
+    "fan_out": 3,
+    "id": "apps/web/src/components/charts/bars.tsx",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "typescript",
+    "loc": 74,
+    "test": false
+   },
+   {
+    "centrality": 1e-05,
+    "directory": "apps/web/src/components/charts",
+    "fan_in": 3,
+    "fan_out": 2,
+    "id": "apps/web/src/components/charts/score.tsx",
+    "in_cycle": false,
+    "instability": 0.4,
+    "language": "typescript",
+    "loc": 58,
+    "test": false
+   },
+   {
+    "centrality": 0.00026,
+    "directory": "apps/web/src/components/charts",
+    "fan_in": 3,
+    "fan_out": 2,
+    "id": "apps/web/src/components/charts/trend.tsx",
+    "in_cycle": false,
+    "instability": 0.4,
+    "language": "typescript",
+    "loc": 112,
+    "test": false
+   },
+   {
+    "centrality": 6e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 5,
+    "id": "apps/web/src/components/landing/evidence.tsx",
+    "in_cycle": false,
+    "instability": 0.83,
+    "language": "typescript",
+    "loc": 65,
+    "test": false
+   },
+   {
+    "centrality": 9e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 6,
+    "id": "apps/web/src/components/landing/examples.tsx",
+    "in_cycle": false,
+    "instability": 0.86,
+    "language": "typescript",
+    "loc": 78,
+    "test": false
+   },
+   {
+    "centrality": 9e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 5,
+    "id": "apps/web/src/components/landing/frame.tsx",
+    "in_cycle": false,
+    "instability": 0.83,
+    "language": "typescript",
+    "loc": 93,
+    "test": false
+   },
+   {
+    "centrality": 0.00015,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 6,
+    "id": "apps/web/src/components/landing/graph-section.tsx",
+    "in_cycle": false,
+    "instability": 0.86,
+    "language": "typescript",
+    "loc": 41,
+    "test": false
+   },
+   {
+    "centrality": 0.00015,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 6,
+    "id": "apps/web/src/components/landing/hero.tsx",
+    "in_cycle": false,
+    "instability": 0.86,
+    "language": "typescript",
+    "loc": 50,
+    "test": false
+   },
+   {
+    "centrality": 5e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 4,
+    "id": "apps/web/src/components/landing/install.tsx",
+    "in_cycle": false,
+    "instability": 0.8,
+    "language": "typescript",
+    "loc": 54,
+    "test": false
+   },
+   {
+    "centrality": 1e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 1,
+    "id": "apps/web/src/components/landing/isolation.tsx",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "typescript",
+    "loc": 33,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "apps/web/src/components/landing/number.tsx",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 5,
+    "test": false
+   },
+   {
+    "centrality": 8e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 4,
+    "id": "apps/web/src/components/landing/process.tsx",
+    "in_cycle": false,
+    "instability": 0.8,
+    "language": "typescript",
+    "loc": 35,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "apps/web/src/components/landing/reveal.tsx",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 5,
+    "test": false
+   },
+   {
+    "centrality": 0.00011,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 6,
+    "id": "apps/web/src/components/landing/score-section.tsx",
+    "in_cycle": false,
+    "instability": 0.86,
+    "language": "typescript",
+    "loc": 51,
+    "test": false
+   },
+   {
+    "centrality": 9e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 7,
+    "fan_out": 1,
+    "id": "apps/web/src/components/landing/section.tsx",
+    "in_cycle": false,
+    "instability": 0.12,
+    "language": "typescript",
+    "loc": 16,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "apps/web/src/components/landing/terrain.tsx",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 10,
+    "test": false
+   },
+   {
+    "centrality": 1e-05,
+    "directory": "apps/web/src/components/micro",
+    "fan_in": 2,
+    "fan_out": 1,
+    "id": "apps/web/src/components/micro/frame.tsx",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "typescript",
+    "loc": 38,
+    "test": false
+   },
+   {
+    "centrality": 7e-05,
+    "directory": "apps/web/src/components/micro",
+    "fan_in": 1,
+    "fan_out": 2,
+    "id": "apps/web/src/components/micro/globe.tsx",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "typescript",
+    "loc": 129,
+    "test": false
+   },
+   {
+    "centrality": 0.00164,
+    "directory": "apps/web/src/components/micro",
+    "fan_in": 9,
+    "fan_out": 2,
+    "id": "apps/web/src/components/micro/marks.tsx",
+    "in_cycle": false,
+    "instability": 0.18,
+    "language": "typescript",
+    "loc": 151,
+    "test": false
+   },
+   {
+    "centrality": 8e-05,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 25,
+    "fan_out": 1,
+    "id": "apps/web/src/components/ui/button.tsx",
+    "in_cycle": false,
+    "instability": 0.04,
+    "language": "typescript",
+    "loc": 39,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 6,
+    "fan_out": 3,
+    "id": "apps/web/src/components/ui/dialog.tsx",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "typescript",
+    "loc": 89,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 12,
+    "fan_out": 1,
+    "id": "apps/web/src/components/ui/field.tsx",
+    "in_cycle": false,
+    "instability": 0.08,
+    "language": "typescript",
+    "loc": 52,
+    "test": false
+   },
+   {
+    "centrality": 6e-05,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 12,
+    "fan_out": 2,
+    "id": "apps/web/src/components/ui/marks.tsx",
+    "in_cycle": false,
+    "instability": 0.14,
+    "language": "typescript",
+    "loc": 61,
+    "test": false
+   },
+   {
+    "centrality": 0.00224,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 19,
+    "fan_out": 3,
+    "id": "apps/web/src/components/ui/panel.tsx",
+    "in_cycle": false,
+    "instability": 0.14,
+    "language": "typescript",
+    "loc": 89,
+    "test": false
+   },
+   {
+    "centrality": 2e-05,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 6,
+    "fan_out": 1,
+    "id": "apps/web/src/components/ui/table.tsx",
+    "in_cycle": false,
+    "instability": 0.14,
+    "language": "typescript",
+    "loc": 18,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 7,
+    "fan_out": 0,
+    "id": "apps/web/src/components/ui/use-action.ts",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 20,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "apps/web/src/lib",
+    "fan_in": 17,
+    "fan_out": 1,
+    "id": "apps/web/src/lib/api.ts",
+    "in_cycle": false,
+    "instability": 0.06,
+    "language": "typescript",
+    "loc": 78,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/lib",
+    "fan_in": 3,
+    "fan_out": 0,
+    "id": "apps/web/src/lib/geometry.ts",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 37,
+    "test": false
+   },
+   {
+    "centrality": 7e-05,
+    "directory": "apps/web/src/lib",
+    "fan_in": 3,
+    "fan_out": 1,
+    "id": "apps/web/src/lib/graph.ts",
+    "in_cycle": false,
+    "instability": 0.25,
+    "language": "typescript",
+    "loc": 71,
+    "test": false
+   },
+   {
+    "centrality": 0.00017,
+    "directory": "apps/web/src/lib",
+    "fan_in": 7,
+    "fan_out": 1,
+    "id": "apps/web/src/lib/self-scan.ts",
+    "in_cycle": false,
+    "instability": 0.12,
+    "language": "typescript",
+    "loc": 39,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/lib",
+    "fan_in": 28,
+    "fan_out": 0,
+    "id": "apps/web/src/lib/types.ts",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 304,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/lib",
+    "fan_in": 37,
+    "fan_out": 0,
+    "id": "apps/web/src/lib/utils.ts",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 36,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "packages/engine/src/sentinel_engine/__init__.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 1,
+    "test": false
+   },
+   {
+    "centrality": 0.00109,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 1,
+    "fan_out": 5,
+    "id": "packages/engine/src/sentinel_engine/cli.py",
+    "in_cycle": false,
+    "instability": 0.83,
+    "language": "python",
+    "loc": 96,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 16,
+    "fan_out": 0,
+    "id": "packages/engine/src/sentinel_engine/config.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 97,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 4,
+    "fan_out": 0,
+    "id": "packages/engine/src/sentinel_engine/coverage.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 84,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 2,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/duplication.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 131,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 2,
+    "fan_out": 1,
+    "id": "packages/engine/src/sentinel_engine/graph.py",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "python",
+    "loc": 89,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 5,
+    "fan_out": 1,
+    "id": "packages/engine/src/sentinel_engine/inventory.py",
+    "in_cycle": false,
+    "instability": 0.17,
+    "language": "python",
+    "loc": 179,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 2,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/metrics.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 139,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 22,
+    "fan_out": 0,
+    "id": "packages/engine/src/sentinel_engine/model.py",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "python",
+    "loc": 136,
+    "test": false
+   },
+   {
+    "centrality": 0.02038,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 7,
+    "fan_out": 14,
+    "id": "packages/engine/src/sentinel_engine/pipeline.py",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "python",
+    "loc": 209,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 2,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/push.py",
+    "in_cycle": false,
+    "instability": 0.6,
+    "language": "python",
+    "loc": 51,
+    "test": false
+   },
+   {
+    "centrality": 2e-05,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 2,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/resolve.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 166,
+    "test": false
+   },
+   {
+    "centrality": 0.00126,
+    "directory": "packages/engine/src/sentinel_engine",
+    "fan_in": 4,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/score.py",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "python",
+    "loc": 92,
+    "test": false
+   },
+   {
+    "centrality": 0.00436,
+    "directory": "packages/engine/src/sentinel_engine/languages",
+    "fan_in": 6,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/languages/__init__.py",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "python",
+    "loc": 20,
+    "test": false
+   },
+   {
+    "centrality": 3e-05,
+    "directory": "packages/engine/src/sentinel_engine/languages",
+    "fan_in": 3,
+    "fan_out": 1,
+    "id": "packages/engine/src/sentinel_engine/languages/base.py",
+    "in_cycle": false,
+    "instability": 0.25,
+    "language": "python",
+    "loc": 139,
+    "test": false
+   },
+   {
+    "centrality": 3e-05,
+    "directory": "packages/engine/src/sentinel_engine/languages",
+    "fan_in": 1,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/languages/javascript.py",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "python",
+    "loc": 150,
+    "test": false
+   },
+   {
+    "centrality": 3e-05,
+    "directory": "packages/engine/src/sentinel_engine/languages",
+    "fan_in": 1,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/languages/python.py",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "python",
+    "loc": 102,
+    "test": false
+   },
+   {
+    "centrality": 0.00849,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 6,
+    "fan_out": 7,
+    "id": "packages/engine/src/sentinel_engine/rules/__init__.py",
+    "in_cycle": false,
+    "instability": 0.54,
+    "language": "python",
+    "loc": 14,
+    "test": false
+   },
+   {
+    "centrality": 0.00036,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 2,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/rules/architecture.py",
+    "in_cycle": false,
+    "instability": 0.6,
+    "language": "python",
+    "loc": 194,
+    "test": false
+   },
+   {
+    "centrality": 0.0004,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 1,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/rules/classes.py",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "python",
+    "loc": 121,
+    "test": false
+   },
+   {
+    "centrality": 0.0002,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 1,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/rules/dependencies.py",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "python",
+    "loc": 144,
+    "test": false
+   },
+   {
+    "centrality": 0.0004,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 1,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/rules/functions.py",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "python",
+    "loc": 324,
+    "test": false
+   },
+   {
+    "centrality": 0.00316,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 7,
+    "fan_out": 6,
+    "id": "packages/engine/src/sentinel_engine/rules/registry.py",
+    "in_cycle": false,
+    "instability": 0.46,
+    "language": "python",
+    "loc": 93,
+    "test": false
+   },
+   {
+    "centrality": 0.00137,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 4,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/rules/security.py",
+    "in_cycle": false,
+    "instability": 0.33,
+    "language": "python",
+    "loc": 35,
+    "test": false
+   },
+   {
+    "centrality": 2e-05,
+    "directory": "packages/engine/src/sentinel_engine/rules",
+    "fan_in": 1,
+    "fan_out": 2,
+    "id": "packages/engine/src/sentinel_engine/rules/testing.py",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "python",
+    "loc": 54,
+    "test": false
+   },
+   {
+    "centrality": 0.00457,
+    "directory": "packages/engine/src/sentinel_engine/security",
+    "fan_in": 3,
+    "fan_out": 4,
+    "id": "packages/engine/src/sentinel_engine/security/__init__.py",
+    "in_cycle": false,
+    "instability": 0.57,
+    "language": "python",
+    "loc": 25,
+    "test": false
+   },
+   {
+    "centrality": 0.00026,
+    "directory": "packages/engine/src/sentinel_engine/security",
+    "fan_in": 2,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/security/gitleaks.py",
+    "in_cycle": false,
+    "instability": 0.6,
+    "language": "python",
+    "loc": 34,
+    "test": false
+   },
+   {
+    "centrality": 0.00032,
+    "directory": "packages/engine/src/sentinel_engine/security",
+    "fan_in": 3,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/security/osv.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 70,
+    "test": false
+   },
+   {
+    "centrality": 1e-05,
+    "directory": "packages/engine/src/sentinel_engine/security",
+    "fan_in": 5,
+    "fan_out": 1,
+    "id": "packages/engine/src/sentinel_engine/security/runner.py",
+    "in_cycle": false,
+    "instability": 0.17,
+    "language": "python",
+    "loc": 54,
+    "test": false
+   },
+   {
+    "centrality": 0.00026,
+    "directory": "packages/engine/src/sentinel_engine/security",
+    "fan_in": 2,
+    "fan_out": 3,
+    "id": "packages/engine/src/sentinel_engine/security/semgrep.py",
+    "in_cycle": false,
+    "instability": 0.6,
+    "language": "python",
+    "loc": 41,
+    "test": false
+   },
+   {
+    "centrality": 0.00118,
+    "directory": "packages/engine/tests",
+    "fan_in": 2,
+    "fan_out": 2,
+    "id": "packages/engine/tests/conftest.py",
+    "in_cycle": false,
+    "instability": 0.5,
+    "language": "python",
+    "loc": 19,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/tests",
+    "fan_in": 0,
+    "fan_out": 2,
+    "id": "packages/engine/tests/test_graph.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 97,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/tests",
+    "fan_in": 0,
+    "fan_out": 5,
+    "id": "packages/engine/tests/test_inventory_cli.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 82,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/tests",
+    "fan_in": 0,
+    "fan_out": 1,
+    "id": "packages/engine/tests/test_languages.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 63,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/tests",
+    "fan_in": 0,
+    "fan_out": 2,
+    "id": "packages/engine/tests/test_metrics.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 86,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/tests",
+    "fan_in": 0,
+    "fan_out": 4,
+    "id": "packages/engine/tests/test_rules.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 137,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/tests",
+    "fan_in": 0,
+    "fan_out": 4,
+    "id": "packages/engine/tests/test_scanners_live.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 70,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "packages/engine/tests",
+    "fan_in": 0,
+    "fan_out": 7,
+    "id": "packages/engine/tests/test_security.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 116,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "scripts",
+    "fan_in": 0,
+    "fan_out": 4,
+    "id": "scripts/landing_data.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 69,
+    "test": false
+   }
+  ]
+ },
+ "origin": {
+  "deterministic": 79,
+  "heuristic": 36
+ },
+ "rules": [
+  {
+   "category": "architecture",
+   "id": "SNT-AR000",
+   "name": "Architecture rule violation",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "architecture",
+   "id": "SNT-AR001",
+   "name": "Domain depends on an outer layer",
+   "origin": "heuristic",
+   "severity": "medium"
+  },
+  {
+   "category": "architecture",
+   "id": "SNT-AR002",
+   "name": "Controller with heavy logic",
+   "origin": "heuristic",
+   "severity": "low"
+  },
+  {
+   "category": "architecture",
+   "id": "SNT-AR003",
+   "name": "Import into another module's internals",
+   "origin": "heuristic",
+   "severity": "low"
+  },
+  {
+   "category": "architecture",
+   "id": "SNT-AR004",
+   "name": "Connection created on import",
+   "origin": "heuristic",
+   "severity": "low"
+  },
+  {
+   "category": "complexity",
+   "id": "SNT-CX001",
+   "name": "High cyclomatic complexity",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "complexity",
+   "id": "SNT-CX002",
+   "name": "High cognitive complexity",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "complexity",
+   "id": "SNT-CX003",
+   "name": "Low maintainability index",
+   "origin": "deterministic",
+   "severity": "low"
+  },
+  {
+   "category": "dependency",
+   "id": "SNT-DP001",
+   "name": "Circular import",
+   "origin": "deterministic",
+   "severity": "high"
+  },
+  {
+   "category": "dependency",
+   "id": "SNT-DP002",
+   "name": "Excessive dependencies",
+   "origin": "deterministic",
+   "severity": "low"
+  },
+  {
+   "category": "dependency",
+   "id": "SNT-DP003",
+   "name": "Coupling hub",
+   "origin": "heuristic",
+   "severity": "medium"
+  },
+  {
+   "category": "dependency",
+   "id": "SNT-DP004",
+   "name": "Unresolved relative import",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "dependency",
+   "id": "SNT-DP005",
+   "name": "Possibly unused dependency",
+   "origin": "heuristic",
+   "severity": "info"
+  },
+  {
+   "category": "duplication",
+   "id": "SNT-DU001",
+   "name": "Duplicated code",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "duplication",
+   "id": "SNT-DU002",
+   "name": "Structurally similar code",
+   "origin": "heuristic",
+   "severity": "low"
+  },
+  {
+   "category": "security",
+   "id": "SNT-SE001",
+   "name": "Exposed secret",
+   "origin": "deterministic",
+   "severity": "high"
+  },
+  {
+   "category": "security",
+   "id": "SNT-SE002",
+   "name": "Vulnerable dependency",
+   "origin": "deterministic",
+   "severity": "high"
+  },
+  {
+   "category": "security",
+   "id": "SNT-SE003",
+   "name": "Dangerous code pattern",
+   "origin": "heuristic",
+   "severity": "medium"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM001",
+   "name": "Long method",
+   "origin": "deterministic",
+   "severity": "low"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM002",
+   "name": "Excessive parameters",
+   "origin": "deterministic",
+   "severity": "low"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM003",
+   "name": "Deep nesting",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM004",
+   "name": "Excessive conditionals",
+   "origin": "deterministic",
+   "severity": "low"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM005",
+   "name": "Magic numbers",
+   "origin": "heuristic",
+   "severity": "info"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM006",
+   "name": "Unreachable code",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM007",
+   "name": "Unused function",
+   "origin": "heuristic",
+   "severity": "low"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM008",
+   "name": "Feature envy",
+   "origin": "heuristic",
+   "severity": "low"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM009",
+   "name": "Large class",
+   "origin": "deterministic",
+   "severity": "medium"
+  },
+  {
+   "category": "smell",
+   "id": "SNT-SM010",
+   "name": "God class",
+   "origin": "heuristic",
+   "severity": "high"
+  },
+  {
+   "category": "testing",
+   "id": "SNT-TS001",
+   "name": "Low test coverage",
+   "origin": "deterministic",
+   "severity": "low"
+  },
+  {
+   "category": "testing",
+   "id": "SNT-TS002",
+   "name": "Complex file not reached by tests",
+   "origin": "heuristic",
+   "severity": "low"
+  }
+ ],
+ "score": {
+  "cap": {
+   "limit": 59,
+   "reason": "has a critical security finding"
+  },
+  "components": [
+   {
+    "detail": "6.2 penalty points per 1,000 lines",
+    "name": "security",
+    "score": 44.8,
+    "weight": 30
+   },
+   {
+    "detail": "9.9 penalty points per 1,000 lines",
+    "name": "complexity",
+    "score": 50.3,
+    "weight": 20
+   },
+   {
+    "detail": "1.0 penalty points per 1,000 lines",
+    "name": "smells",
+    "score": 91.2,
+    "weight": 15
+   },
+   {
+    "detail": "0.8 penalty points per 1,000 lines",
+    "name": "dependencies",
+    "score": 86.1,
+    "weight": 10
+   },
+   {
+    "detail": "0.0 penalty points per 1,000 lines",
+    "name": "architecture",
+    "score": 100.0,
+    "weight": 5
+   },
+   {
+    "detail": "0% of lines are exact duplicates",
+    "name": "duplication",
+    "score": 100.0,
+    "weight": 10
+   },
+   {
+    "detail": "no coverage report found",
+    "name": "testing",
+    "score": null,
+    "weight": 10
+   }
+  ],
+  "grade": "F",
+  "value": 59
+ },
+ "score_method": {
+  "half_points": {
+   "architecture": 5.0,
+   "complexity": 10.0,
+   "dependencies": 5.0,
+   "security": 5.0,
+   "smells": 10.0
+  },
+  "heuristic_factor": 0.5,
+  "severity_points": {
+   "critical": 10.0,
+   "high": 5.0,
+   "info": 0.0,
+   "low": 0.5,
+   "medium": 2.0
+  },
+  "weights": {
+   "architecture": 5,
+   "complexity": 20,
+   "dependencies": 10,
+   "duplication": 10,
+   "security": 30,
+   "smells": 15,
+   "testing": 10
+  }
+ },
+ "severity": {
+  "critical": 1,
+  "high": 13,
+  "info": 15,
+  "low": 30,
+  "medium": 56
+ },
+ "summary": {
+  "analysed_files": 153,
+  "average_cognitive": 3.36,
+  "average_cyclomatic": 3.62,
+  "classes": 84,
+  "coverage_percent": null,
+  "cycles": 0,
+  "duplicated_percent": 0.0,
+  "files": 182,
+  "functions": 619,
+  "loc": 10787,
+  "max_cyclomatic": 24,
+  "source_files": 139,
+  "test_files": 14
+ },
+ "thresholds": {
+  "boolean_operators": 4,
+  "branch_chain": 7,
+  "class_loc": 300,
+  "class_methods": 20,
+  "cognitive": 15,
+  "controller_cyclomatic": 8,
+  "coupling": 20,
+  "coverage_percent": 50,
+  "cyclomatic": 10,
+  "duplicate_lines": 6,
+  "duplicate_tokens": 70,
+  "function_loc": 60,
+  "magic_numbers": 3,
+  "maintainability": 10,
+  "module_imports": 20,
+  "nesting": 4,
+  "parameters": 5
+ },
+ "tools": [
+  {
+   "findings": 0,
+   "reason": "",
+   "status": "completed",
+   "tool": "gitleaks",
+   "version": "8.30.1"
+  },
+  {
+   "findings": 18,
+   "reason": "",
+   "status": "completed",
+   "tool": "osv-scanner",
+   "version": "2.8.1"
+  },
+  {
+   "findings": 0,
+   "reason": "",
+   "status": "completed",
+   "tool": "semgrep",
+   "version": "1.190.0"
+  }
+ ],
+ "worst": {
+  "apps/api/requirements.txt": "critical",
+  "apps/api/src/sentinel_api/ai/context.py": "low",
+  "apps/api/src/sentinel_api/reports/render.py": "medium",
+  "apps/api/src/sentinel_api/routers/findings.py": "medium",
+  "apps/api/src/sentinel_api/routers/github.py": "info",
+  "apps/api/src/sentinel_api/services/findings.py": "medium",
+  "apps/api/src/sentinel_api/services/ingest.py": "medium",
+  "apps/web/next.config.ts": "low",
+  "apps/web/src/components/app/ai-review.tsx": "medium",
+  "apps/web/src/components/app/architecture.tsx": "medium",
+  "apps/web/src/components/app/auth-form.tsx": "medium",
+  "apps/web/src/components/app/finding-page.tsx": "medium",
+  "apps/web/src/components/app/findings.tsx": "high",
+  "apps/web/src/components/app/graph.tsx": "medium",
+  "apps/web/src/components/app/history.tsx": "medium",
+  "apps/web/src/components/app/metrics.tsx": "high",
+  "apps/web/src/components/app/repositories.tsx": "high",
+  "apps/web/src/components/app/repository-page.tsx": "medium",
+  "apps/web/src/components/app/security.tsx": "medium",
+  "apps/web/src/components/charts/score.tsx": "info",
+  "apps/web/src/components/charts/trend.tsx": "medium",
+  "apps/web/src/components/landing/graph-section.tsx": "low",
+  "apps/web/src/components/landing/isolation.tsx": "medium",
+  "apps/web/src/components/landing/number.tsx": "medium",
+  "apps/web/src/components/landing/reveal.tsx": "medium",
+  "apps/web/src/components/landing/terrain.tsx": "medium",
+  "apps/web/src/components/micro/globe.tsx": "info",
+  "apps/web/src/components/micro/marks.tsx": "medium",
+  "apps/web/src/components/ui/panel.tsx": "info",
+  "apps/web/src/lib/api.ts": "low",
+  "apps/web/src/lib/graph.ts": "medium",
+  "packages/engine/src/sentinel_engine/coverage.py": "medium",
+  "packages/engine/src/sentinel_engine/duplication.py": "medium",
+  "packages/engine/src/sentinel_engine/inventory.py": "medium",
+  "packages/engine/src/sentinel_engine/languages/base.py": "medium",
+  "packages/engine/src/sentinel_engine/languages/javascript.py": "medium",
+  "packages/engine/src/sentinel_engine/metrics.py": "medium",
+  "packages/engine/src/sentinel_engine/pipeline.py": "medium",
+  "packages/engine/src/sentinel_engine/rules/architecture.py": "medium",
+  "packages/engine/src/sentinel_engine/rules/classes.py": "medium",
+  "packages/engine/src/sentinel_engine/rules/dependencies.py": "medium",
+  "packages/engine/src/sentinel_engine/rules/functions.py": "medium",
+  "packages/engine/src/sentinel_engine/rules/registry.py": "low",
+  "packages/engine/src/sentinel_engine/score.py": "medium"
+ }
+}

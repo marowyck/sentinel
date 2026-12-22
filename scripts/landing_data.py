@@ -9,7 +9,12 @@ from pathlib import Path
 from sentinel_engine.config import Thresholds, load
 from sentinel_engine.pipeline import Options, analyse
 from sentinel_engine.rules import specs
-from sentinel_engine.score import HALF_POINTS, HEURISTIC_FACTOR, SEVERITY_POINTS, WEIGHTS
+from sentinel_engine.score import (
+    HALF_POINTS,
+    HEURISTIC_FACTOR,
+    SEVERITY_POINTS,
+    WEIGHTS,
+)
 
 ORDER = ("critical", "high", "medium", "low", "info")
 EXAMPLES = 4
@@ -27,16 +32,23 @@ def main(root: Path, commit: str, date: str) -> None:
             "score": result["score"],
             "summary": result["summary"],
             "severity": {name: count(findings, "severity", name) for name in ORDER},
-            "origin": {o: count(findings, "origin", o) for o in ("deterministic", "heuristic")},
+            "origin": {
+                o: count(findings, "origin", o) for o in ("deterministic", "heuristic")
+            },
             "tools": result["tools"],
             "graph": result["graph"],
             "worst": worst_by_file(findings),
             "examples": examples(root, findings),
             "rules": [
-                {k: spec.to_dict()[k] for k in ("id", "name", "category", "severity", "origin")}
+                {
+                    k: spec.to_dict()[k]
+                    for k in ("id", "name", "category", "severity", "origin")
+                }
                 for spec in specs()
             ],
-            "thresholds": {name: getattr(Thresholds(), name) for name in Thresholds.__slots__},
+            "thresholds": {
+                name: getattr(Thresholds(), name) for name in Thresholds.__slots__
+            },
             "score_method": {
                 "weights": WEIGHTS,
                 "severity_points": SEVERITY_POINTS,
@@ -65,7 +77,9 @@ def worst_by_file(findings: list[dict]) -> dict[str, str]:
 def examples(root: Path, findings: list[dict]) -> list[dict]:
     """One finding per rule, worst first, with the lines it points at."""
     chosen: dict[str, dict] = {}
-    for finding in sorted(findings, key=lambda f: (ORDER.index(f["severity"]), f["path"])):
+    for finding in sorted(
+        findings, key=lambda f: (ORDER.index(f["severity"]), f["path"])
+    ):
         if finding["start_line"] and finding["path"].endswith((".py", ".ts", ".tsx")):
             chosen.setdefault(finding["rule_id"], finding)
     fields = ("rule_id", "title", "severity", "origin", "path", "start_line", "end_line",

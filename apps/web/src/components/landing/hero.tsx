@@ -5,6 +5,7 @@ import { Frame } from "../micro/frame";
 import { Globe } from "../micro/globe";
 import { Button } from "../ui/button";
 import { Reveal } from "./reveal";
+import { Sight } from "./sight";
 
 const { graph, worst, summary } = selfScan;
 const index = new Map(graph.nodes.map((node, i) => [node.id, i]));
@@ -34,6 +35,7 @@ export function Hero() {
         </div>
         <figure className="mx-auto w-full max-w-[40rem] py-5 sm:px-7">
           <Frame className="aspect-square">
+            <Sight />
             <Globe
               nodes={nodes}
               edges={edges}

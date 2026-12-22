@@ -26,7 +26,7 @@ export function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" />
-      <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="gap-6 xl:columns-2 [&>*]:mb-6 [&>*]:break-inside-avoid">
         <Profile user={user} onChange={mutate} />
         {user.has_password && <Password />}
         <GitHub user={user} onChange={mutate} />

@@ -1,9 +1,5 @@
-"use client";
-
-import dynamic from "next/dynamic";
+import { Chamber } from "../micro/marks";
 import { Heading, Section } from "./section";
-
-const Radar = dynamic(() => import("../reactbits/Radar"), { ssr: false });
 
 const FACTS = [
   ["Never runs your code", "No installs, no build scripts, no git hooks. Files are read as text and that is all."],
@@ -17,9 +13,7 @@ export function Isolation() {
   return (
     <Section>
       <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
-        <div aria-hidden className="relative mx-auto aspect-square w-full max-w-lg">
-          <Radar color="#e4eee2" backgroundColor="#191a19" targets={0} speed={0.35} ringCount={5} spokeCount={12} ticks mouseInteraction={false} dpr={1.5} className="size-full" />
-        </div>
+        <Chamber className="mx-auto w-full max-w-lg" title="A file inside four walls whose openings never line up" />
         <div>
           <Heading>It treats every repository as hostile.</Heading>
           <dl className="mt-10 divide-y border-y">

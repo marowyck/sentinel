@@ -166,3 +166,41 @@ export function Dial({ className, title, progress }: MarkProps & { progress: num
     </Plate>
   );
 }
+
+const RINGS = [
+  { r: 132, gap: 24, turn: 20 },
+  { r: 106, gap: 40, turn: 200 },
+  { r: 80, gap: 30, turn: 110 },
+  { r: 54, gap: 50, turn: 300 },
+];
+
+/** Nested walls around one file. The openings never line up, so nothing gets straight out. */
+export function Chamber({ className, title }: MarkProps) {
+  const point = (r: number, degrees: number): Point2 => {
+    const angle = (degrees * Math.PI) / 180;
+    return [160 + Math.cos(angle) * r, 160 + Math.sin(angle) * r];
+  };
+  const wall = (r: number, from: number, to: number) => {
+    const [[x1, y1], [x2, y2]] = [point(r, from), point(r, to)];
+    return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 1 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  };
+  return (
+    <Plate box="0 0 320 320" className={className} title={title}>
+      <path d="M160 0V22M160 298V320M0 160H22M298 160H320" />
+      {Array.from({ length: 90 }, (_, i) => (
+        <path key={i} d={path([point(146, i * 4), point(i % 5 ? 150 : 155, i * 4)])} opacity={0.5} />
+      ))}
+      {RINGS.map(({ r, gap, turn }, i) => (
+        <g key={r}>
+          <path d={wall(r, turn + gap / 2, turn - gap / 2 + 360)} strokeWidth={i === 0 ? 2 : 1} />
+          <path d={wall(r - 7, turn + gap / 2, turn - gap / 2 + 360)} opacity={0.45} />
+          {[turn + gap / 2, turn - gap / 2].map((angle) => (
+            <path key={angle} d={path([point(r, angle), point(r - 7, angle)])} />
+          ))}
+        </g>
+      ))}
+      <circle cx={160} cy={160} r={93} strokeDasharray="1 5" className="spin-slow" />
+      <path d="M147 141h19l9 9v29h-28zM166 141v9h9M153 158h16M153 165h16M153 172h9" />
+    </Plate>
+  );
+}

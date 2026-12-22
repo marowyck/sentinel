@@ -10,7 +10,7 @@ const styles = cva(
         primary: "border-ink bg-ink text-ground hover:bg-white",
         outline: "border-edge bg-transparent text-ink hover:border-ink hover:bg-raised",
         quiet: "border-transparent bg-transparent text-muted hover:bg-raised hover:text-ink",
-        danger: "border-critical/70 bg-transparent text-critical hover:bg-critical/15",
+        danger: "border-critical bg-transparent text-ink hover:bg-critical/20",
       },
       size: {
         sm: "h-8 px-2.5 text-[11px]",

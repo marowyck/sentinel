@@ -15,6 +15,10 @@ import { trendPoints } from "./history";
 import { AnalysisLine, WithAnalysis } from "./repository";
 
 type SortKey = "cyclomatic" | "loc" | "maintainability" | "duplicated_lines" | "path";
+interface Sort {
+  key: SortKey;
+  down: boolean;
+}
 const COLUMNS: { key: SortKey; text: string }[] = [
   { key: "path", text: "File" },
   { key: "loc", text: "Lines" },
@@ -106,19 +110,57 @@ function Distribution({ functions }: { functions: FunctionMetrics[] }) {
   );
 }
 
+export function arrange(files: FileMetrics[], search: string, sort: Sort): FileMetrics[] {
+  const text = search.trim().toLowerCase();
+  const direction = sort.down ? -1 : 1;
+  const compare = (a: FileMetrics, b: FileMetrics) =>
+    sort.key === "path" ? a.path.localeCompare(b.path) : a[sort.key] - b[sort.key];
+  return files.filter((f) => f.path.toLowerCase().includes(text)).sort((a, b) => direction * compare(a, b));
+}
+
+/** Worst first: high numbers are bad, except for maintainability. */
+const startsDown = (key: SortKey) => key !== "path" && key !== "maintainability";
+
+function SortHeader({ column, text, sort, onSort }: { column: SortKey; text: string; sort: Sort; onSort: (sort: Sort) => void }) {
+  const active = sort.key === column;
+  const order = sort.down ? "descending" : "ascending";
+  return (
+    <th scope="col" aria-sort={active ? order : undefined} className={column === "path" ? "text-left" : "text-right"}>
+      <button
+        type="button"
+        className="whitespace-nowrap px-4 py-2.5 font-normal text-muted hover:text-ink"
+        onClick={() => onSort({ key: column, down: active ? !sort.down : startsDown(column) })}
+      >
+        {text}
+        {active && <span aria-hidden>{sort.down ? " ↓" : " ↑"}</span>}
+      </button>
+    </th>
+  );
+}
+
+function FileRow({ file, repository }: { file: FileMetrics; repository: Repository }) {
+  return (
+    <tr className="hover:bg-raised">
+      <Td className="min-w-64 break-all">
+        <Link href={`/findings?repo=${repository.id}&status=all&path=${encodeURIComponent(file.path)}`} className="underline-offset-4 hover:underline">
+          {file.path}
+        </Link>
+        {file.test && <span className="text-muted"> test</span>}
+      </Td>
+      <Td right>{formatNumber(file.loc)}</Td>
+      <Td right>{formatNumber(file.cyclomatic)}</Td>
+      <Td right>{Math.round(file.maintainability)}</Td>
+      <Td right>{formatNumber(file.duplicated_lines)}</Td>
+      <Td right>{file.coverage === null ? "n/a" : `${file.coverage}%`}</Td>
+    </tr>
+  );
+}
+
 function Files({ files, repository }: { files: FileMetrics[]; repository: Repository }) {
-  const [sort, setSort] = useState<{ key: SortKey; down: boolean }>({ key: "cyclomatic", down: true });
+  const [sort, setSort] = useState<Sort>({ key: "cyclomatic", down: true });
   const [search, setSearch] = useState("");
   const [shown, setShown] = useState(PAGE);
-  const rows = useMemo(() => {
-    const text = search.trim().toLowerCase();
-    const found = files.filter((f) => f.path.toLowerCase().includes(text));
-    const direction = sort.down ? -1 : 1;
-    return found.sort((a, b) => {
-      const [x, y] = [a[sort.key], b[sort.key]];
-      return direction * (typeof x === "string" ? x.localeCompare(String(y)) : x - Number(y));
-    });
-  }, [files, search, sort]);
+  const rows = useMemo(() => arrange(files, search, sort), [files, search, sort]);
 
   return (
     <Panel
@@ -133,40 +175,14 @@ function Files({ files, repository }: { files: FileMetrics[]; repository: Reposi
           <thead>
             <tr>
               {COLUMNS.map(({ key, text }) => (
-                <th
-                  key={key}
-                  scope="col"
-                  aria-sort={sort.key === key ? (sort.down ? "descending" : "ascending") : undefined}
-                  className={key === "path" ? "text-left" : "text-right"}
-                >
-                  <button
-                    type="button"
-                    className="whitespace-nowrap px-4 py-2.5 font-normal text-muted hover:text-ink"
-                    onClick={() => setSort({ key, down: sort.key === key ? !sort.down : key !== "path" && key !== "maintainability" })}
-                  >
-                    {text}
-                    <span aria-hidden>{sort.key === key ? (sort.down ? " ↓" : " ↑") : ""}</span>
-                  </button>
-                </th>
+                <SortHeader key={key} column={key} text={text} sort={sort} onSort={setSort} />
               ))}
               <Th right>Coverage</Th>
             </tr>
           </thead>
           <tbody>
             {rows.slice(0, shown).map((file) => (
-              <tr key={file.path} className="hover:bg-raised">
-                <Td className="min-w-64 break-all">
-                  <Link href={`/findings?repo=${repository.id}&status=all&path=${encodeURIComponent(file.path)}`} className="underline-offset-4 hover:underline">
-                    {file.path}
-                  </Link>
-                  {file.test && <span className="text-muted"> test</span>}
-                </Td>
-                <Td right>{formatNumber(file.loc)}</Td>
-                <Td right>{formatNumber(file.cyclomatic)}</Td>
-                <Td right>{Math.round(file.maintainability)}</Td>
-                <Td right>{formatNumber(file.duplicated_lines)}</Td>
-                <Td right>{file.coverage === null ? "n/a" : `${file.coverage}%`}</Td>
-              </tr>
+              <FileRow key={file.path} file={file} repository={repository} />
             ))}
           </tbody>
         </Table>

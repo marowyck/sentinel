@@ -36,9 +36,9 @@ export function ScoreSection() {
         </div>
         <div className="bg-panel p-6">
           <h3 className="font-medium">From points to a part</h3>
-          <p className="mt-4 border bg-ground px-4 py-3 text-xs">100 × h ÷ (h + points)</p>
+          <p className="mt-4 border bg-ground px-4 py-3 text-xs">100 * h / (h + points)</p>
           <p className="mt-4 text-xs text-muted">
-            h is the number of points that halves a part. Except in security, points are divided by thousands of lines, so a large project is not punished for its size.
+            Points are counted per thousand lines, so a large project is not punished for its size, and h is the amount that halves a part. Duplication and testing use percentages instead.
           </p>
         </div>
         <div className="bg-panel p-6">
