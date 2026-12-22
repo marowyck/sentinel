@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sentinel">
+  <rect width="128" height="128" rx="28" fill="#070807"/>
+  <g transform="translate(16 16) scale(3)" fill="none" stroke="#c9f7bd" stroke-width="1.75">
+    <path d="M2 16C7 7.500 12 5 16 5s9 2.500 14 11c-5 8.500-10 11-14 11S7 24.500 2 16Z"/>
+    <circle cx="16" cy="16" r="6.500"/>
+    <path d="M16 9.500c-3.500 3.500-3.500 9.500 0 13M16 9.500c3.500 3.500 3.500 9.500 0 13M9.500 16h13" stroke-width="1.250"/>
+  </g>
+</svg>
