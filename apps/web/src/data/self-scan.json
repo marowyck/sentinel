@@ -1,119 +1,119 @@
 {
- "commit": "93620f3b76553dc7f1ca33153cb8bee3a3cdf692",
- "date": "2026-12-22T17:22:49-03:00",
+ "commit": "2a403f90242039449de82a171dcc0d4fb081a9d2",
+ "date": "2026-12-22T17:46:57-03:00",
  "engine_version": "0.1.0",
  "examples": [
   {
-   "end_line": 219,
+   "end_line": 94,
    "lines": [
-    "function Findings() {",
-    "  const { repository } = useRepository();",
-    "  const params = useSearchParams();",
-    "  const router = useRouter();",
-    "  const [selected, setSelected] = useState<Set<string>>(new Set());",
-    "  const [editing, setEditing] = useState(false);",
-    "  const read = (name: string) => params.get(name) ?? \"\";",
-    "  // Open work first. \"all\" is explicit, so the address always says what is shown.",
-    "  const status = read(\"status\") || \"open\";",
-    "  const page = Math.max(1, Number(read(\"page\")) || 1);",
-    "",
-    "  const search = query({",
-    "    repository_id: repository?.id,",
-    "    severity: read(\"severity\"),"
+    "def to_markdown(data: dict[str, Any]) -> bytes:",
+    "    score, analysis, summary = data[\"score\"], data[\"analysis\"], data[\"summary\"]",
+    "    grade = f\"{score['value']} / 100 ({score['grade']})\" if score[\"grade\"] else \"not available\"",
+    "    lines = [",
+    "        f\"# Sentinel report: {_text(data['repository']['name'])}\",",
+    "        \"\",",
+    "        f\"- Health score: **{grade}**\",",
+    "        f\"- Analysed: {analysis['date']}\",",
+    "        f\"- Commit: {analysis['commit'] or 'not available'}\",",
+    "        f\"- Branch: {_text(analysis['branch'] or 'not available')}\",",
+    "        f\"- Engine: {analysis['engine_version']}\",",
+    "        \"\",",
+    "        \"## Score\",",
+    "        \"\","
    ],
-   "message": "`Findings` has a cyclomatic complexity of 24; the limit is 10.",
+   "message": "`to_markdown` has a cyclomatic complexity of 13; the limit is 10.",
    "origin": "deterministic",
-   "path": "apps/web/src/components/app/findings.tsx",
+   "path": "apps/api/src/sentinel_api/reports/render.py",
    "recommendation": "Split the function by responsibility, or replace branches with data.",
    "rule_id": "SNT-CX001",
-   "severity": "high",
-   "start_line": 34,
-   "symbol": "Findings",
+   "severity": "medium",
+   "start_line": 47,
+   "symbol": "to_markdown",
    "title": "High cyclomatic complexity"
   },
   {
-   "end_line": 219,
+   "end_line": 66,
    "lines": [
-    "function Findings() {",
-    "  const { repository } = useRepository();",
-    "  const params = useSearchParams();",
-    "  const router = useRouter();",
-    "  const [selected, setSelected] = useState<Set<string>>(new Set());",
-    "  const [editing, setEditing] = useState(false);",
-    "  const read = (name: string) => params.get(name) ?? \"\";",
-    "  // Open work first. \"all\" is explicit, so the address always says what is shown.",
-    "  const status = read(\"status\") || \"open\";",
-    "  const page = Math.max(1, Number(read(\"page\")) || 1);",
-    "",
-    "  const search = query({",
-    "    repository_id: repository?.id,",
-    "    severity: read(\"severity\"),"
+    "def record(db: Session, analysis: Analysis, result: dict[str, Any]) -> None:",
+    "    \"\"\"Store one analysis: update known findings, add new ones, resolve what is gone.\"\"\"",
+    "    repository_id = analysis.repository_id",
+    "    known = {",
+    "        f.fingerprint: f",
+    "        for f in db.scalars(select(Finding).where(Finding.repository_id == repository_id))",
+    "    }",
+    "    seen: set[str] = set()",
+    "    for item in result[\"findings\"]:",
+    "        seen.add(item[\"fingerprint\"])",
+    "        finding = known.get(item[\"fingerprint\"])",
+    "        if finding is None:",
+    "            finding = _create(db, repository_id, item)",
+    "        else:"
    ],
-   "message": "`Findings` has a cognitive complexity of 42; the limit is 15.",
+   "message": "`record` has a cognitive complexity of 16; the limit is 15.",
    "origin": "deterministic",
-   "path": "apps/web/src/components/app/findings.tsx",
+   "path": "apps/api/src/sentinel_api/services/findings.py",
    "recommendation": "Flatten nesting first, then extract the steps that remain.",
    "rule_id": "SNT-CX002",
-   "severity": "high",
-   "start_line": 34,
-   "symbol": "Findings",
+   "severity": "medium",
+   "start_line": 30,
+   "symbol": "record",
    "title": "High cognitive complexity"
   },
   {
-   "end_line": 52,
+   "end_line": 109,
    "lines": [
-    "def _filtered(",
-    "    query: Select, user_id: uuid.UUID, repository_id: uuid.UUID | None, severity: list | None,",
-    "    status: list | None, category: Many, origin: Many, rule: str | None, path: str | None,",
-    "    q: str | None,",
-    ") -> Select:  # fmt: skip",
-    "    query = query.join(Repository, Finding.repository_id == Repository.id)",
-    "    query = query.where(Repository.owner_id == user_id)",
-    "    if repository_id:",
-    "        query = query.where(Finding.repository_id == repository_id)",
-    "    if rule:",
-    "        query = query.where(Finding.rule_id == rule)",
-    "    if path:",
-    "        query = query.where(Finding.path == path)",
-    "    pairs = ((Finding.severity, severity), (Finding.status, status),"
+    "def _match(streams: list[Stream], kind: str, window: int, min_lines: int) -> list[Clone]:",
+    "    keys = [",
+    "        [t.text if kind == \"textual\" else _ABSTRACT.get(t.type, t.text) for t in tokens]",
+    "        for _, tokens in streams",
+    "    ]",
+    "    seen: dict[int, list[tuple[int, int]]] = {}",
+    "    clones: list[Clone] = []",
+    "    for index, stream in enumerate(keys):",
+    "        position, covered = 0, 0",
+    "        for position, digest in enumerate(_rolling(stream, window)):",
+    "            bucket = seen.setdefault(digest, [])",
+    "            if position >= covered:",
+    "                best = _longest(keys, bucket, index, position, window)",
+    "                if best:"
    ],
-   "message": "`_filtered` has a parameter count of 10; the limit is 5.",
+   "message": "`_match` has a nesting depth of 5; the limit is 4.",
    "origin": "deterministic",
-   "path": "apps/api/src/sentinel_api/routers/findings.py",
-   "recommendation": "Group related parameters into an object, or split the function.",
-   "rule_id": "SNT-SM002",
+   "path": "packages/engine/src/sentinel_engine/duplication.py",
+   "recommendation": "Use guard clauses, or extract the inner block.",
+   "rule_id": "SNT-SM003",
    "severity": "medium",
-   "start_line": 31,
-   "symbol": "_filtered",
-   "title": "Excessive parameters"
+   "start_line": 88,
+   "symbol": "_match",
+   "title": "Deep nesting"
   },
   {
-   "end_line": 6,
+   "end_line": 1,
    "lines": [
-    "const Radar = dynamic(() => import(\"../reactbits/Radar\"), { ssr: false });",
+    "\"\"\"One analysis, from a directory on disk to a serialisable result.\"\"\"",
     "",
-    "const FACTS = [",
-    "  [\"Never runs your code\", \"No installs, no build scripts, no git hooks. Files are read as text and that is all.\"],",
-    "  [\"Works in a sealed container\", \"No root, no extra privileges, a read-only system, and limits on memory, processor and time.\"],",
-    "  [\"Hides secrets at once\", \"A key found in your code is masked before it is saved, shown, exported or sent anywhere.\"],",
-    "  [\"Refuses hostile archives\", \"Path tricks, links and zip bombs are rejected before anything is written.\"],",
-    "  [\"Admits what it missed\", \"If a scanner fails, the analysis is marked partial. It never shows zero for something it did not check.\"],",
-    "];",
+    "from __future__ import annotations",
     "",
-    "export function Isolation() {",
-    "  return (",
-    "    <Section>",
-    "      <div className=\"grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]\">"
+    "import re",
+    "from collections import Counter",
+    "from collections.abc import Callable, Collection",
+    "from dataclasses import asdict, dataclass",
+    "from pathlib import Path",
+    "from typing import Any",
+    "",
+    "from . import __version__, coverage, duplication, graph, inventory, metrics, score, security",
+    "from .config import Config, load",
+    "from .languages import adapter_for"
    ],
-   "message": "`../reactbits/Radar` does not match any file.",
-   "origin": "deterministic",
-   "path": "apps/web/src/components/landing/isolation.tsx",
-   "recommendation": "Fix the path, or exclude the file if it is generated during the build.",
-   "rule_id": "SNT-DP004",
+   "message": "7 files import this one and it imports 14.",
+   "origin": "heuristic",
+   "path": "packages/engine/src/sentinel_engine/pipeline.py",
+   "recommendation": "Separate the stable part others rely on from the part that changes.",
+   "rule_id": "SNT-DP003",
    "severity": "medium",
-   "start_line": 6,
-   "symbol": "../reactbits/Radar",
-   "title": "Unresolved relative import"
+   "start_line": 1,
+   "symbol": "file",
+   "title": "Coupling hub"
   }
  ],
  "graph": {
@@ -439,25 +439,25 @@
    },
    {
     "kind": "static",
-    "line": 10,
+    "line": 11,
     "source": "apps/api/src/sentinel_api/routers/findings.py",
     "target": "apps/api/src/sentinel_api/deps.py"
    },
    {
     "kind": "static",
-    "line": 11,
+    "line": 12,
     "source": "apps/api/src/sentinel_api/routers/findings.py",
     "target": "apps/api/src/sentinel_api/models.py"
    },
    {
     "kind": "static",
-    "line": 12,
+    "line": 13,
     "source": "apps/api/src/sentinel_api/routers/findings.py",
     "target": "apps/api/src/sentinel_api/schemas.py"
    },
    {
     "kind": "static",
-    "line": 13,
+    "line": 14,
     "source": "apps/api/src/sentinel_api/routers/findings.py",
     "target": "apps/api/src/sentinel_api/services/findings.py"
    },
@@ -781,27 +781,33 @@
    },
    {
     "kind": "static",
-    "line": 4,
+    "line": 5,
     "source": "apps/api/tests/test_auth.py",
     "target": "apps/api/src/sentinel_api/crypto.py"
    },
    {
     "kind": "static",
-    "line": 5,
+    "line": 6,
+    "source": "apps/api/tests/test_auth.py",
+    "target": "apps/api/src/sentinel_api/deps.py"
+   },
+   {
+    "kind": "static",
+    "line": 7,
     "source": "apps/api/tests/test_auth.py",
     "target": "apps/api/src/sentinel_api/models.py"
    },
    {
-    "kind": "lazy",
-    "line": 137,
+    "kind": "static",
+    "line": 8,
     "source": "apps/api/tests/test_auth.py",
-    "target": "apps/api/src/sentinel_api/routers/github.py"
+    "target": "apps/api/src/sentinel_api/settings.py"
    },
    {
     "kind": "lazy",
-    "line": 138,
+    "line": 140,
     "source": "apps/api/tests/test_auth.py",
-    "target": "apps/api/src/sentinel_api/settings.py"
+    "target": "apps/api/src/sentinel_api/routers/github.py"
    },
    {
     "kind": "static",
@@ -1656,44 +1662,50 @@
     "target": "apps/web/src/components/ui/panel.tsx"
    },
    {
-    "kind": "static",
+    "kind": "type",
     "line": 5,
     "source": "apps/web/src/components/app/repositories.tsx",
-    "target": "apps/web/src/lib/utils.ts"
+    "target": "apps/web/src/lib/types.ts"
    },
    {
     "kind": "static",
     "line": 6,
     "source": "apps/web/src/components/app/repositories.tsx",
-    "target": "apps/web/src/components/ui/button.tsx"
+    "target": "apps/web/src/lib/utils.ts"
    },
    {
     "kind": "static",
     "line": 7,
     "source": "apps/web/src/components/app/repositories.tsx",
-    "target": "apps/web/src/components/ui/marks.tsx"
+    "target": "apps/web/src/components/ui/button.tsx"
    },
    {
     "kind": "static",
     "line": 8,
     "source": "apps/web/src/components/app/repositories.tsx",
-    "target": "apps/web/src/components/ui/panel.tsx"
+    "target": "apps/web/src/components/ui/marks.tsx"
    },
    {
     "kind": "static",
     "line": 9,
     "source": "apps/web/src/components/app/repositories.tsx",
-    "target": "apps/web/src/components/ui/table.tsx"
+    "target": "apps/web/src/components/ui/panel.tsx"
    },
    {
     "kind": "static",
     "line": 10,
     "source": "apps/web/src/components/app/repositories.tsx",
-    "target": "apps/web/src/components/app/add-repository.tsx"
+    "target": "apps/web/src/components/ui/table.tsx"
    },
    {
     "kind": "static",
     "line": 11,
+    "source": "apps/web/src/components/app/repositories.tsx",
+    "target": "apps/web/src/components/app/add-repository.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
     "source": "apps/web/src/components/app/repositories.tsx",
     "target": "apps/web/src/components/app/repository.tsx"
    },
@@ -2239,6 +2251,12 @@
    },
    {
     "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/landing/hero.tsx",
+    "target": "apps/web/src/components/landing/sight.tsx"
+   },
+   {
+    "kind": "static",
     "line": 4,
     "source": "apps/web/src/components/landing/install.tsx",
     "target": "apps/web/src/lib/self-scan.ts"
@@ -2263,7 +2281,13 @@
    },
    {
     "kind": "static",
-    "line": 4,
+    "line": 1,
+    "source": "apps/web/src/components/landing/isolation.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
     "source": "apps/web/src/components/landing/isolation.tsx",
     "target": "apps/web/src/components/landing/section.tsx"
    },
@@ -2446,6 +2470,120 @@
     "line": 4,
     "source": "apps/web/src/lib/self-scan.ts",
     "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/app/analysis-status.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/app/code.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/app/findings-table.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/app/status-dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/charts/bars.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/charts/score.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/charts/trend.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 12,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "type",
+    "line": 13,
+    "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/components/app/auth-form.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/components/app/history.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/components/app/metrics.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/components/charts/trend.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/lib/api.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/lib/geometry.ts"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/lib/graph.ts"
+   },
+   {
+    "kind": "type",
+    "line": 9,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/lib/types.ts"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/lib/utils.ts"
    },
    {
     "kind": "static",
@@ -2767,19 +2905,25 @@
    },
    {
     "kind": "static",
-    "line": 9,
+    "line": 10,
+    "source": "packages/engine/src/sentinel_engine/rules/dependencies.py",
+    "target": "packages/engine/src/sentinel_engine/inventory.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
     "source": "packages/engine/src/sentinel_engine/rules/dependencies.py",
     "target": "packages/engine/src/sentinel_engine/model.py"
    },
    {
     "kind": "static",
-    "line": 10,
+    "line": 12,
     "source": "packages/engine/src/sentinel_engine/rules/dependencies.py",
     "target": "packages/engine/src/sentinel_engine/resolve.py"
    },
    {
     "kind": "static",
-    "line": 11,
+    "line": 13,
     "source": "packages/engine/src/sentinel_engine/rules/dependencies.py",
     "target": "packages/engine/src/sentinel_engine/rules/registry.py"
    },
@@ -2907,17 +3051,23 @@
     "kind": "static",
     "line": 8,
     "source": "packages/engine/src/sentinel_engine/security/osv.py",
-    "target": "packages/engine/src/sentinel_engine/model.py"
+    "target": "packages/engine/src/sentinel_engine/inventory.py"
    },
    {
     "kind": "static",
     "line": 9,
     "source": "packages/engine/src/sentinel_engine/security/osv.py",
-    "target": "packages/engine/src/sentinel_engine/rules/security.py"
+    "target": "packages/engine/src/sentinel_engine/model.py"
    },
    {
     "kind": "static",
     "line": 10,
+    "source": "packages/engine/src/sentinel_engine/security/osv.py",
+    "target": "packages/engine/src/sentinel_engine/rules/security.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
     "source": "packages/engine/src/sentinel_engine/security/osv.py",
     "target": "packages/engine/src/sentinel_engine/security/runner.py"
    },
@@ -3130,11 +3280,29 @@
     "line": 12,
     "source": "scripts/landing_data.py",
     "target": "packages/engine/src/sentinel_engine/score.py"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "scripts/rules_doc.py",
+    "target": "packages/engine/src/sentinel_engine/config.py"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "scripts/rules_doc.py",
+    "target": "packages/engine/src/sentinel_engine/rules/__init__.py"
+   },
+   {
+    "kind": "static",
+    "line": 11,
+    "source": "scripts/rules_doc.py",
+    "target": "packages/engine/src/sentinel_engine/security/semgrep.py"
    }
   ],
   "externals": [
    {
-    "importers": 40,
+    "importers": 39,
     "name": "next"
    },
    {
@@ -3142,11 +3310,11 @@
     "name": "typing"
    },
    {
-    "importers": 26,
+    "importers": 27,
     "name": "pathlib"
    },
    {
-    "importers": 24,
+    "importers": 25,
     "name": "react"
    },
    {
@@ -3191,15 +3359,15 @@
    },
    {
     "importers": 6,
+    "name": "os"
+   },
+   {
+    "importers": 6,
     "name": "tree_sitter"
    },
    {
     "importers": 5,
     "name": "functools"
-   },
-   {
-    "importers": 5,
-    "name": "os"
    },
    {
     "importers": 5,
@@ -3211,11 +3379,23 @@
    },
    {
     "importers": 4,
+    "name": "pydantic"
+   },
+   {
+    "importers": 4,
     "name": "dramatiq"
    },
    {
     "importers": 4,
+    "name": "vitest"
+   },
+   {
+    "importers": 4,
     "name": "lucide-react"
+   },
+   {
+    "importers": 4,
+    "name": "sys"
    },
    {
     "importers": 3,
@@ -3231,7 +3411,7 @@
    },
    {
     "importers": 3,
-    "name": "pydantic"
+    "name": "starlette"
    },
    {
     "importers": 3,
@@ -3246,10 +3426,6 @@
     "name": "shutil"
    },
    {
-    "importers": 3,
-    "name": "sys"
-   },
-   {
     "importers": 2,
     "name": "alembic"
    },
@@ -3260,10 +3436,6 @@
    {
     "importers": 2,
     "name": "time"
-   },
-   {
-    "importers": 2,
-    "name": "starlette"
    },
    {
     "importers": 2,
@@ -3283,7 +3455,23 @@
    },
    {
     "importers": 2,
+    "name": "@playwright/test"
+   },
+   {
+    "importers": 2,
+    "name": "node:path"
+   },
+   {
+    "importers": 2,
     "name": "radix-ui"
+   },
+   {
+    "importers": 2,
+    "name": "@testing-library/react"
+   },
+   {
+    "importers": 2,
+    "name": "yaml"
    },
    {
     "importers": 2,
@@ -3315,11 +3503,11 @@
    },
    {
     "importers": 1,
-    "name": "weasyprint"
+    "name": "jinja2"
    },
    {
     "importers": 1,
-    "name": "jinja2"
+    "name": "weasyprint"
    },
    {
     "importers": 1,
@@ -3331,19 +3519,39 @@
    },
    {
     "importers": 1,
-    "name": "eslint"
-   },
-   {
-    "importers": 1,
     "name": "eslint-config-next"
    },
    {
     "importers": 1,
-    "name": "elkjs"
+    "name": "eslint"
+   },
+   {
+    "importers": 1,
+    "name": "node:http"
+   },
+   {
+    "importers": 1,
+    "name": "@vitejs/plugin-react"
+   },
+   {
+    "importers": 1,
+    "name": "@axe-core/playwright"
+   },
+   {
+    "importers": 1,
+    "name": "node:child_process"
+   },
+   {
+    "importers": 1,
+    "name": "node:fs"
    },
    {
     "importers": 1,
     "name": "@xyflow/react"
+   },
+   {
+    "importers": 1,
+    "name": "elkjs"
    },
    {
     "importers": 1,
@@ -3367,11 +3575,15 @@
    },
    {
     "importers": 1,
-    "name": "argparse"
+    "name": "@testing-library/user-event"
    },
    {
     "importers": 1,
-    "name": "yaml"
+    "name": "@testing-library/jest-dom"
+   },
+   {
+    "importers": 1,
+    "name": "argparse"
    },
    {
     "importers": 1,
@@ -3456,7 +3668,7 @@
     "test": false
    },
    {
-    "centrality": 8e-05,
+    "centrality": 7e-05,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 5,
     "fan_out": 1,
@@ -3468,15 +3680,15 @@
     "test": false
    },
    {
-    "centrality": 0.00088,
+    "centrality": 0.0008,
     "directory": "apps/api/src/sentinel_api",
-    "fan_in": 11,
+    "fan_in": 12,
     "fan_out": 4,
     "id": "apps/api/src/sentinel_api/deps.py",
     "in_cycle": false,
-    "instability": 0.27,
+    "instability": 0.25,
     "language": "python",
-    "loc": 93,
+    "loc": 94,
     "test": false
    },
    {
@@ -3492,7 +3704,7 @@
     "test": false
    },
    {
-    "centrality": 0.00693,
+    "centrality": 0.00618,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 1,
     "fan_out": 14,
@@ -3528,7 +3740,7 @@
     "test": false
    },
    {
-    "centrality": 0.00027,
+    "centrality": 0.00024,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 8,
     "fan_out": 2,
@@ -3552,7 +3764,7 @@
     "test": false
    },
    {
-    "centrality": 0.006,
+    "centrality": 0.00535,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 4,
     "fan_out": 4,
@@ -3600,7 +3812,7 @@
     "test": false
    },
    {
-    "centrality": 0.00076,
+    "centrality": 0.00068,
     "directory": "apps/api/src/sentinel_api/ai",
     "fan_in": 3,
     "fan_out": 5,
@@ -3612,7 +3824,7 @@
     "test": false
    },
    {
-    "centrality": 0.00084,
+    "centrality": 0.00075,
     "directory": "apps/api/src/sentinel_api/reports",
     "fan_in": 1,
     "fan_out": 2,
@@ -3624,7 +3836,7 @@
     "test": false
    },
    {
-    "centrality": 0.00102,
+    "centrality": 0.00091,
     "directory": "apps/api/src/sentinel_api/reports",
     "fan_in": 1,
     "fan_out": 2,
@@ -3660,7 +3872,7 @@
     "test": false
    },
    {
-    "centrality": 0.00111,
+    "centrality": 0.00099,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 7,
@@ -3672,7 +3884,7 @@
     "test": false
    },
    {
-    "centrality": 0.00206,
+    "centrality": 0.00184,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 2,
     "fan_out": 6,
@@ -3684,7 +3896,7 @@
     "test": false
    },
    {
-    "centrality": 0.00013,
+    "centrality": 0.00011,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 4,
@@ -3692,11 +3904,11 @@
     "in_cycle": false,
     "instability": 0.8,
     "language": "python",
-    "loc": 143,
+    "loc": 140,
     "test": false
    },
    {
-    "centrality": 0.00055,
+    "centrality": 0.00047,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 2,
     "fan_out": 5,
@@ -3708,7 +3920,7 @@
     "test": false
    },
    {
-    "centrality": 4e-05,
+    "centrality": 3e-05,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 4,
@@ -3720,7 +3932,7 @@
     "test": false
    },
    {
-    "centrality": 0.00187,
+    "centrality": 0.00166,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 3,
     "fan_out": 6,
@@ -3732,7 +3944,7 @@
     "test": false
    },
    {
-    "centrality": 0.00041,
+    "centrality": 0.00036,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 8,
@@ -3744,7 +3956,7 @@
     "test": false
    },
    {
-    "centrality": 0.0035,
+    "centrality": 0.00313,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 7,
@@ -3756,7 +3968,7 @@
     "test": false
    },
    {
-    "centrality": 5e-05,
+    "centrality": 4e-05,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 4,
@@ -3780,7 +3992,7 @@
     "test": false
    },
    {
-    "centrality": 0.01445,
+    "centrality": 0.01287,
     "directory": "apps/api/src/sentinel_api/services",
     "fan_in": 5,
     "fan_out": 8,
@@ -3816,7 +4028,7 @@
     "test": false
    },
    {
-    "centrality": 0.00983,
+    "centrality": 0.00872,
     "directory": "apps/api/tests",
     "fan_in": 5,
     "fan_out": 5,
@@ -3843,12 +4055,12 @@
     "centrality": 0.0,
     "directory": "apps/api/tests",
     "fan_in": 0,
-    "fan_out": 5,
+    "fan_out": 6,
     "id": "apps/api/tests/test_auth.py",
     "in_cycle": false,
     "instability": 1.0,
     "language": "python",
-    "loc": 151,
+    "loc": 167,
     "test": true
    },
    {
@@ -3896,7 +4108,19 @@
     "in_cycle": false,
     "instability": null,
     "language": "javascript",
-    "loc": 14,
+    "loc": 16,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/forwarded.cjs",
+    "in_cycle": false,
+    "instability": null,
+    "language": "javascript",
+    "loc": 11,
     "test": false
    },
    {
@@ -3910,6 +4134,42 @@
     "language": "typescript",
     "loc": 35,
     "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/playwright.config.ts",
+    "in_cycle": false,
+    "instability": null,
+    "language": "typescript",
+    "loc": 13,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/vitest.config.mts",
+    "in_cycle": false,
+    "instability": null,
+    "language": "typescript",
+    "loc": 8,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/e2e",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/e2e/flow.spec.ts",
+    "in_cycle": false,
+    "instability": null,
+    "language": "typescript",
+    "loc": 138,
+    "test": true
    },
    {
     "centrality": 0.0,
@@ -4140,7 +4400,7 @@
     "test": false
    },
    {
-    "centrality": 0.00033,
+    "centrality": 0.00027,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 7,
@@ -4152,7 +4412,7 @@
     "test": false
    },
    {
-    "centrality": 0.00061,
+    "centrality": 0.00054,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 12,
@@ -4164,19 +4424,19 @@
     "test": false
    },
    {
-    "centrality": 0.00013,
+    "centrality": 0.00021,
     "directory": "apps/web/src/components/app",
-    "fan_in": 2,
+    "fan_in": 3,
     "fan_out": 5,
     "id": "apps/web/src/components/app/analysis-status.tsx",
     "in_cycle": false,
-    "instability": 0.71,
+    "instability": 0.62,
     "language": "typescript",
     "loc": 70,
     "test": false
    },
    {
-    "centrality": 0.00061,
+    "centrality": 0.00054,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 12,
@@ -4188,13 +4448,13 @@
     "test": false
    },
    {
-    "centrality": 0.0007,
+    "centrality": 0.00073,
     "directory": "apps/web/src/components/app",
-    "fan_in": 2,
+    "fan_in": 3,
     "fan_out": 6,
     "id": "apps/web/src/components/app/auth-form.tsx",
     "in_cycle": false,
-    "instability": 0.75,
+    "instability": 0.67,
     "language": "typescript",
     "loc": 93,
     "test": false
@@ -4202,17 +4462,17 @@
    {
     "centrality": 0.0,
     "directory": "apps/web/src/components/app",
-    "fan_in": 2,
+    "fan_in": 3,
     "fan_out": 1,
     "id": "apps/web/src/components/app/code.tsx",
     "in_cycle": false,
-    "instability": 0.33,
+    "instability": 0.25,
     "language": "typescript",
     "loc": 21,
     "test": false
    },
    {
-    "centrality": 0.00065,
+    "centrality": 0.00058,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 9,
@@ -4226,17 +4486,17 @@
    {
     "centrality": 0.00039,
     "directory": "apps/web/src/components/app",
-    "fan_in": 4,
+    "fan_in": 5,
     "fan_out": 3,
     "id": "apps/web/src/components/app/findings-table.tsx",
     "in_cycle": false,
-    "instability": 0.43,
+    "instability": 0.38,
     "language": "typescript",
     "loc": 79,
     "test": false
    },
    {
-    "centrality": 0.00065,
+    "centrality": 0.00058,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 10,
@@ -4244,7 +4504,7 @@
     "in_cycle": false,
     "instability": 0.91,
     "language": "typescript",
-    "loc": 208,
+    "loc": 215,
     "test": false
    },
    {
@@ -4256,11 +4516,11 @@
     "in_cycle": false,
     "instability": 0.6,
     "language": "typescript",
-    "loc": 120,
+    "loc": 122,
     "test": false
    },
    {
-    "centrality": 0.00057,
+    "centrality": 0.0005,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 10,
@@ -4272,31 +4532,31 @@
     "test": false
    },
    {
-    "centrality": 0.00065,
+    "centrality": 0.00069,
     "directory": "apps/web/src/components/app",
-    "fan_in": 3,
+    "fan_in": 4,
     "fan_out": 9,
     "id": "apps/web/src/components/app/history.tsx",
     "in_cycle": false,
-    "instability": 0.75,
+    "instability": 0.69,
     "language": "typescript",
     "loc": 90,
     "test": false
    },
    {
-    "centrality": 0.00061,
+    "centrality": 0.00067,
     "directory": "apps/web/src/components/app",
-    "fan_in": 1,
+    "fan_in": 2,
     "fan_out": 11,
     "id": "apps/web/src/components/app/metrics.tsx",
     "in_cycle": false,
-    "instability": 0.92,
+    "instability": 0.85,
     "language": "typescript",
-    "loc": 173,
+    "loc": 184,
     "test": false
    },
    {
-    "centrality": 0.00044,
+    "centrality": 0.00039,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 8,
@@ -4308,19 +4568,19 @@
     "test": false
    },
    {
-    "centrality": 0.00061,
+    "centrality": 0.00054,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
-    "fan_out": 7,
+    "fan_out": 8,
     "id": "apps/web/src/components/app/repositories.tsx",
     "in_cycle": false,
-    "instability": 0.88,
+    "instability": 0.89,
     "language": "typescript",
-    "loc": 77,
+    "loc": 81,
     "test": false
    },
    {
-    "centrality": 0.00083,
+    "centrality": 0.00074,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 12,
@@ -4332,7 +4592,7 @@
     "test": false
    },
    {
-    "centrality": 0.00026,
+    "centrality": 0.00023,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 8,
@@ -4344,7 +4604,7 @@
     "test": false
    },
    {
-    "centrality": 0.00012,
+    "centrality": 8e-05,
     "directory": "apps/web/src/components/app",
     "fan_in": 9,
     "fan_out": 5,
@@ -4356,7 +4616,7 @@
     "test": false
    },
    {
-    "centrality": 0.00057,
+    "centrality": 0.0005,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 9,
@@ -4368,7 +4628,7 @@
     "test": false
    },
    {
-    "centrality": 0.00044,
+    "centrality": 0.00039,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 8,
@@ -4380,7 +4640,7 @@
     "test": false
    },
    {
-    "centrality": 0.00039,
+    "centrality": 0.00035,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 7,
@@ -4392,25 +4652,25 @@
     "test": false
    },
    {
-    "centrality": 0.00044,
+    "centrality": 0.00046,
     "directory": "apps/web/src/components/app",
-    "fan_in": 2,
+    "fan_in": 3,
     "fan_out": 6,
     "id": "apps/web/src/components/app/status-dialog.tsx",
     "in_cycle": false,
-    "instability": 0.75,
+    "instability": 0.67,
     "language": "typescript",
     "loc": 59,
     "test": false
    },
    {
-    "centrality": 0.00022,
+    "centrality": 0.0002,
     "directory": "apps/web/src/components/charts",
-    "fan_in": 6,
+    "fan_in": 7,
     "fan_out": 3,
     "id": "apps/web/src/components/charts/bars.tsx",
     "in_cycle": false,
-    "instability": 0.33,
+    "instability": 0.3,
     "language": "typescript",
     "loc": 74,
     "test": false
@@ -4418,29 +4678,29 @@
    {
     "centrality": 1e-05,
     "directory": "apps/web/src/components/charts",
-    "fan_in": 3,
+    "fan_in": 4,
     "fan_out": 2,
     "id": "apps/web/src/components/charts/score.tsx",
     "in_cycle": false,
-    "instability": 0.4,
+    "instability": 0.33,
     "language": "typescript",
     "loc": 58,
     "test": false
    },
    {
-    "centrality": 0.00026,
+    "centrality": 0.00028,
     "directory": "apps/web/src/components/charts",
-    "fan_in": 3,
+    "fan_in": 5,
     "fan_out": 2,
     "id": "apps/web/src/components/charts/trend.tsx",
     "in_cycle": false,
-    "instability": 0.4,
+    "instability": 0.29,
     "language": "typescript",
     "loc": 112,
     "test": false
    },
    {
-    "centrality": 6e-05,
+    "centrality": 5e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 5,
@@ -4452,7 +4712,7 @@
     "test": false
    },
    {
-    "centrality": 9e-05,
+    "centrality": 8e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 6,
@@ -4464,7 +4724,7 @@
     "test": false
    },
    {
-    "centrality": 9e-05,
+    "centrality": 8e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 5,
@@ -4476,7 +4736,7 @@
     "test": false
    },
    {
-    "centrality": 0.00015,
+    "centrality": 0.00014,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 6,
@@ -4484,23 +4744,23 @@
     "in_cycle": false,
     "instability": 0.86,
     "language": "typescript",
-    "loc": 41,
+    "loc": 49,
     "test": false
    },
    {
-    "centrality": 0.00015,
+    "centrality": 0.00017,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
-    "fan_out": 6,
+    "fan_out": 7,
     "id": "apps/web/src/components/landing/hero.tsx",
     "in_cycle": false,
-    "instability": 0.86,
+    "instability": 0.88,
     "language": "typescript",
-    "loc": 50,
+    "loc": 52,
     "test": false
    },
    {
-    "centrality": 5e-05,
+    "centrality": 4e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 4,
@@ -4512,15 +4772,15 @@
     "test": false
    },
    {
-    "centrality": 1e-05,
+    "centrality": 2e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
-    "fan_out": 1,
+    "fan_out": 2,
     "id": "apps/web/src/components/landing/isolation.tsx",
     "in_cycle": false,
-    "instability": 0.5,
+    "instability": 0.67,
     "language": "typescript",
-    "loc": 33,
+    "loc": 29,
     "test": false
    },
    {
@@ -4536,7 +4796,7 @@
     "test": false
    },
    {
-    "centrality": 8e-05,
+    "centrality": 6e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 4,
@@ -4560,7 +4820,7 @@
     "test": false
    },
    {
-    "centrality": 0.00011,
+    "centrality": 0.0001,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 6,
@@ -4572,7 +4832,7 @@
     "test": false
    },
    {
-    "centrality": 9e-05,
+    "centrality": 6e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 7,
     "fan_out": 1,
@@ -4581,6 +4841,18 @@
     "instability": 0.12,
     "language": "typescript",
     "loc": 16,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 0,
+    "id": "apps/web/src/components/landing/sight.tsx",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 11,
     "test": false
    },
    {
@@ -4608,7 +4880,7 @@
     "test": false
    },
    {
-    "centrality": 7e-05,
+    "centrality": 6e-05,
     "directory": "apps/web/src/components/micro",
     "fan_in": 1,
     "fan_out": 2,
@@ -4620,19 +4892,19 @@
     "test": false
    },
    {
-    "centrality": 0.00164,
+    "centrality": 0.00152,
     "directory": "apps/web/src/components/micro",
-    "fan_in": 9,
+    "fan_in": 10,
     "fan_out": 2,
     "id": "apps/web/src/components/micro/marks.tsx",
     "in_cycle": false,
-    "instability": 0.18,
+    "instability": 0.17,
     "language": "typescript",
-    "loc": 151,
+    "loc": 186,
     "test": false
    },
    {
-    "centrality": 8e-05,
+    "centrality": 7e-05,
     "directory": "apps/web/src/components/ui",
     "fan_in": 25,
     "fan_out": 1,
@@ -4644,13 +4916,13 @@
     "test": false
    },
    {
-    "centrality": 0.0,
+    "centrality": 4e-05,
     "directory": "apps/web/src/components/ui",
-    "fan_in": 6,
+    "fan_in": 7,
     "fan_out": 3,
     "id": "apps/web/src/components/ui/dialog.tsx",
     "in_cycle": false,
-    "instability": 0.33,
+    "instability": 0.3,
     "language": "typescript",
     "loc": 89,
     "test": false
@@ -4668,19 +4940,19 @@
     "test": false
    },
    {
-    "centrality": 6e-05,
+    "centrality": 3e-05,
     "directory": "apps/web/src/components/ui",
-    "fan_in": 12,
+    "fan_in": 13,
     "fan_out": 2,
     "id": "apps/web/src/components/ui/marks.tsx",
     "in_cycle": false,
-    "instability": 0.14,
+    "instability": 0.13,
     "language": "typescript",
     "loc": 61,
     "test": false
    },
    {
-    "centrality": 0.00224,
+    "centrality": 0.002,
     "directory": "apps/web/src/components/ui",
     "fan_in": 19,
     "fan_out": 3,
@@ -4718,11 +4990,11 @@
    {
     "centrality": 4e-05,
     "directory": "apps/web/src/lib",
-    "fan_in": 17,
+    "fan_in": 18,
     "fan_out": 1,
     "id": "apps/web/src/lib/api.ts",
     "in_cycle": false,
-    "instability": 0.06,
+    "instability": 0.05,
     "language": "typescript",
     "loc": 78,
     "test": false
@@ -4730,7 +5002,7 @@
    {
     "centrality": 0.0,
     "directory": "apps/web/src/lib",
-    "fan_in": 3,
+    "fan_in": 4,
     "fan_out": 0,
     "id": "apps/web/src/lib/geometry.ts",
     "in_cycle": false,
@@ -4740,19 +5012,19 @@
     "test": false
    },
    {
-    "centrality": 7e-05,
+    "centrality": 6e-05,
     "directory": "apps/web/src/lib",
-    "fan_in": 3,
+    "fan_in": 4,
     "fan_out": 1,
     "id": "apps/web/src/lib/graph.ts",
     "in_cycle": false,
-    "instability": 0.25,
+    "instability": 0.2,
     "language": "typescript",
-    "loc": 71,
+    "loc": 72,
     "test": false
    },
    {
-    "centrality": 0.00017,
+    "centrality": 0.00016,
     "directory": "apps/web/src/lib",
     "fan_in": 7,
     "fan_out": 1,
@@ -4766,7 +5038,7 @@
    {
     "centrality": 0.0,
     "directory": "apps/web/src/lib",
-    "fan_in": 28,
+    "fan_in": 31,
     "fan_out": 0,
     "id": "apps/web/src/lib/types.ts",
     "in_cycle": false,
@@ -4778,7 +5050,7 @@
    {
     "centrality": 0.0,
     "directory": "apps/web/src/lib",
-    "fan_in": 37,
+    "fan_in": 38,
     "fan_out": 0,
     "id": "apps/web/src/lib/utils.ts",
     "in_cycle": false,
@@ -4786,6 +5058,42 @@
     "language": "typescript",
     "loc": 36,
     "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/test",
+    "fan_in": 0,
+    "fan_out": 10,
+    "id": "apps/web/src/test/components.test.tsx",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 101,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/test",
+    "fan_in": 0,
+    "fan_out": 9,
+    "id": "apps/web/src/test/lib.test.ts",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "typescript",
+    "loc": 121,
+    "test": true
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/test",
+    "fan_in": 0,
+    "fan_out": 0,
+    "id": "apps/web/src/test/setup.ts",
+    "in_cycle": false,
+    "instability": null,
+    "language": "typescript",
+    "loc": 7,
+    "test": true
    },
    {
     "centrality": 0.0,
@@ -4800,7 +5108,7 @@
     "test": false
    },
    {
-    "centrality": 0.00109,
+    "centrality": 0.00097,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 1,
     "fan_out": 5,
@@ -4814,7 +5122,7 @@
    {
     "centrality": 0.0,
     "directory": "packages/engine/src/sentinel_engine",
-    "fan_in": 16,
+    "fan_in": 17,
     "fan_out": 0,
     "id": "packages/engine/src/sentinel_engine/config.py",
     "in_cycle": false,
@@ -4860,15 +5168,15 @@
     "test": false
    },
    {
-    "centrality": 4e-05,
+    "centrality": 0.00017,
     "directory": "packages/engine/src/sentinel_engine",
-    "fan_in": 5,
+    "fan_in": 7,
     "fan_out": 1,
     "id": "packages/engine/src/sentinel_engine/inventory.py",
     "in_cycle": false,
-    "instability": 0.17,
+    "instability": 0.12,
     "language": "python",
-    "loc": 179,
+    "loc": 188,
     "test": false
    },
    {
@@ -4896,7 +5204,7 @@
     "test": false
    },
    {
-    "centrality": 0.02038,
+    "centrality": 0.01812,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 7,
     "fan_out": 14,
@@ -4920,7 +5228,7 @@
     "test": false
    },
    {
-    "centrality": 2e-05,
+    "centrality": 0.0,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 2,
     "fan_out": 2,
@@ -4932,7 +5240,7 @@
     "test": false
    },
    {
-    "centrality": 0.00126,
+    "centrality": 0.00113,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 4,
     "fan_out": 2,
@@ -4944,7 +5252,7 @@
     "test": false
    },
    {
-    "centrality": 0.00436,
+    "centrality": 0.004,
     "directory": "packages/engine/src/sentinel_engine/languages",
     "fan_in": 6,
     "fan_out": 3,
@@ -4976,7 +5284,7 @@
     "in_cycle": false,
     "instability": 0.67,
     "language": "python",
-    "loc": 150,
+    "loc": 154,
     "test": false
    },
    {
@@ -4992,19 +5300,19 @@
     "test": false
    },
    {
-    "centrality": 0.00849,
+    "centrality": 0.00817,
     "directory": "packages/engine/src/sentinel_engine/rules",
-    "fan_in": 6,
+    "fan_in": 7,
     "fan_out": 7,
     "id": "packages/engine/src/sentinel_engine/rules/__init__.py",
     "in_cycle": false,
-    "instability": 0.54,
+    "instability": 0.5,
     "language": "python",
     "loc": 14,
     "test": false
    },
    {
-    "centrality": 0.00036,
+    "centrality": 0.00032,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 2,
     "fan_out": 3,
@@ -5016,7 +5324,7 @@
     "test": false
    },
    {
-    "centrality": 0.0004,
+    "centrality": 0.00044,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 1,
     "fan_out": 3,
@@ -5028,19 +5336,19 @@
     "test": false
    },
    {
-    "centrality": 0.0002,
+    "centrality": 0.00033,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 1,
-    "fan_out": 3,
+    "fan_out": 4,
     "id": "packages/engine/src/sentinel_engine/rules/dependencies.py",
     "in_cycle": false,
-    "instability": 0.75,
+    "instability": 0.8,
     "language": "python",
-    "loc": 144,
+    "loc": 153,
     "test": false
    },
    {
-    "centrality": 0.0004,
+    "centrality": 0.00044,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 1,
     "fan_out": 3,
@@ -5048,11 +5356,11 @@
     "in_cycle": false,
     "instability": 0.75,
     "language": "python",
-    "loc": 324,
+    "loc": 331,
     "test": false
    },
    {
-    "centrality": 0.00316,
+    "centrality": 0.0026,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 7,
     "fan_out": 6,
@@ -5064,7 +5372,7 @@
     "test": false
    },
    {
-    "centrality": 0.00137,
+    "centrality": 0.00098,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 4,
     "fan_out": 2,
@@ -5088,7 +5396,7 @@
     "test": false
    },
    {
-    "centrality": 0.00457,
+    "centrality": 0.00408,
     "directory": "packages/engine/src/sentinel_engine/security",
     "fan_in": 3,
     "fan_out": 4,
@@ -5100,7 +5408,7 @@
     "test": false
    },
    {
-    "centrality": 0.00026,
+    "centrality": 0.00018,
     "directory": "packages/engine/src/sentinel_engine/security",
     "fan_in": 2,
     "fan_out": 3,
@@ -5112,15 +5420,15 @@
     "test": false
    },
    {
-    "centrality": 0.00032,
+    "centrality": 0.00043,
     "directory": "packages/engine/src/sentinel_engine/security",
     "fan_in": 3,
-    "fan_out": 3,
+    "fan_out": 4,
     "id": "packages/engine/src/sentinel_engine/security/osv.py",
     "in_cycle": false,
-    "instability": 0.5,
+    "instability": 0.57,
     "language": "python",
-    "loc": 70,
+    "loc": 75,
     "test": false
    },
    {
@@ -5136,19 +5444,19 @@
     "test": false
    },
    {
-    "centrality": 0.00026,
+    "centrality": 0.00028,
     "directory": "packages/engine/src/sentinel_engine/security",
-    "fan_in": 2,
+    "fan_in": 3,
     "fan_out": 3,
     "id": "packages/engine/src/sentinel_engine/security/semgrep.py",
     "in_cycle": false,
-    "instability": 0.6,
+    "instability": 0.5,
     "language": "python",
     "loc": 41,
     "test": false
    },
    {
-    "centrality": 0.00118,
+    "centrality": 0.00105,
     "directory": "packages/engine/tests",
     "fan_in": 2,
     "fan_out": 2,
@@ -5168,7 +5476,7 @@
     "in_cycle": false,
     "instability": 1.0,
     "language": "python",
-    "loc": 97,
+    "loc": 102,
     "test": true
    },
    {
@@ -5216,7 +5524,7 @@
     "in_cycle": false,
     "instability": 1.0,
     "language": "python",
-    "loc": 137,
+    "loc": 145,
     "test": true
    },
    {
@@ -5228,7 +5536,7 @@
     "in_cycle": false,
     "instability": 1.0,
     "language": "python",
-    "loc": 70,
+    "loc": 72,
     "test": true
    },
    {
@@ -5240,7 +5548,7 @@
     "in_cycle": false,
     "instability": 1.0,
     "language": "python",
-    "loc": 116,
+    "loc": 120,
     "test": true
    },
    {
@@ -5252,14 +5560,26 @@
     "in_cycle": false,
     "instability": 1.0,
     "language": "python",
-    "loc": 69,
+    "loc": 83,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "scripts",
+    "fan_in": 0,
+    "fan_out": 3,
+    "id": "scripts/rules_doc.py",
+    "in_cycle": false,
+    "instability": 1.0,
+    "language": "python",
+    "loc": 68,
     "test": false
    }
   ]
  },
  "origin": {
-  "deterministic": 79,
-  "heuristic": 36
+  "deterministic": 51,
+  "heuristic": 22
  },
  "rules": [
   {
@@ -5474,33 +5794,30 @@
   }
  ],
  "score": {
-  "cap": {
-   "limit": 59,
-   "reason": "has a critical security finding"
-  },
+  "cap": null,
   "components": [
    {
-    "detail": "6.2 penalty points per 1,000 lines",
+    "detail": "0.0 penalty points per 1,000 lines",
     "name": "security",
-    "score": 44.8,
+    "score": 100.0,
     "weight": 30
    },
    {
-    "detail": "9.9 penalty points per 1,000 lines",
+    "detail": "7.9 penalty points per 1,000 lines",
     "name": "complexity",
-    "score": 50.3,
+    "score": 56.0,
     "weight": 20
    },
    {
-    "detail": "1.0 penalty points per 1,000 lines",
+    "detail": "0.5 penalty points per 1,000 lines",
     "name": "smells",
-    "score": 91.2,
+    "score": 95.7,
     "weight": 15
    },
    {
-    "detail": "0.8 penalty points per 1,000 lines",
+    "detail": "0.1 penalty points per 1,000 lines",
     "name": "dependencies",
-    "score": 86.1,
+    "score": 98.7,
     "weight": 10
    },
    {
@@ -5522,8 +5839,8 @@
     "weight": 10
    }
   ],
-  "grade": "F",
-  "value": 59
+  "grade": "B",
+  "value": 89
  },
  "score_method": {
   "half_points": {
@@ -5552,26 +5869,26 @@
   }
  },
  "severity": {
-  "critical": 1,
-  "high": 13,
+  "critical": 0,
+  "high": 0,
   "info": 15,
-  "low": 30,
-  "medium": 56
+  "low": 13,
+  "medium": 45
  },
  "summary": {
-  "analysed_files": 153,
-  "average_cognitive": 3.36,
-  "average_cyclomatic": 3.62,
-  "classes": 84,
+  "analysed_files": 162,
+  "average_cognitive": 3.2,
+  "average_cyclomatic": 3.55,
+  "classes": 86,
   "coverage_percent": null,
   "cycles": 0,
   "duplicated_percent": 0.0,
-  "files": 182,
-  "functions": 619,
-  "loc": 10787,
-  "max_cyclomatic": 24,
-  "source_files": 139,
-  "test_files": 14
+  "files": 213,
+  "functions": 649,
+  "loc": 11012,
+  "max_cyclomatic": 17,
+  "source_files": 144,
+  "test_files": 18
  },
  "thresholds": {
   "boolean_operators": 4,
@@ -5601,7 +5918,7 @@
    "version": "8.30.1"
   },
   {
-   "findings": 18,
+   "findings": 0,
    "reason": "",
    "status": "completed",
    "tool": "osv-scanner",
@@ -5616,36 +5933,24 @@
   }
  ],
  "worst": {
-  "apps/api/requirements.txt": "critical",
   "apps/api/src/sentinel_api/ai/context.py": "low",
   "apps/api/src/sentinel_api/reports/render.py": "medium",
-  "apps/api/src/sentinel_api/routers/findings.py": "medium",
   "apps/api/src/sentinel_api/routers/github.py": "info",
   "apps/api/src/sentinel_api/services/findings.py": "medium",
   "apps/api/src/sentinel_api/services/ingest.py": "medium",
-  "apps/web/next.config.ts": "low",
   "apps/web/src/components/app/ai-review.tsx": "medium",
   "apps/web/src/components/app/architecture.tsx": "medium",
   "apps/web/src/components/app/auth-form.tsx": "medium",
   "apps/web/src/components/app/finding-page.tsx": "medium",
-  "apps/web/src/components/app/findings.tsx": "high",
   "apps/web/src/components/app/graph.tsx": "medium",
   "apps/web/src/components/app/history.tsx": "medium",
-  "apps/web/src/components/app/metrics.tsx": "high",
-  "apps/web/src/components/app/repositories.tsx": "high",
   "apps/web/src/components/app/repository-page.tsx": "medium",
   "apps/web/src/components/app/security.tsx": "medium",
   "apps/web/src/components/charts/score.tsx": "info",
   "apps/web/src/components/charts/trend.tsx": "medium",
-  "apps/web/src/components/landing/graph-section.tsx": "low",
-  "apps/web/src/components/landing/isolation.tsx": "medium",
-  "apps/web/src/components/landing/number.tsx": "medium",
-  "apps/web/src/components/landing/reveal.tsx": "medium",
-  "apps/web/src/components/landing/terrain.tsx": "medium",
   "apps/web/src/components/micro/globe.tsx": "info",
   "apps/web/src/components/micro/marks.tsx": "medium",
   "apps/web/src/components/ui/panel.tsx": "info",
-  "apps/web/src/lib/api.ts": "low",
   "apps/web/src/lib/graph.ts": "medium",
   "packages/engine/src/sentinel_engine/coverage.py": "medium",
   "packages/engine/src/sentinel_engine/duplication.py": "medium",
@@ -5659,6 +5964,7 @@
   "packages/engine/src/sentinel_engine/rules/dependencies.py": "medium",
   "packages/engine/src/sentinel_engine/rules/functions.py": "medium",
   "packages/engine/src/sentinel_engine/rules/registry.py": "low",
-  "packages/engine/src/sentinel_engine/score.py": "medium"
+  "packages/engine/src/sentinel_engine/score.py": "medium",
+  "scripts/rules_doc.py": "medium"
  }
 }
