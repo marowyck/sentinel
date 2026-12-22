@@ -42,7 +42,9 @@ architecture:
 def render() -> str:
     parts = [INTRO]
     category = None
-    for spec in sorted((s.to_dict() for s in specs()), key=lambda s: (s["category"], s["id"])):
+    for spec in sorted(
+        (s.to_dict() for s in specs()), key=lambda s: (s["category"], s["id"])
+    ):
         if spec["category"] != category:
             category = spec["category"]
             parts.append(f"## {category.capitalize()}\n")
@@ -52,7 +54,9 @@ def render() -> str:
             facts.append(f"confidence {spec['confidence']:.0%}")
         if spec["threshold"]:
             limit = getattr(Thresholds(), spec["threshold"], None)
-            facts.append(f"limit `{spec['threshold']}`" + (f" = {limit}" if limit else ""))
+            facts.append(
+                f"limit `{spec['threshold']}`" + (f" = {limit}" if limit else "")
+            )
         parts.append(", ".join(facts) + ".\n")
         parts.append(f"{spec['description']} {spec['rationale']}\n")
         parts.append(f"**What to do:** {spec['recommendation']}\n")
@@ -64,7 +68,9 @@ def render() -> str:
     for rule in yaml.safe_load(RULES.read_text("utf-8"))["rules"]:
         meta = rule["metadata"]
         languages = ", ".join(rule["languages"])
-        parts.append(f"| `{rule['id']}` | {meta['title']} | {languages} | {meta['cwe']} |")
+        parts.append(
+            f"| `{rule['id']}` | {meta['title']} | {languages} | {meta['cwe']} |"
+        )
     return "\n".join(parts) + "\n"
 
 
