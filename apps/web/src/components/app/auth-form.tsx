@@ -1,0 +1,100 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { api, forgetEverything, rememberUser, useApi } from "@/lib/api";
+import type { User } from "@/lib/types";
+import { Funnel, Logo } from "../micro/marks";
+import { Button } from "../ui/button";
+import { Field, FormError, Input } from "../ui/field";
+import { useAction } from "../ui/use-action";
+
+const GITHUB_ERRORS: Record<string, string> = {
+  github_state: "The GitHub sign-in expired. Try again.",
+  github_unavailable: "GitHub did not answer. Try again in a moment.",
+  github_email: "Your GitHub account has no verified email address.",
+  github_link: "An account with this email already exists. Sign in with your password, then connect GitHub in Settings.",
+  registration_closed: "This server is not accepting new accounts.",
+};
+
+/** Only paths inside this app, so a crafted link cannot send people elsewhere. */
+export function safeNext(value: string | null): string {
+  return value && /^\/(?![/\\])/.test(value) ? value : "/overview";
+}
+
+export function AuthForm({ mode }: { mode: "login" | "register" }) {
+  const router = useRouter();
+  const params = useSearchParams();
+  const config = useApi<{ github: boolean; registration: boolean }>("/auth/config");
+  const registering = mode === "register";
+  const closed = registering && config.data?.registration === false;
+
+  const submit = useAction(async (form: FormData) => {
+    const user = await api.post<User>(`/auth/${mode}`, Object.fromEntries(form));
+    await forgetEverything();
+    rememberUser(user);
+    router.replace(registering ? "/repositories?add=1" : safeNext(params.get("next")));
+  });
+
+  return (
+    <main className="grid min-h-dvh lg:grid-cols-2">
+      <div className="flex flex-col px-6 py-8 sm:px-12">
+        <Link href="/" className="flex items-center gap-2.5 self-start">
+          <Logo className="glow size-7" />
+          <span className="wide text-sm font-medium">Sentinel</span>
+        </Link>
+        <div className="my-auto w-full max-w-sm self-center py-12">
+          <h1 className="wide text-2xl font-medium">{registering ? "Create your account" : "Sign in"}</h1>
+          <form
+            className="mt-8 space-y-5"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void submit.run(new FormData(event.currentTarget));
+            }}
+          >
+            <FormError
+              message={
+                closed
+                  ? GITHUB_ERRORS.registration_closed
+                  : submit.error || GITHUB_ERRORS[params.get("error") ?? ""]
+              }
+            />
+            {registering && (
+              <Field label="Name">{(props) => <Input name="name" autoComplete="name" required maxLength={100} {...props} />}</Field>
+            )}
+            <Field label="Email">{(props) => <Input name="email" type="email" autoComplete="email" required {...props} />}</Field>
+            <Field label="Password" hint={registering ? "At least 10 characters" : undefined}>
+              {(props) => (
+                <Input
+                  name="password"
+                  type="password"
+                  autoComplete={registering ? "new-password" : "current-password"}
+                  minLength={registering ? 10 : undefined}
+                  required
+                  {...props}
+                />
+              )}
+            </Field>
+            <Button type="submit" variant="primary" className="w-full" busy={submit.busy} disabled={closed}>
+              {registering ? "Create account" : "Sign in"}
+            </Button>
+          </form>
+          {config.data?.github && (
+            <Button asChild className="mt-3 w-full">
+              <a href="/api/v1/auth/github/start">Continue with GitHub</a>
+            </Button>
+          )}
+          <p className="mt-6 text-muted">
+            {registering ? "Already have an account? " : "New here? "}
+            <Link href={registering ? "/login" : "/register"} className="text-ink underline underline-offset-4">
+              {registering ? "Sign in" : "Create an account"}
+            </Link>
+          </p>
+        </div>
+      </div>
+      <div className="hidden place-items-center border-l lg:grid">
+        <Funnel className="w-3/5" />
+      </div>
+    </main>
+  );
+}

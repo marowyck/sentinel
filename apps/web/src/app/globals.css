@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ground: #191a19;
+  --color-panel: #1e201e;
+  --color-raised: #272a27;
+  --color-line: #363b36;
+  --color-edge: #5d655d;
+  --color-muted: #9ba69b;
+  --color-ink: #e4eee2;
+
+  --color-critical: #f03a6a;
+  --color-high: #f58f2e;
+  --color-medium: #f2e98a;
+  --color-low: #4aa3e0;
+  --color-info: #9ba69b;
+
+  --font-sans: var(--font-martian);
+  --font-mono: var(--font-martian);
+  --font-dot: var(--font-doto);
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --glow: drop-shadow(0 0 3px rgb(212 240 208 / 0.45));
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    background: var(--color-ground);
+    scrollbar-color: var(--color-edge) transparent;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-martian), ui-monospace, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    font-stretch: 87.5%;
+    font-variant-ligatures: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-ground);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility wide {
+  font-stretch: 112.5%;
+}
+
+@utility narrow {
+  font-stretch: 75%;
+}
+
+@utility glow {
+  filter: var(--glow);
+}
+
+@utility dot {
+  font-family: var(--font-doto), var(--font-martian), monospace;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility figures {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Corner ticks, the frame used around instruments and code. */
+@utility ticks {
+  --t: 9px;
+  background:
+    linear-gradient(var(--color-ink) 0 0) 0 0 / var(--t) 1px,
+    linear-gradient(var(--color-ink) 0 0) 0 0 / 1px var(--t),
+    linear-gradient(var(--color-ink) 0 0) 100% 0 / var(--t) 1px,
+    linear-gradient(var(--color-ink) 0 0) 100% 0 / 1px var(--t),
+    linear-gradient(var(--color-ink) 0 0) 0 100% / var(--t) 1px,
+    linear-gradient(var(--color-ink) 0 0) 0 100% / 1px var(--t),
+    linear-gradient(var(--color-ink) 0 0) 100% 100% / var(--t) 1px,
+    linear-gradient(var(--color-ink) 0 0) 100% 100% / 1px var(--t);
+  background-repeat: no-repeat;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes pulse-line {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 90s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flow {
+  stroke-dasharray: 3 5;
+  animation: flow 1.6s linear infinite;
+}
+
+.pulse-line {
+  animation: pulse-line 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* React Flow, restyled to match. */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-node-border-radius: 2px;
+  --xy-controls-button-background-color: var(--color-panel);
+  --xy-controls-button-background-color-hover: var(--color-raised);
+  --xy-controls-button-color: var(--color-ink);
+  --xy-controls-button-border-color: var(--color-line);
+  --xy-minimap-background-color: var(--color-panel);
+  --xy-attribution-background-color: transparent;
+}
+
+.react-flow__attribution a {
+  color: var(--color-muted) !important;
+}
