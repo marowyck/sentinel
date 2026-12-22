@@ -1,0 +1,4 @@
+[project]
+name = "py-service"
+version = "1.0.0"
+dependencies = ["fastapi>=0.110", "PyYAML>=6", "colorama==0.4.6"]

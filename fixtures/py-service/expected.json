@@ -1,0 +1,9 @@
+[
+  ["SNT-AR002", "app/api/routes.py"],
+  ["SNT-CX001", "app/api/routes.py"],
+  ["SNT-DP005", "pyproject.toml"],
+  ["SNT-DU001", "app/api/export_b.py"],
+  ["SNT-SM007", "app/infrastructure/repository.py"],
+  ["SNT-TS002", "app/api/routes.py"],
+  ["SNT-SM008", "app/domain/invoice.py"]
+]

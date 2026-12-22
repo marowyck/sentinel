@@ -1,0 +1,322 @@
+# Sentinel's own security patterns, written for this project (Apache-2.0).
+# The official Semgrep registry uses a licence that does not allow redistribution here.
+rules:
+  - id: js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "`eval` or `new Function` runs a string as code. If any part of it comes from a user, they can run code."
+    metadata:
+      title: "Dynamic code execution"
+      cwe: CWE-95
+      mitigation: "Parse the input as data, for example with JSON.parse, or map allowed values to functions."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/95.html"]
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: new Function(..., $X)
+      - pattern-not: eval("...")
+
+  - id: js-child-process-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "`exec` receives a command assembled at runtime. Special characters in a value can run extra commands."
+    metadata:
+      title: "Shell command built from a variable"
+      cwe: CWE-78
+      mitigation: "Use execFile or spawn with an argument array and no shell."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/78.html"]
+    pattern-either:
+      - pattern: child_process.$F(`...${$X}...`, ...)
+      - pattern: child_process.$F($A + $B, ...)
+      - pattern: exec(`...${$X}...`, ...)
+      - pattern: execSync(`...${$X}...`, ...)
+      - pattern: execSync($A + $B, ...)
+
+  - id: js-sql-injection
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "A query is assembled from variables. Unescaped values can change what it does."
+    metadata:
+      title: "SQL built with string interpolation"
+      cwe: CWE-89
+      mitigation: "Pass values as query parameters."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/89.html"]
+    pattern-either:
+      - pattern: $DB.query(`...${$X}...`, ...)
+      - pattern: $DB.query("..." + $X, ...)
+      - pattern: $DB.query("..." + $X + "...", ...)
+      - pattern: $DB.$queryRawUnsafe(`...${$X}...`, ...)
+      - pattern: $DB.$executeRawUnsafe(`...${$X}...`, ...)
+      - pattern: $DB.raw(`...${$X}...`, ...)
+
+  - id: js-dangerous-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "HTML from a variable is rendered without escaping. If it contains user input, it can run scripts."
+    metadata:
+      title: "Raw HTML inserted into the page"
+      cwe: CWE-79
+      mitigation: "Render text instead, or sanitise the HTML with a maintained library such as DOMPurify."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/79.html"]
+    pattern-either:
+      - pattern: $X.innerHTML = $Y
+      - pattern: $X.outerHTML = $Y
+      - pattern: document.write($Y)
+      - pattern: "<$T dangerouslySetInnerHTML={{__html: $Y}} />"
+      - pattern: "<$T dangerouslySetInnerHTML={{__html: $Y}}>...</$T>"
+
+  - id: js-jwt-none
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "The `none` algorithm accepts tokens that anyone can forge."
+    metadata:
+      title: "JWT accepted without a signature"
+      cwe: CWE-347
+      mitigation: "Allow only the algorithm you sign with, such as RS256 or HS256."
+      confidence_value: 0.9
+      references: ["https://cwe.mitre.org/data/definitions/347.html"]
+    pattern-either:
+      - pattern: "$J.verify($T, $K, {..., algorithms: [..., 'none', ...], ...}, ...)"
+      - pattern: "$J.sign($P, $K, {..., algorithm: 'none', ...}, ...)"
+
+  - id: js-tls-disabled
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Certificates are not checked, so traffic can be intercepted."
+    metadata:
+      title: "TLS verification disabled"
+      cwe: CWE-295
+      mitigation: "Remove the option. For a private authority, configure its certificate."
+      confidence_value: 0.9
+      references: ["https://cwe.mitre.org/data/definitions/295.html"]
+    pattern-either:
+      - pattern: "({..., rejectUnauthorized: false, ...})"
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+
+  - id: js-weak-hash
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "MD5 and SHA-1 are not safe for passwords, signatures or tokens."
+    metadata:
+      title: "Weak hash function"
+      cwe: CWE-328
+      mitigation: "Use SHA-256 for integrity, and Argon2 or bcrypt for passwords."
+      confidence_value: 0.6
+      references: ["https://cwe.mitre.org/data/definitions/328.html"]
+    pattern-either:
+      - pattern: crypto.createHash("md5")
+      - pattern: crypto.createHash("sha1")
+      - pattern: createHash("md5")
+      - pattern: createHash("sha1")
+
+  - id: js-insecure-random-token
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Math.random is predictable and must not produce tokens, passwords or session ids."
+    metadata:
+      title: "Predictable random value used as a secret"
+      cwe: CWE-338
+      mitigation: "Use crypto.randomUUID or crypto.getRandomValues."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/338.html"]
+    patterns:
+      - pattern-either:
+          - pattern: const $N = <... Math.random() ...>
+          - pattern: $N = <... Math.random() ...>
+      - metavariable-regex:
+          metavariable: $N
+          regex: (?i).*(token|secret|password|session|nonce|otp).*
+
+  - id: js-cors-any-credentials
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Any website can send authenticated requests on behalf of a visitor."
+    metadata:
+      title: "CORS open to any origin with credentials"
+      cwe: CWE-942
+      mitigation: "List the allowed origins."
+      confidence_value: 0.8
+      references: ["https://cwe.mitre.org/data/definitions/942.html"]
+    pattern-either:
+      - pattern: "cors({..., origin: true, ..., credentials: true, ...})"
+      - pattern: "cors({..., origin: '*', ..., credentials: true, ...})"
+
+  - id: py-eval
+    languages: [python]
+    severity: ERROR
+    message: "`eval` or `exec` runs a string as code. If any part of it comes from a user, they can run code."
+    metadata:
+      title: "Dynamic code execution"
+      cwe: CWE-95
+      mitigation: "Use ast.literal_eval for literals, or map allowed values to functions."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/95.html"]
+    patterns:
+      - pattern-either:
+          - pattern: eval($X, ...)
+          - pattern: exec($X, ...)
+      - pattern-not: eval("...", ...)
+      - pattern-not: exec("...", ...)
+
+  - id: py-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "A command assembled at runtime is passed to a shell. Special characters in a value can run extra commands."
+    metadata:
+      title: "Shell command built from a variable"
+      cwe: CWE-78
+      mitigation: "Pass a list of arguments and leave shell off."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/78.html"]
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$F($X, ..., shell=True, ...)
+          - pattern: os.system($X)
+          - pattern: os.popen($X, ...)
+      - pattern-not: subprocess.$F("...", ..., shell=True, ...)
+      - pattern-not: os.system("...")
+      - pattern-not: os.popen("...", ...)
+
+  - id: py-sql-injection
+    languages: [python]
+    severity: ERROR
+    message: "A query is assembled from variables. Unescaped values can change what it does."
+    metadata:
+      title: "SQL built with string formatting"
+      cwe: CWE-89
+      mitigation: "Pass values as query parameters."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/89.html"]
+    pattern-either:
+      - pattern: $C.execute(f"...{$X}...", ...)
+      - pattern: $C.execute("..." % $X, ...)
+      - pattern: $C.execute("..." + $X, ...)
+      - pattern: $C.execute("..." + $X + "...", ...)
+      - pattern: $C.execute("...".format(...), ...)
+      - pattern: text(f"...{$X}...")
+
+  - id: py-unsafe-deserialisation
+    languages: [python]
+    severity: ERROR
+    message: "Loading this format can run code chosen by whoever produced the data."
+    metadata:
+      title: "Unsafe deserialisation"
+      cwe: CWE-502
+      mitigation: "Use JSON for untrusted data, and yaml.safe_load for YAML."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/502.html"]
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: marshal.loads(...)
+      - pattern: yaml.load($X)
+      - pattern: yaml.load($X, Loader=yaml.Loader)
+      - pattern: yaml.load($X, Loader=yaml.UnsafeLoader)
+      - pattern: yaml.unsafe_load(...)
+
+  - id: py-tls-disabled
+    languages: [python]
+    severity: ERROR
+    message: "Certificates are not checked, so traffic can be intercepted."
+    metadata:
+      title: "TLS verification disabled"
+      cwe: CWE-295
+      mitigation: "Remove verify=False. For a private authority, pass its certificate path."
+      confidence_value: 0.9
+      references: ["https://cwe.mitre.org/data/definitions/295.html"]
+    pattern-either:
+      - pattern: requests.$F(..., verify=False, ...)
+      - pattern: httpx.$F(..., verify=False, ...)
+      - pattern: ssl._create_unverified_context(...)
+
+  - id: py-debug-enabled
+    languages: [python]
+    severity: WARNING
+    message: "A debug server shows internals and may allow code execution from the browser."
+    metadata:
+      title: "Debug mode enabled in code"
+      cwe: CWE-489
+      mitigation: "Read the flag from the environment and leave it off by default."
+      confidence_value: 0.8
+      references: ["https://cwe.mitre.org/data/definitions/489.html"]
+    pattern: $APP.run(..., debug=True, ...)
+
+  - id: py-jwt-unverified
+    languages: [python]
+    severity: ERROR
+    message: "The token is decoded without verification, so its claims can be forged."
+    metadata:
+      title: "JWT read without checking its signature"
+      cwe: CWE-347
+      mitigation: "Verify with the expected key and an explicit algorithm list."
+      confidence_value: 0.8
+      references: ["https://cwe.mitre.org/data/definitions/347.html"]
+    pattern-either:
+      - pattern: "jwt.decode(..., options={..., 'verify_signature': False, ...}, ...)"
+      - pattern: jwt.decode(..., verify=False, ...)
+      - pattern: jwt.decode(..., algorithms=[..., "none", ...], ...)
+
+  - id: py-weak-hash
+    languages: [python]
+    severity: WARNING
+    message: "MD5 and SHA-1 are not safe for passwords, signatures or tokens."
+    metadata:
+      title: "Weak hash function"
+      cwe: CWE-328
+      mitigation: "Use SHA-256 for integrity, and Argon2 or bcrypt for passwords."
+      confidence_value: 0.6
+      references: ["https://cwe.mitre.org/data/definitions/328.html"]
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.sha1(...)
+      - pattern-not: hashlib.$F(..., usedforsecurity=False, ...)
+
+  - id: py-insecure-random-token
+    languages: [python]
+    severity: WARNING
+    message: "The random module is predictable and must not produce tokens, passwords or session ids."
+    metadata:
+      title: "Predictable random value used as a secret"
+      cwe: CWE-338
+      mitigation: "Use the secrets module."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/338.html"]
+    patterns:
+      - pattern: $N = <... random.$F(...) ...>
+      - metavariable-regex:
+          metavariable: $N
+          regex: (?i).*(token|secret|password|session|nonce|otp).*
+
+  - id: py-xml-entities
+    languages: [python]
+    severity: INFO
+    message: "Standard library XML parsers can be slowed down by crafted entity expansion."
+    metadata:
+      title: "XML parsed with the standard library"
+      cwe: CWE-776
+      mitigation: "Use defusedxml for untrusted documents."
+      confidence_value: 0.5
+      references: ["https://cwe.mitre.org/data/definitions/776.html"]
+    pattern-either:
+      - pattern: xml.etree.ElementTree.parse(...)
+      - pattern: xml.etree.ElementTree.fromstring(...)
+      - pattern: xml.dom.minidom.parseString(...)
+
+  - id: py-template-autoescape-off
+    languages: [python]
+    severity: WARNING
+    message: "Values are placed in HTML without escaping. User input can run scripts."
+    metadata:
+      title: "Template escaping disabled"
+      cwe: CWE-79
+      mitigation: "Turn autoescape on and mark only trusted values as safe."
+      confidence_value: 0.7
+      references: ["https://cwe.mitre.org/data/definitions/79.html"]
+    pattern-either:
+      - pattern: jinja2.Environment(..., autoescape=False, ...)
+      - pattern: flask.render_template_string($X, ...)

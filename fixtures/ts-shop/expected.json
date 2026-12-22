@@ -1,0 +1,11 @@
+[
+  ["SNT-AR001", "src/domain/order.ts"],
+  ["SNT-DP001", "src/infrastructure/log.ts"],
+  ["SNT-DP004", "src/ui/card.tsx"],
+  ["SNT-DP005", "package.json"],
+  ["SNT-SM002", "src/shipping.ts"],
+  ["SNT-SM003", "src/shipping.ts"],
+  ["SNT-SM005", "src/shipping.ts"],
+  ["SNT-SM006", "src/shipping.ts"],
+  ["SNT-SM007", "src/shipping.ts"]
+]
