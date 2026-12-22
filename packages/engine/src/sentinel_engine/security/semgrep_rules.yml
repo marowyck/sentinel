@@ -9,7 +9,7 @@ rules:
       title: "Dynamic code execution"
       cwe: CWE-95
       mitigation: "Parse the input as data, for example with JSON.parse, or map allowed values to functions."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/95.html"]
     patterns:
       - pattern-either:
@@ -25,7 +25,7 @@ rules:
       title: "Shell command built from a variable"
       cwe: CWE-78
       mitigation: "Use execFile or spawn with an argument array and no shell."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/78.html"]
     pattern-either:
       - pattern: child_process.$F(`...${$X}...`, ...)
@@ -42,7 +42,7 @@ rules:
       title: "SQL built with string interpolation"
       cwe: CWE-89
       mitigation: "Pass values as query parameters."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/89.html"]
     pattern-either:
       - pattern: $DB.query(`...${$X}...`, ...)
@@ -60,7 +60,7 @@ rules:
       title: "Raw HTML inserted into the page"
       cwe: CWE-79
       mitigation: "Render text instead, or sanitise the HTML with a maintained library such as DOMPurify."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/79.html"]
     pattern-either:
       - pattern: $X.innerHTML = $Y
@@ -77,7 +77,7 @@ rules:
       title: "JWT accepted without a signature"
       cwe: CWE-347
       mitigation: "Allow only the algorithm you sign with, such as RS256 or HS256."
-      confidence_value: 0.9
+      confidence_value: "0.9"
       references: ["https://cwe.mitre.org/data/definitions/347.html"]
     pattern-either:
       - pattern: "$J.verify($T, $K, {..., algorithms: [..., 'none', ...], ...}, ...)"
@@ -91,7 +91,7 @@ rules:
       title: "TLS verification disabled"
       cwe: CWE-295
       mitigation: "Remove the option. For a private authority, configure its certificate."
-      confidence_value: 0.9
+      confidence_value: "0.9"
       references: ["https://cwe.mitre.org/data/definitions/295.html"]
     pattern-either:
       - pattern: "({..., rejectUnauthorized: false, ...})"
@@ -105,7 +105,7 @@ rules:
       title: "Weak hash function"
       cwe: CWE-328
       mitigation: "Use SHA-256 for integrity, and Argon2 or bcrypt for passwords."
-      confidence_value: 0.6
+      confidence_value: "0.6"
       references: ["https://cwe.mitre.org/data/definitions/328.html"]
     pattern-either:
       - pattern: crypto.createHash("md5")
@@ -121,7 +121,7 @@ rules:
       title: "Predictable random value used as a secret"
       cwe: CWE-338
       mitigation: "Use crypto.randomUUID or crypto.getRandomValues."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/338.html"]
     patterns:
       - pattern-either:
@@ -139,7 +139,7 @@ rules:
       title: "CORS open to any origin with credentials"
       cwe: CWE-942
       mitigation: "List the allowed origins."
-      confidence_value: 0.8
+      confidence_value: "0.8"
       references: ["https://cwe.mitre.org/data/definitions/942.html"]
     pattern-either:
       - pattern: "cors({..., origin: true, ..., credentials: true, ...})"
@@ -153,7 +153,7 @@ rules:
       title: "Dynamic code execution"
       cwe: CWE-95
       mitigation: "Use ast.literal_eval for literals, or map allowed values to functions."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/95.html"]
     patterns:
       - pattern-either:
@@ -170,7 +170,7 @@ rules:
       title: "Shell command built from a variable"
       cwe: CWE-78
       mitigation: "Pass a list of arguments and leave shell off."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/78.html"]
     patterns:
       - pattern-either:
@@ -189,7 +189,7 @@ rules:
       title: "SQL built with string formatting"
       cwe: CWE-89
       mitigation: "Pass values as query parameters."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/89.html"]
     pattern-either:
       - pattern: $C.execute(f"...{$X}...", ...)
@@ -207,7 +207,7 @@ rules:
       title: "Unsafe deserialisation"
       cwe: CWE-502
       mitigation: "Use JSON for untrusted data, and yaml.safe_load for YAML."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/502.html"]
     pattern-either:
       - pattern: pickle.loads(...)
@@ -226,7 +226,7 @@ rules:
       title: "TLS verification disabled"
       cwe: CWE-295
       mitigation: "Remove verify=False. For a private authority, pass its certificate path."
-      confidence_value: 0.9
+      confidence_value: "0.9"
       references: ["https://cwe.mitre.org/data/definitions/295.html"]
     pattern-either:
       - pattern: requests.$F(..., verify=False, ...)
@@ -241,7 +241,7 @@ rules:
       title: "Debug mode enabled in code"
       cwe: CWE-489
       mitigation: "Read the flag from the environment and leave it off by default."
-      confidence_value: 0.8
+      confidence_value: "0.8"
       references: ["https://cwe.mitre.org/data/definitions/489.html"]
     pattern: $APP.run(..., debug=True, ...)
 
@@ -253,7 +253,7 @@ rules:
       title: "JWT read without checking its signature"
       cwe: CWE-347
       mitigation: "Verify with the expected key and an explicit algorithm list."
-      confidence_value: 0.8
+      confidence_value: "0.8"
       references: ["https://cwe.mitre.org/data/definitions/347.html"]
     pattern-either:
       - pattern: "jwt.decode(..., options={..., 'verify_signature': False, ...}, ...)"
@@ -268,7 +268,7 @@ rules:
       title: "Weak hash function"
       cwe: CWE-328
       mitigation: "Use SHA-256 for integrity, and Argon2 or bcrypt for passwords."
-      confidence_value: 0.6
+      confidence_value: "0.6"
       references: ["https://cwe.mitre.org/data/definitions/328.html"]
     patterns:
       - pattern-either:
@@ -284,7 +284,7 @@ rules:
       title: "Predictable random value used as a secret"
       cwe: CWE-338
       mitigation: "Use the secrets module."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/338.html"]
     patterns:
       - pattern: $N = <... random.$F(...) ...>
@@ -300,7 +300,7 @@ rules:
       title: "XML parsed with the standard library"
       cwe: CWE-776
       mitigation: "Use defusedxml for untrusted documents."
-      confidence_value: 0.5
+      confidence_value: "0.5"
       references: ["https://cwe.mitre.org/data/definitions/776.html"]
     pattern-either:
       - pattern: xml.etree.ElementTree.parse(...)
@@ -315,7 +315,7 @@ rules:
       title: "Template escaping disabled"
       cwe: CWE-79
       mitigation: "Turn autoescape on and mark only trusted values as safe."
-      confidence_value: 0.7
+      confidence_value: "0.7"
       references: ["https://cwe.mitre.org/data/definitions/79.html"]
     pattern-either:
       - pattern: jinja2.Environment(..., autoescape=False, ...)
