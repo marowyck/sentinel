@@ -5,6 +5,7 @@ import tempfile
 from collections.abc import Iterable
 from pathlib import Path
 
+from ..inventory import line_naming
 from ..model import Finding, Severity
 from ..rules.security import VULNERABLE_DEPENDENCY
 from .runner import execute, relative
@@ -38,12 +39,16 @@ def _findings(root: Path, report: dict) -> Iterable[Finding]:
     for result in report.get("results") or []:
         path = relative(root, result["source"]["path"])
         for package in result.get("packages") or []:
+            name, installed = package["package"]["name"], package["package"]["version"]
+            line = line_naming(root / path, name, installed)
             advisories = {v["id"]: v for v in package.get("vulnerabilities") or []}
             for group in package.get("groups") or []:
-                yield _finding(path, package["package"], group, advisories)
+                yield _finding(path, line, package["package"], group, advisories)
 
 
-def _finding(path: str, package: dict, group: dict, advisories: dict[str, dict]) -> Finding:
+def _finding(
+    path: str, line: int, package: dict, group: dict, advisories: dict[str, dict]
+) -> Finding:
     identifier = group["ids"][0]
     advisory = advisories.get(identifier, {})
     aliases = [a for a in group.get("aliases") or [] if a != identifier]
@@ -54,7 +59,7 @@ def _finding(path: str, package: dict, group: dict, advisories: dict[str, dict])
     fixed = _fixed_versions(advisory, package["name"])
     name = f"{package['name']}@{package['version']}"
     finding = VULNERABLE_DEPENDENCY.finding(
-        path, 1, 1, f"{name}: {advisory.get('summary') or identifier}",
+        path, line, line, f"{name}: {advisory.get('summary') or identifier}",
         symbol=f"{name}|{identifier}", evidence=name, severity=severity,
         data={
             "external_id": identifier, "aliases": aliases, "cvss": score or None,

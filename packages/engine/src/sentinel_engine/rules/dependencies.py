@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Iterable
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
+from ..inventory import line_naming
 from ..model import Category, Finding, Module, Origin, Severity
 from ..resolve import is_standard_library
 from .registry import Context, RuleSpec, escalate, rule
@@ -95,8 +97,8 @@ def unresolved_import(spec: RuleSpec, context: Context) -> Iterable[Finding]:
         if module.language == "python":
             continue  # `from . import name` may refer to an attribute
         for item in module.imports:
-            relative = item.specifier.startswith(".")
-            if relative and not item.resolved and code.search(item.specifier):
+            relative = item.specifier.startswith(".") and code.search(item.specifier)
+            if relative and not item.resolved and not _on_disk(context, module, item.specifier):
                 yield spec.finding(
                     module.path, item.line, item.line,
                     f"`{item.specifier}` does not match any file.", symbol=item.specifier,
@@ -104,9 +106,17 @@ def unresolved_import(spec: RuleSpec, context: Context) -> Iterable[Finding]:
                 )  # fmt: skip
 
 
+def _on_disk(context: Context, module: Module, specifier: str) -> bool:
+    """Files left out of the analysis still exist, so importing them is not broken."""
+    target = Path(os.path.normpath(context.root / Path(module.path).parent / specifier))
+    if not target.is_relative_to(context.root):
+        return True  # outside the repository, so nothing can be said about it
+    return target.exists() or any(p.stem == target.name for p in target.parent.glob("*.*"))
+
+
 _IMPLICIT = re.compile(
     r"^(@types/|eslint|prettier|typescript$|react-dom$|tailwindcss|postcss|autoprefixer|"
-    r"uvicorn|gunicorn|psycopg|asyncpg|python-multipart|.*-cli$|sharp$)"
+    r"uvicorn|gunicorn|email-validator$|psycopg|asyncpg|python-multipart|.*-cli$|sharp$)"
 )
 _MODULE_NAMES = {
     "pyyaml": "yaml", "pillow": "pil", "beautifulsoup4": "bs4", "scikit-learn": "sklearn",
@@ -128,6 +138,8 @@ _MODULE_NAMES = {
 )  # fmt: skip
 def unused_dependency(spec: RuleSpec, context: Context) -> Iterable[Finding]:
     used = {(p.lower()) for m in context.modules for i in m.imports for p in [i.package] if p}
+    # Modules of this repository, for examples that depend on the package they come with.
+    used |= {i.specifier.split(".")[0].lower() for m in context.modules for i in m.imports}
     mentioned = _mentions(context)
     for dependency in context.inventory.dependencies:
         name = dependency.name.lower()
@@ -137,8 +149,9 @@ def unused_dependency(spec: RuleSpec, context: Context) -> Iterable[Finding]:
         if dependency.dev or _IMPLICIT.match(name) or name in context.inventory.packages:
             continue
         if not {name, module_name} & used and name not in mentioned:
+            line = line_naming(context.root / dependency.manifest, dependency.name)
             yield spec.finding(
-                dependency.manifest, 1, 1,
+                dependency.manifest, line, line,
                 f"`{dependency.name}` is declared but never imported.", symbol=dependency.name,
                 data={"package": dependency.name},
             )  # fmt: skip

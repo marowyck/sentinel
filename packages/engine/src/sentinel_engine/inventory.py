@@ -85,6 +85,18 @@ def is_test(path: str) -> bool:
     return TEST_PATTERN.search(path) is not None
 
 
+def line_naming(manifest: Path, package: str, version: str = "") -> int:
+    """First line that names a package, preferring one that also has the version."""
+    try:
+        lines = manifest.read_text("utf-8", "replace").splitlines()
+    except OSError:
+        return 1
+    name = re.compile(rf"(?<![\w.@/-]){re.escape(package)}(?![\w./-])", re.I)
+    named = [number for number, line in enumerate(lines, 1) if name.search(line)]
+    exact = (number for number in named if version and version in lines[number - 1])
+    return next(exact, named[0] if named else 1)
+
+
 def excluded(config: Config) -> pathspec.PathSpec:
     return pathspec.PathSpec.from_lines("gitignore", config.exclude)
 

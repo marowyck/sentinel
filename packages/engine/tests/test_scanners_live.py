@@ -46,7 +46,9 @@ def test_every_pattern_matches_its_example(tmp_path):
     for name, (file, code) in DANGEROUS.items():
         (tmp_path / name).mkdir()
         (tmp_path / name / file).write_text(code)
-    found = {(f.data["external_id"], f.path.split("/")[0]) for f in semgrep.scan("semgrep", tmp_path)}
+    found = {
+        (f.data["external_id"], f.path.split("/")[0]) for f in semgrep.scan("semgrep", tmp_path)
+    }
     assert {(name, name) for name in DANGEROUS} <= found
 
 

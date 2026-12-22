@@ -69,7 +69,11 @@ def test_osv_report_is_translated(tmp_path):
             }
         ]
     }
-    item = next(iter(osv._findings(tmp_path, json.loads(json.dumps(report)))))
+    (tmp_path / "package-lock.json").write_text(
+        '{\n "lodash-es": "4.17.0",\n "lodash": "4.17.0"\n}'
+    )
+    item = next(iter(osv._findings(tmp_path, report)))
+    assert item.start_line == 3
     assert (item.path, item.severity, item.data["fixed"]) == (
         "package-lock.json",
         "critical",

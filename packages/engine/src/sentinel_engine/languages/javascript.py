@@ -37,6 +37,13 @@ _SYNTAX = Syntax(
 )
 
 
+# What can sit between `export` and a function: `export const f = ((x) => x) as F`.
+_BETWEEN_EXPORT = frozenset(
+    {"variable_declarator", "lexical_declaration", "variable_declaration", "as_expression",
+     "satisfies_expression", "parenthesized_expression", "non_null_expression"}
+)  # fmt: skip
+
+
 class JavaScriptAdapter(LanguageAdapter):
     name = "javascript"
     extensions = (".js", ".jsx", ".mjs", ".cjs")
@@ -86,7 +93,7 @@ class JavaScriptAdapter(LanguageAdapter):
 
     def is_exported(self, node: Node, name: str) -> bool:
         parent = node.parent
-        while parent is not None and parent.type in ("variable_declarator", "lexical_declaration"):
+        while parent is not None and parent.type in _BETWEEN_EXPORT:
             parent = parent.parent
         return parent is not None and parent.type == "export_statement"
 

@@ -289,12 +289,15 @@ def unreachable(spec: RuleSpec, context: Context) -> Iterable[Finding]:
     )
 )  # fmt: skip
 def unused_function(spec: RuleSpec, context: Context) -> Iterable[Finding]:
+    imported = {name for m in context.modules for item in m.imports for name in item.names}
     for module in context.sources:
         words: Counter[str] = Counter()
         for token in module.tokens:
             words.update(re.findall(r"[\w$]+", token.text))
         for function in module.functions:
-            if _is_private_candidate(module, function) and words[function.name] == 1:
+            if function.name in imported or not _is_private_candidate(module, function):
+                continue
+            if words[function.name] == 1:
                 yield spec.finding(
                     module.path, function.start, function.end,
                     f"`{function.name}` is private to this file and nothing in it uses the name.",
@@ -313,6 +316,10 @@ def _is_private_candidate(module: Module, function: Function) -> bool:
         return (
             function.name.startswith("_") and not function.name.startswith("__") and not decorated
         )
+    if function.node.type == "method_definition" or (
+        function.node.parent is not None and function.node.parent.type == "pair"
+    ):
+        return False  # part of an object, reached through it
     is_module = bool(module.imports or module.exports)
     return is_module and not function.exported
 

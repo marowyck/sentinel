@@ -1,7 +1,7 @@
 import pytest
 from conftest import ids, of
 
-from sentinel_engine.config import ConfigError
+from sentinel_engine.config import Config, ConfigError
 
 
 def edges(result):
@@ -112,3 +112,10 @@ def test_custom_architecture_rules_report_pass_fail_and_not_applicable(scan):
 def test_bad_configuration_is_explained(scan, text):
     with pytest.raises(ConfigError):
         scan({".sentinel.yml": text})
+
+
+def test_importing_an_excluded_file_is_not_a_broken_import(scan):
+    files = {"a.ts": 'import "./vendor/b"; import "./missing"', "vendor/b.ts": ""}
+    result = scan(files, Config(exclude=["vendor/**"]))
+    assert [f["symbol"] for f in of(result, "SNT-DP004")] == ["./missing"]
+    assert [n["id"] for n in result["graph"]["nodes"]] == ["a.ts"]
