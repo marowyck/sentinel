@@ -1,6 +1,6 @@
 {
- "commit": "2a403f90242039449de82a171dcc0d4fb081a9d2",
- "date": "2026-12-22T17:46:57-03:00",
+ "commit": "d0adad742015027c041a25e22b0daabaa6ef693c",
+ "date": "2026-12-22T17:51:06-03:00",
  "engine_version": "0.1.0",
  "examples": [
   {
@@ -3399,15 +3399,11 @@
    },
    {
     "importers": 3,
-    "name": "hashlib"
-   },
-   {
-    "importers": 3,
     "name": "secrets"
    },
    {
     "importers": 3,
-    "name": "logging"
+    "name": "hashlib"
    },
    {
     "importers": 3,
@@ -3415,15 +3411,19 @@
    },
    {
     "importers": 3,
+    "name": "logging"
+   },
+   {
+    "importers": 3,
     "name": "httpx"
    },
    {
     "importers": 3,
-    "name": "subprocess"
+    "name": "shutil"
    },
    {
     "importers": 3,
-    "name": "shutil"
+    "name": "subprocess"
    },
    {
     "importers": 2,
@@ -3483,11 +3483,11 @@
    },
    {
     "importers": 1,
-    "name": "argon2"
+    "name": "cryptography"
    },
    {
     "importers": 1,
-    "name": "cryptography"
+    "name": "argon2"
    },
    {
     "importers": 1,
@@ -3503,11 +3503,11 @@
    },
    {
     "importers": 1,
-    "name": "jinja2"
+    "name": "weasyprint"
    },
    {
     "importers": 1,
-    "name": "weasyprint"
+    "name": "jinja2"
    },
    {
     "importers": 1,
@@ -3519,11 +3519,11 @@
    },
    {
     "importers": 1,
-    "name": "eslint-config-next"
+    "name": "eslint"
    },
    {
     "importers": 1,
-    "name": "eslint"
+    "name": "eslint-config-next"
    },
    {
     "importers": 1,
@@ -3535,11 +3535,11 @@
    },
    {
     "importers": 1,
-    "name": "@axe-core/playwright"
+    "name": "node:child_process"
    },
    {
     "importers": 1,
-    "name": "node:child_process"
+    "name": "@axe-core/playwright"
    },
    {
     "importers": 1,
@@ -3547,11 +3547,11 @@
    },
    {
     "importers": 1,
-    "name": "@xyflow/react"
+    "name": "elkjs"
    },
    {
     "importers": 1,
-    "name": "elkjs"
+    "name": "@xyflow/react"
    },
    {
     "importers": 1,
@@ -3607,11 +3607,11 @@
    },
    {
     "importers": 1,
-    "name": "tree_sitter_typescript"
+    "name": "tree_sitter_javascript"
    },
    {
     "importers": 1,
-    "name": "tree_sitter_javascript"
+    "name": "tree_sitter_typescript"
    },
    {
     "importers": 1,
@@ -4516,7 +4516,7 @@
     "in_cycle": false,
     "instability": 0.6,
     "language": "typescript",
-    "loc": 122,
+    "loc": 123,
     "test": false
    },
    {
@@ -4552,7 +4552,7 @@
     "in_cycle": false,
     "instability": 0.85,
     "language": "typescript",
-    "loc": 184,
+    "loc": 185,
     "test": false
    },
    {
@@ -5883,9 +5883,9 @@
   "coverage_percent": null,
   "cycles": 0,
   "duplicated_percent": 0.0,
-  "files": 213,
+  "files": 219,
   "functions": 649,
-  "loc": 11012,
+  "loc": 11014,
   "max_cyclomatic": 17,
   "source_files": 144,
   "test_files": 18
