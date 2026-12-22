@@ -1,6 +1,6 @@
 {
- "commit": "d0adad742015027c041a25e22b0daabaa6ef693c",
- "date": "2026-12-22T17:51:06-03:00",
+ "commit": "f93143481552281325d72f58052179f69806be54",
+ "date": "2026-12-22T19:32:37-03:00",
  "engine_version": "0.1.0",
  "examples": [
   {
@@ -897,41 +897,53 @@
     "kind": "static",
     "line": 3,
     "source": "apps/web/src/app/page.tsx",
-    "target": "apps/web/src/components/landing/frame.tsx"
+    "target": "apps/web/src/components/landing/elevation.tsx"
    },
    {
     "kind": "static",
     "line": 4,
     "source": "apps/web/src/app/page.tsx",
-    "target": "apps/web/src/components/landing/graph-section.tsx"
+    "target": "apps/web/src/components/landing/frame.tsx"
    },
    {
     "kind": "static",
     "line": 5,
     "source": "apps/web/src/app/page.tsx",
-    "target": "apps/web/src/components/landing/hero.tsx"
+    "target": "apps/web/src/components/landing/graph-section.tsx"
    },
    {
     "kind": "static",
     "line": 6,
     "source": "apps/web/src/app/page.tsx",
-    "target": "apps/web/src/components/landing/install.tsx"
+    "target": "apps/web/src/components/landing/header.tsx"
    },
    {
     "kind": "static",
     "line": 7,
     "source": "apps/web/src/app/page.tsx",
-    "target": "apps/web/src/components/landing/isolation.tsx"
+    "target": "apps/web/src/components/landing/hero.tsx"
    },
    {
     "kind": "static",
     "line": 8,
     "source": "apps/web/src/app/page.tsx",
-    "target": "apps/web/src/components/landing/process.tsx"
+    "target": "apps/web/src/components/landing/install.tsx"
    },
    {
     "kind": "static",
     "line": 9,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/isolation.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/app/page.tsx",
+    "target": "apps/web/src/components/landing/process.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
     "source": "apps/web/src/app/page.tsx",
     "target": "apps/web/src/components/landing/score-section.tsx"
    },
@@ -1263,17 +1275,23 @@
     "kind": "static",
     "line": 8,
     "source": "apps/web/src/components/app/auth-form.tsx",
-    "target": "apps/web/src/components/ui/button.tsx"
+    "target": "apps/web/src/components/micro/particles.tsx"
    },
    {
     "kind": "static",
     "line": 9,
     "source": "apps/web/src/components/app/auth-form.tsx",
-    "target": "apps/web/src/components/ui/field.tsx"
+    "target": "apps/web/src/components/ui/button.tsx"
    },
    {
     "kind": "static",
     "line": 10,
+    "source": "apps/web/src/components/app/auth-form.tsx",
+    "target": "apps/web/src/components/ui/field.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 11,
     "source": "apps/web/src/components/app/auth-form.tsx",
     "target": "apps/web/src/components/ui/use-action.ts"
    },
@@ -1989,17 +2007,23 @@
     "kind": "static",
     "line": 25,
     "source": "apps/web/src/components/app/shell.tsx",
-    "target": "apps/web/src/components/ui/field.tsx"
+    "target": "apps/web/src/components/ui/device.tsx"
    },
    {
     "kind": "static",
     "line": 26,
     "source": "apps/web/src/components/app/shell.tsx",
-    "target": "apps/web/src/components/ui/panel.tsx"
+    "target": "apps/web/src/components/ui/field.tsx"
    },
    {
     "kind": "static",
     "line": 27,
+    "source": "apps/web/src/components/app/shell.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 28,
     "source": "apps/web/src/components/app/shell.tsx",
     "target": "apps/web/src/components/app/repository.tsx"
    },
@@ -2082,32 +2106,44 @@
     "target": "apps/web/src/lib/utils.ts"
    },
    {
-    "kind": "type",
+    "kind": "static",
     "line": 4,
-    "source": "apps/web/src/components/landing/evidence.tsx",
+    "source": "apps/web/src/components/landing/elevation.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "type",
+    "line": 5,
+    "source": "apps/web/src/components/landing/elevation.tsx",
     "target": "apps/web/src/lib/types.ts"
    },
    {
     "kind": "static",
-    "line": 5,
+    "line": 6,
+    "source": "apps/web/src/components/landing/elevation.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/elevation.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/landing/evidence.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 2,
     "source": "apps/web/src/components/landing/evidence.tsx",
     "target": "apps/web/src/lib/utils.ts"
    },
    {
     "kind": "static",
-    "line": 6,
-    "source": "apps/web/src/components/landing/evidence.tsx",
-    "target": "apps/web/src/components/micro/marks.tsx"
-   },
-   {
-    "kind": "static",
-    "line": 7,
-    "source": "apps/web/src/components/landing/evidence.tsx",
-    "target": "apps/web/src/components/ui/marks.tsx"
-   },
-   {
-    "kind": "static",
-    "line": 8,
+    "line": 3,
     "source": "apps/web/src/components/landing/evidence.tsx",
     "target": "apps/web/src/components/landing/section.tsx"
    },
@@ -2163,13 +2199,13 @@
     "kind": "static",
     "line": 4,
     "source": "apps/web/src/components/landing/frame.tsx",
-    "target": "apps/web/src/components/micro/marks.tsx"
+    "target": "apps/web/src/components/ui/button.tsx"
    },
    {
     "kind": "static",
     "line": 5,
     "source": "apps/web/src/components/landing/frame.tsx",
-    "target": "apps/web/src/components/ui/button.tsx"
+    "target": "apps/web/src/components/landing/reveal.tsx"
    },
    {
     "kind": "static",
@@ -2199,19 +2235,37 @@
     "kind": "static",
     "line": 8,
     "source": "apps/web/src/components/landing/graph-section.tsx",
-    "target": "apps/web/src/components/ui/panel.tsx"
+    "target": "apps/web/src/components/ui/device.tsx"
    },
    {
     "kind": "static",
     "line": 9,
     "source": "apps/web/src/components/landing/graph-section.tsx",
+    "target": "apps/web/src/components/ui/panel.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/landing/graph-section.tsx",
     "target": "apps/web/src/components/landing/section.tsx"
    },
    {
     "kind": "lazy",
-    "line": 11,
+    "line": 12,
     "source": "apps/web/src/components/landing/graph-section.tsx",
     "target": "apps/web/src/components/app/graph-canvas.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/header.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/header.tsx",
+    "target": "apps/web/src/components/ui/device.tsx"
    },
    {
     "kind": "static",
@@ -2229,19 +2283,19 @@
     "kind": "static",
     "line": 4,
     "source": "apps/web/src/components/landing/hero.tsx",
-    "target": "apps/web/src/components/micro/frame.tsx"
+    "target": "apps/web/src/components/micro/particles.tsx"
    },
    {
     "kind": "static",
     "line": 5,
     "source": "apps/web/src/components/landing/hero.tsx",
-    "target": "apps/web/src/components/micro/globe.tsx"
+    "target": "apps/web/src/components/ui/button.tsx"
    },
    {
     "kind": "static",
     "line": 6,
     "source": "apps/web/src/components/landing/hero.tsx",
-    "target": "apps/web/src/components/ui/button.tsx"
+    "target": "apps/web/src/components/landing/instrument.tsx"
    },
    {
     "kind": "static",
@@ -2251,12 +2305,6 @@
    },
    {
     "kind": "static",
-    "line": 8,
-    "source": "apps/web/src/components/landing/hero.tsx",
-    "target": "apps/web/src/components/landing/sight.tsx"
-   },
-   {
-    "kind": "static",
     "line": 4,
     "source": "apps/web/src/components/landing/install.tsx",
     "target": "apps/web/src/lib/self-scan.ts"
@@ -2264,103 +2312,163 @@
    {
     "kind": "static",
     "line": 5,
-    "source": "apps/web/src/components/landing/install.tsx",
-    "target": "apps/web/src/components/micro/marks.tsx"
-   },
-   {
-    "kind": "static",
-    "line": 6,
     "source": "apps/web/src/components/landing/install.tsx",
     "target": "apps/web/src/components/ui/button.tsx"
    },
    {
     "kind": "static",
-    "line": 7,
+    "line": 6,
     "source": "apps/web/src/components/landing/install.tsx",
     "target": "apps/web/src/components/landing/section.tsx"
    },
    {
     "kind": "static",
-    "line": 1,
-    "source": "apps/web/src/components/landing/isolation.tsx",
-    "target": "apps/web/src/components/micro/marks.tsx"
-   },
-   {
-    "kind": "static",
-    "line": 2,
-    "source": "apps/web/src/components/landing/isolation.tsx",
-    "target": "apps/web/src/components/landing/section.tsx"
-   },
-   {
-    "kind": "static",
-    "line": 1,
-    "source": "apps/web/src/components/landing/process.tsx",
-    "target": "apps/web/src/lib/self-scan.ts"
-   },
-   {
-    "kind": "static",
-    "line": 2,
-    "source": "apps/web/src/components/landing/process.tsx",
-    "target": "apps/web/src/components/micro/marks.tsx"
-   },
-   {
-    "kind": "static",
-    "line": 3,
-    "source": "apps/web/src/components/landing/process.tsx",
-    "target": "apps/web/src/components/landing/number.tsx"
-   },
-   {
-    "kind": "static",
     "line": 4,
-    "source": "apps/web/src/components/landing/process.tsx",
-    "target": "apps/web/src/components/landing/section.tsx"
-   },
-   {
-    "kind": "static",
-    "line": 1,
-    "source": "apps/web/src/components/landing/score-section.tsx",
+    "source": "apps/web/src/components/landing/instrument.tsx",
     "target": "apps/web/src/lib/self-scan.ts"
    },
    {
     "kind": "static",
-    "line": 2,
-    "source": "apps/web/src/components/landing/score-section.tsx",
+    "line": 5,
+    "source": "apps/web/src/components/landing/instrument.tsx",
     "target": "apps/web/src/lib/types.ts"
    },
    {
     "kind": "static",
-    "line": 3,
-    "source": "apps/web/src/components/landing/score-section.tsx",
-    "target": "apps/web/src/components/charts/score.tsx"
+    "line": 6,
+    "source": "apps/web/src/components/landing/instrument.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/instrument.tsx",
+    "target": "apps/web/src/components/micro/globe.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/landing/instrument.tsx",
+    "target": "apps/web/src/components/ui/device.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 9,
+    "source": "apps/web/src/components/landing/instrument.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/components/landing/instrument.tsx",
+    "target": "apps/web/src/components/landing/sight.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/landing/isolation.tsx",
+    "target": "apps/web/src/components/micro/marks.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 2,
+    "source": "apps/web/src/components/landing/isolation.tsx",
+    "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/components/ui/device.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/process.tsx",
+    "target": "apps/web/src/components/landing/screens.tsx"
    },
    {
     "kind": "static",
     "line": 4,
     "source": "apps/web/src/components/landing/score-section.tsx",
-    "target": "apps/web/src/components/micro/frame.tsx"
+    "target": "apps/web/src/lib/score.ts"
    },
    {
     "kind": "static",
     "line": 5,
     "source": "apps/web/src/components/landing/score-section.tsx",
-    "target": "apps/web/src/components/ui/marks.tsx"
+    "target": "apps/web/src/lib/self-scan.ts"
    },
    {
     "kind": "static",
     "line": 6,
     "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/score-section.tsx",
+    "target": "apps/web/src/components/ui/device.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/landing/score-section.tsx",
     "target": "apps/web/src/components/landing/section.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 3,
+    "source": "apps/web/src/components/landing/screens.tsx",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "static",
+    "line": 4,
+    "source": "apps/web/src/components/landing/screens.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 5,
+    "source": "apps/web/src/components/landing/screens.tsx",
+    "target": "apps/web/src/components/charts/score.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 6,
+    "source": "apps/web/src/components/landing/screens.tsx",
+    "target": "apps/web/src/components/micro/globe.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 7,
+    "source": "apps/web/src/components/landing/screens.tsx",
+    "target": "apps/web/src/components/ui/device.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 8,
+    "source": "apps/web/src/components/landing/screens.tsx",
+    "target": "apps/web/src/components/ui/marks.tsx"
    },
    {
     "kind": "static",
     "line": 1,
     "source": "apps/web/src/components/landing/section.tsx",
-    "target": "apps/web/src/lib/utils.ts"
-   },
-   {
-    "kind": "static",
-    "line": 1,
-    "source": "apps/web/src/components/micro/frame.tsx",
     "target": "apps/web/src/lib/utils.ts"
    },
    {
@@ -2391,6 +2499,12 @@
     "kind": "static",
     "line": 3,
     "source": "apps/web/src/components/ui/button.tsx",
+    "target": "apps/web/src/lib/utils.ts"
+   },
+   {
+    "kind": "static",
+    "line": 1,
+    "source": "apps/web/src/components/ui/device.tsx",
     "target": "apps/web/src/lib/utils.ts"
    },
    {
@@ -2517,17 +2631,23 @@
     "kind": "static",
     "line": 11,
     "source": "apps/web/src/test/components.test.tsx",
-    "target": "apps/web/src/components/ui/dialog.tsx"
+    "target": "apps/web/src/components/landing/score-section.tsx"
    },
    {
     "kind": "static",
     "line": 12,
     "source": "apps/web/src/test/components.test.tsx",
+    "target": "apps/web/src/components/ui/dialog.tsx"
+   },
+   {
+    "kind": "static",
+    "line": 13,
+    "source": "apps/web/src/test/components.test.tsx",
     "target": "apps/web/src/components/ui/marks.tsx"
    },
    {
     "kind": "type",
-    "line": 13,
+    "line": 14,
     "source": "apps/web/src/test/components.test.tsx",
     "target": "apps/web/src/lib/types.ts"
    },
@@ -2574,14 +2694,26 @@
     "target": "apps/web/src/lib/graph.ts"
    },
    {
-    "kind": "type",
+    "kind": "static",
     "line": 9,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/lib/score.ts"
+   },
+   {
+    "kind": "static",
+    "line": 10,
+    "source": "apps/web/src/test/lib.test.ts",
+    "target": "apps/web/src/lib/self-scan.ts"
+   },
+   {
+    "kind": "type",
+    "line": 11,
     "source": "apps/web/src/test/lib.test.ts",
     "target": "apps/web/src/lib/types.ts"
    },
    {
     "kind": "static",
-    "line": 10,
+    "line": 12,
     "source": "apps/web/src/test/lib.test.ts",
     "target": "apps/web/src/lib/utils.ts"
    },
@@ -3302,8 +3434,12 @@
   ],
   "externals": [
    {
-    "importers": 39,
+    "importers": 40,
     "name": "next"
+   },
+   {
+    "importers": 30,
+    "name": "react"
    },
    {
     "importers": 28,
@@ -3312,10 +3448,6 @@
    {
     "importers": 27,
     "name": "pathlib"
-   },
-   {
-    "importers": 25,
-    "name": "react"
    },
    {
     "importers": 22,
@@ -3399,15 +3531,11 @@
    },
    {
     "importers": 3,
-    "name": "secrets"
-   },
-   {
-    "importers": 3,
     "name": "hashlib"
    },
    {
     "importers": 3,
-    "name": "starlette"
+    "name": "secrets"
    },
    {
     "importers": 3,
@@ -3415,15 +3543,19 @@
    },
    {
     "importers": 3,
+    "name": "starlette"
+   },
+   {
+    "importers": 3,
     "name": "httpx"
    },
    {
     "importers": 3,
-    "name": "shutil"
+    "name": "subprocess"
    },
    {
     "importers": 3,
-    "name": "subprocess"
+    "name": "shutil"
    },
    {
     "importers": 2,
@@ -3503,11 +3635,11 @@
    },
    {
     "importers": 1,
-    "name": "weasyprint"
+    "name": "jinja2"
    },
    {
     "importers": 1,
-    "name": "jinja2"
+    "name": "weasyprint"
    },
    {
     "importers": 1,
@@ -3519,11 +3651,11 @@
    },
    {
     "importers": 1,
-    "name": "eslint"
+    "name": "eslint-config-next"
    },
    {
     "importers": 1,
-    "name": "eslint-config-next"
+    "name": "eslint"
    },
    {
     "importers": 1,
@@ -3535,11 +3667,11 @@
    },
    {
     "importers": 1,
-    "name": "node:child_process"
+    "name": "@axe-core/playwright"
    },
    {
     "importers": 1,
-    "name": "@axe-core/playwright"
+    "name": "node:child_process"
    },
    {
     "importers": 1,
@@ -3607,11 +3739,11 @@
    },
    {
     "importers": 1,
-    "name": "tree_sitter_javascript"
+    "name": "tree_sitter_typescript"
    },
    {
     "importers": 1,
-    "name": "tree_sitter_typescript"
+    "name": "tree_sitter_javascript"
    },
    {
     "importers": 1,
@@ -3656,7 +3788,7 @@
     "test": false
    },
    {
-    "centrality": 4e-05,
+    "centrality": 3e-05,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 8,
     "fan_out": 1,
@@ -3668,7 +3800,7 @@
     "test": false
    },
    {
-    "centrality": 7e-05,
+    "centrality": 6e-05,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 5,
     "fan_out": 1,
@@ -3680,7 +3812,7 @@
     "test": false
    },
    {
-    "centrality": 0.0008,
+    "centrality": 0.00075,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 12,
     "fan_out": 4,
@@ -3704,7 +3836,7 @@
     "test": false
    },
    {
-    "centrality": 0.00618,
+    "centrality": 0.00581,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 1,
     "fan_out": 14,
@@ -3740,7 +3872,7 @@
     "test": false
    },
    {
-    "centrality": 0.00024,
+    "centrality": 0.00023,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 8,
     "fan_out": 2,
@@ -3764,7 +3896,7 @@
     "test": false
    },
    {
-    "centrality": 0.00535,
+    "centrality": 0.00503,
     "directory": "apps/api/src/sentinel_api",
     "fan_in": 4,
     "fan_out": 4,
@@ -3812,7 +3944,7 @@
     "test": false
    },
    {
-    "centrality": 0.00068,
+    "centrality": 0.00064,
     "directory": "apps/api/src/sentinel_api/ai",
     "fan_in": 3,
     "fan_out": 5,
@@ -3824,7 +3956,7 @@
     "test": false
    },
    {
-    "centrality": 0.00075,
+    "centrality": 0.00071,
     "directory": "apps/api/src/sentinel_api/reports",
     "fan_in": 1,
     "fan_out": 2,
@@ -3836,7 +3968,7 @@
     "test": false
    },
    {
-    "centrality": 0.00091,
+    "centrality": 0.00085,
     "directory": "apps/api/src/sentinel_api/reports",
     "fan_in": 1,
     "fan_out": 2,
@@ -3872,7 +4004,7 @@
     "test": false
    },
    {
-    "centrality": 0.00099,
+    "centrality": 0.00093,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 7,
@@ -3884,7 +4016,7 @@
     "test": false
    },
    {
-    "centrality": 0.00184,
+    "centrality": 0.00173,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 2,
     "fan_out": 6,
@@ -3908,7 +4040,7 @@
     "test": false
    },
    {
-    "centrality": 0.00047,
+    "centrality": 0.00045,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 2,
     "fan_out": 5,
@@ -3932,7 +4064,7 @@
     "test": false
    },
    {
-    "centrality": 0.00166,
+    "centrality": 0.00156,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 3,
     "fan_out": 6,
@@ -3944,7 +4076,7 @@
     "test": false
    },
    {
-    "centrality": 0.00036,
+    "centrality": 0.00034,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 8,
@@ -3956,7 +4088,7 @@
     "test": false
    },
    {
-    "centrality": 0.00313,
+    "centrality": 0.00294,
     "directory": "apps/api/src/sentinel_api/routers",
     "fan_in": 1,
     "fan_out": 7,
@@ -3992,7 +4124,7 @@
     "test": false
    },
    {
-    "centrality": 0.01287,
+    "centrality": 0.0121,
     "directory": "apps/api/src/sentinel_api/services",
     "fan_in": 5,
     "fan_out": 8,
@@ -4028,7 +4160,7 @@
     "test": false
    },
    {
-    "centrality": 0.00872,
+    "centrality": 0.0082,
     "directory": "apps/api/tests",
     "fan_in": 5,
     "fan_out": 5,
@@ -4168,7 +4300,7 @@
     "in_cycle": false,
     "instability": null,
     "language": "typescript",
-    "loc": 138,
+    "loc": 145,
     "test": true
    },
    {
@@ -4211,12 +4343,12 @@
     "centrality": 0.0,
     "directory": "apps/web/src/app",
     "fan_in": 0,
-    "fan_out": 9,
+    "fan_out": 11,
     "id": "apps/web/src/app/page.tsx",
     "in_cycle": false,
     "instability": 1.0,
     "language": "typescript",
-    "loc": 28,
+    "loc": 31,
     "test": false
    },
    {
@@ -4400,7 +4532,7 @@
     "test": false
    },
    {
-    "centrality": 0.00027,
+    "centrality": 0.00026,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 7,
@@ -4412,7 +4544,7 @@
     "test": false
    },
    {
-    "centrality": 0.00054,
+    "centrality": 0.00051,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 12,
@@ -4424,7 +4556,7 @@
     "test": false
    },
    {
-    "centrality": 0.00021,
+    "centrality": 0.0002,
     "directory": "apps/web/src/components/app",
     "fan_in": 3,
     "fan_out": 5,
@@ -4436,7 +4568,7 @@
     "test": false
    },
    {
-    "centrality": 0.00054,
+    "centrality": 0.00051,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 12,
@@ -4448,15 +4580,15 @@
     "test": false
    },
    {
-    "centrality": 0.00073,
+    "centrality": 0.0008,
     "directory": "apps/web/src/components/app",
     "fan_in": 3,
-    "fan_out": 6,
+    "fan_out": 7,
     "id": "apps/web/src/components/app/auth-form.tsx",
     "in_cycle": false,
-    "instability": 0.67,
+    "instability": 0.7,
     "language": "typescript",
-    "loc": 93,
+    "loc": 94,
     "test": false
    },
    {
@@ -4472,7 +4604,7 @@
     "test": false
    },
    {
-    "centrality": 0.00058,
+    "centrality": 0.00055,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 9,
@@ -4484,7 +4616,7 @@
     "test": false
    },
    {
-    "centrality": 0.00039,
+    "centrality": 0.00037,
     "directory": "apps/web/src/components/app",
     "fan_in": 5,
     "fan_out": 3,
@@ -4496,7 +4628,7 @@
     "test": false
    },
    {
-    "centrality": 0.00058,
+    "centrality": 0.00055,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 10,
@@ -4520,7 +4652,7 @@
     "test": false
    },
    {
-    "centrality": 0.0005,
+    "centrality": 0.00047,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 10,
@@ -4532,7 +4664,7 @@
     "test": false
    },
    {
-    "centrality": 0.00069,
+    "centrality": 0.00065,
     "directory": "apps/web/src/components/app",
     "fan_in": 4,
     "fan_out": 9,
@@ -4544,7 +4676,7 @@
     "test": false
    },
    {
-    "centrality": 0.00067,
+    "centrality": 0.00063,
     "directory": "apps/web/src/components/app",
     "fan_in": 2,
     "fan_out": 11,
@@ -4556,7 +4688,7 @@
     "test": false
    },
    {
-    "centrality": 0.00039,
+    "centrality": 0.00037,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 8,
@@ -4568,7 +4700,7 @@
     "test": false
    },
    {
-    "centrality": 0.00054,
+    "centrality": 0.00051,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 8,
@@ -4580,7 +4712,7 @@
     "test": false
    },
    {
-    "centrality": 0.00074,
+    "centrality": 0.00069,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 12,
@@ -4592,7 +4724,7 @@
     "test": false
    },
    {
-    "centrality": 0.00023,
+    "centrality": 0.00022,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 8,
@@ -4604,7 +4736,7 @@
     "test": false
    },
    {
-    "centrality": 8e-05,
+    "centrality": 7e-05,
     "directory": "apps/web/src/components/app",
     "fan_in": 9,
     "fan_out": 5,
@@ -4616,7 +4748,7 @@
     "test": false
    },
    {
-    "centrality": 0.0005,
+    "centrality": 0.00047,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 9,
@@ -4628,7 +4760,7 @@
     "test": false
    },
    {
-    "centrality": 0.00039,
+    "centrality": 0.00037,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
     "fan_out": 8,
@@ -4640,19 +4772,19 @@
     "test": false
    },
    {
-    "centrality": 0.00035,
+    "centrality": 0.00037,
     "directory": "apps/web/src/components/app",
     "fan_in": 1,
-    "fan_out": 7,
+    "fan_out": 8,
     "id": "apps/web/src/components/app/shell.tsx",
     "in_cycle": false,
-    "instability": 0.88,
+    "instability": 0.89,
     "language": "typescript",
-    "loc": 164,
+    "loc": 167,
     "test": false
    },
    {
-    "centrality": 0.00046,
+    "centrality": 0.00044,
     "directory": "apps/web/src/components/app",
     "fan_in": 3,
     "fan_out": 6,
@@ -4664,7 +4796,7 @@
     "test": false
    },
    {
-    "centrality": 0.0002,
+    "centrality": 0.00019,
     "directory": "apps/web/src/components/charts",
     "fan_in": 7,
     "fan_out": 3,
@@ -4688,7 +4820,7 @@
     "test": false
    },
    {
-    "centrality": 0.00028,
+    "centrality": 0.00026,
     "directory": "apps/web/src/components/charts",
     "fan_in": 5,
     "fan_out": 2,
@@ -4703,16 +4835,28 @@
     "centrality": 5e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
-    "fan_out": 5,
-    "id": "apps/web/src/components/landing/evidence.tsx",
+    "fan_out": 4,
+    "id": "apps/web/src/components/landing/elevation.tsx",
     "in_cycle": false,
-    "instability": 0.83,
+    "instability": 0.8,
     "language": "typescript",
-    "loc": 65,
+    "loc": 95,
     "test": false
    },
    {
-    "centrality": 8e-05,
+    "centrality": 1e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 3,
+    "id": "apps/web/src/components/landing/evidence.tsx",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "typescript",
+    "loc": 96,
+    "test": false
+   },
+   {
+    "centrality": 9e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 6,
@@ -4732,47 +4876,71 @@
     "in_cycle": false,
     "instability": 0.83,
     "language": "typescript",
-    "loc": 93,
+    "loc": 63,
     "test": false
    },
    {
-    "centrality": 0.00014,
+    "centrality": 0.00013,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
-    "fan_out": 6,
+    "fan_out": 7,
     "id": "apps/web/src/components/landing/graph-section.tsx",
     "in_cycle": false,
-    "instability": 0.86,
+    "instability": 0.88,
     "language": "typescript",
-    "loc": 49,
+    "loc": 50,
+    "test": false
+   },
+   {
+    "centrality": 5e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 2,
+    "id": "apps/web/src/components/landing/header.tsx",
+    "in_cycle": false,
+    "instability": 0.67,
+    "language": "typescript",
+    "loc": 62,
     "test": false
    },
    {
     "centrality": 0.00017,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
-    "fan_out": 7,
+    "fan_out": 6,
     "id": "apps/web/src/components/landing/hero.tsx",
     "in_cycle": false,
-    "instability": 0.88,
+    "instability": 0.86,
     "language": "typescript",
-    "loc": 52,
-    "test": false
-   },
-   {
-    "centrality": 4e-05,
-    "directory": "apps/web/src/components/landing",
-    "fan_in": 1,
-    "fan_out": 4,
-    "id": "apps/web/src/components/landing/install.tsx",
-    "in_cycle": false,
-    "instability": 0.8,
-    "language": "typescript",
-    "loc": 54,
+    "loc": 81,
     "test": false
    },
    {
     "centrality": 2e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 3,
+    "id": "apps/web/src/components/landing/install.tsx",
+    "in_cycle": false,
+    "instability": 0.75,
+    "language": "typescript",
+    "loc": 50,
+    "test": false
+   },
+   {
+    "centrality": 0.00026,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 1,
+    "fan_out": 7,
+    "id": "apps/web/src/components/landing/instrument.tsx",
+    "in_cycle": false,
+    "instability": 0.88,
+    "language": "typescript",
+    "loc": 62,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 2,
@@ -4784,19 +4952,7 @@
     "test": false
    },
    {
-    "centrality": 0.0,
-    "directory": "apps/web/src/components/landing",
-    "fan_in": 1,
-    "fan_out": 0,
-    "id": "apps/web/src/components/landing/number.tsx",
-    "in_cycle": false,
-    "instability": 0.0,
-    "language": "typescript",
-    "loc": 5,
-    "test": false
-   },
-   {
-    "centrality": 6e-05,
+    "centrality": 0.00011,
     "directory": "apps/web/src/components/landing",
     "fan_in": 1,
     "fan_out": 4,
@@ -4804,13 +4960,13 @@
     "in_cycle": false,
     "instability": 0.8,
     "language": "typescript",
-    "loc": 35,
+    "loc": 81,
     "test": false
    },
    {
     "centrality": 0.0,
     "directory": "apps/web/src/components/landing",
-    "fan_in": 1,
+    "fan_in": 2,
     "fan_out": 0,
     "id": "apps/web/src/components/landing/reveal.tsx",
     "in_cycle": false,
@@ -4820,27 +4976,39 @@
     "test": false
    },
    {
-    "centrality": 0.0001,
+    "centrality": 0.00021,
     "directory": "apps/web/src/components/landing",
-    "fan_in": 1,
-    "fan_out": 6,
+    "fan_in": 2,
+    "fan_out": 5,
     "id": "apps/web/src/components/landing/score-section.tsx",
     "in_cycle": false,
-    "instability": 0.86,
+    "instability": 0.71,
     "language": "typescript",
-    "loc": 51,
+    "loc": 95,
     "test": false
    },
    {
-    "centrality": 6e-05,
+    "centrality": 0.0002,
     "directory": "apps/web/src/components/landing",
-    "fan_in": 7,
+    "fan_in": 1,
+    "fan_out": 6,
+    "id": "apps/web/src/components/landing/screens.tsx",
+    "in_cycle": false,
+    "instability": 0.86,
+    "language": "typescript",
+    "loc": 102,
+    "test": false
+   },
+   {
+    "centrality": 4e-05,
+    "directory": "apps/web/src/components/landing",
+    "fan_in": 6,
     "fan_out": 1,
     "id": "apps/web/src/components/landing/section.tsx",
     "in_cycle": false,
-    "instability": 0.12,
+    "instability": 0.14,
     "language": "typescript",
-    "loc": 16,
+    "loc": 29,
     "test": false
    },
    {
@@ -4868,39 +5036,39 @@
     "test": false
    },
    {
-    "centrality": 1e-05,
+    "centrality": 0.00016,
     "directory": "apps/web/src/components/micro",
     "fan_in": 2,
-    "fan_out": 1,
-    "id": "apps/web/src/components/micro/frame.tsx",
-    "in_cycle": false,
-    "instability": 0.33,
-    "language": "typescript",
-    "loc": 38,
-    "test": false
-   },
-   {
-    "centrality": 6e-05,
-    "directory": "apps/web/src/components/micro",
-    "fan_in": 1,
     "fan_out": 2,
     "id": "apps/web/src/components/micro/globe.tsx",
     "in_cycle": false,
-    "instability": 0.67,
+    "instability": 0.5,
     "language": "typescript",
-    "loc": 129,
+    "loc": 131,
     "test": false
    },
    {
-    "centrality": 0.00152,
+    "centrality": 0.00131,
     "directory": "apps/web/src/components/micro",
-    "fan_in": 10,
+    "fan_in": 7,
     "fan_out": 2,
     "id": "apps/web/src/components/micro/marks.tsx",
     "in_cycle": false,
-    "instability": 0.17,
+    "instability": 0.22,
     "language": "typescript",
-    "loc": 186,
+    "loc": 109,
+    "test": false
+   },
+   {
+    "centrality": 0.0,
+    "directory": "apps/web/src/components/micro",
+    "fan_in": 2,
+    "fan_out": 0,
+    "id": "apps/web/src/components/micro/particles.tsx",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 108,
     "test": false
    },
    {
@@ -4916,7 +5084,19 @@
     "test": false
    },
    {
-    "centrality": 4e-05,
+    "centrality": 2e-05,
+    "directory": "apps/web/src/components/ui",
+    "fan_in": 7,
+    "fan_out": 1,
+    "id": "apps/web/src/components/ui/device.tsx",
+    "in_cycle": false,
+    "instability": 0.12,
+    "language": "typescript",
+    "loc": 26,
+    "test": false
+   },
+   {
+    "centrality": 3e-05,
     "directory": "apps/web/src/components/ui",
     "fan_in": 7,
     "fan_out": 3,
@@ -4942,17 +5122,17 @@
    {
     "centrality": 3e-05,
     "directory": "apps/web/src/components/ui",
-    "fan_in": 13,
+    "fan_in": 14,
     "fan_out": 2,
     "id": "apps/web/src/components/ui/marks.tsx",
     "in_cycle": false,
-    "instability": 0.13,
+    "instability": 0.12,
     "language": "typescript",
     "loc": 61,
     "test": false
    },
    {
-    "centrality": 0.002,
+    "centrality": 0.00188,
     "directory": "apps/web/src/components/ui",
     "fan_in": 19,
     "fan_out": 3,
@@ -4960,7 +5140,7 @@
     "in_cycle": false,
     "instability": 0.14,
     "language": "typescript",
-    "loc": 89,
+    "loc": 91,
     "test": false
    },
    {
@@ -5008,11 +5188,11 @@
     "in_cycle": false,
     "instability": 0.0,
     "language": "typescript",
-    "loc": 37,
+    "loc": 34,
     "test": false
    },
    {
-    "centrality": 6e-05,
+    "centrality": 5e-05,
     "directory": "apps/web/src/lib",
     "fan_in": 4,
     "fan_out": 1,
@@ -5024,13 +5204,25 @@
     "test": false
    },
    {
-    "centrality": 0.00016,
+    "centrality": 0.0,
     "directory": "apps/web/src/lib",
-    "fan_in": 7,
+    "fan_in": 2,
+    "fan_out": 0,
+    "id": "apps/web/src/lib/score.ts",
+    "in_cycle": false,
+    "instability": 0.0,
+    "language": "typescript",
+    "loc": 16,
+    "test": false
+   },
+   {
+    "centrality": 0.00023,
+    "directory": "apps/web/src/lib",
+    "fan_in": 12,
     "fan_out": 1,
     "id": "apps/web/src/lib/self-scan.ts",
     "in_cycle": false,
-    "instability": 0.12,
+    "instability": 0.08,
     "language": "typescript",
     "loc": 39,
     "test": false
@@ -5050,7 +5242,7 @@
    {
     "centrality": 0.0,
     "directory": "apps/web/src/lib",
-    "fan_in": 38,
+    "fan_in": 43,
     "fan_out": 0,
     "id": "apps/web/src/lib/utils.ts",
     "in_cycle": false,
@@ -5063,24 +5255,24 @@
     "centrality": 0.0,
     "directory": "apps/web/src/test",
     "fan_in": 0,
-    "fan_out": 10,
+    "fan_out": 11,
     "id": "apps/web/src/test/components.test.tsx",
     "in_cycle": false,
     "instability": 1.0,
     "language": "typescript",
-    "loc": 101,
+    "loc": 116,
     "test": true
    },
    {
     "centrality": 0.0,
     "directory": "apps/web/src/test",
     "fan_in": 0,
-    "fan_out": 9,
+    "fan_out": 11,
     "id": "apps/web/src/test/lib.test.ts",
     "in_cycle": false,
     "instability": 1.0,
     "language": "typescript",
-    "loc": 121,
+    "loc": 136,
     "test": true
    },
    {
@@ -5108,7 +5300,7 @@
     "test": false
    },
    {
-    "centrality": 0.00097,
+    "centrality": 0.00091,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 1,
     "fan_out": 5,
@@ -5168,7 +5360,7 @@
     "test": false
    },
    {
-    "centrality": 0.00017,
+    "centrality": 0.00016,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 7,
     "fan_out": 1,
@@ -5204,7 +5396,7 @@
     "test": false
    },
    {
-    "centrality": 0.01812,
+    "centrality": 0.01704,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 7,
     "fan_out": 14,
@@ -5240,7 +5432,7 @@
     "test": false
    },
    {
-    "centrality": 0.00113,
+    "centrality": 0.00106,
     "directory": "packages/engine/src/sentinel_engine",
     "fan_in": 4,
     "fan_out": 2,
@@ -5252,7 +5444,7 @@
     "test": false
    },
    {
-    "centrality": 0.004,
+    "centrality": 0.00376,
     "directory": "packages/engine/src/sentinel_engine/languages",
     "fan_in": 6,
     "fan_out": 3,
@@ -5264,7 +5456,7 @@
     "test": false
    },
    {
-    "centrality": 3e-05,
+    "centrality": 2e-05,
     "directory": "packages/engine/src/sentinel_engine/languages",
     "fan_in": 3,
     "fan_out": 1,
@@ -5276,7 +5468,7 @@
     "test": false
    },
    {
-    "centrality": 3e-05,
+    "centrality": 2e-05,
     "directory": "packages/engine/src/sentinel_engine/languages",
     "fan_in": 1,
     "fan_out": 2,
@@ -5288,7 +5480,7 @@
     "test": false
    },
    {
-    "centrality": 3e-05,
+    "centrality": 2e-05,
     "directory": "packages/engine/src/sentinel_engine/languages",
     "fan_in": 1,
     "fan_out": 2,
@@ -5300,7 +5492,7 @@
     "test": false
    },
    {
-    "centrality": 0.00817,
+    "centrality": 0.00769,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 7,
     "fan_out": 7,
@@ -5312,7 +5504,7 @@
     "test": false
    },
    {
-    "centrality": 0.00032,
+    "centrality": 0.0003,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 2,
     "fan_out": 3,
@@ -5324,7 +5516,7 @@
     "test": false
    },
    {
-    "centrality": 0.00044,
+    "centrality": 0.00041,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 1,
     "fan_out": 3,
@@ -5336,7 +5528,7 @@
     "test": false
    },
    {
-    "centrality": 0.00033,
+    "centrality": 0.00031,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 1,
     "fan_out": 4,
@@ -5348,7 +5540,7 @@
     "test": false
    },
    {
-    "centrality": 0.00044,
+    "centrality": 0.00041,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 1,
     "fan_out": 3,
@@ -5360,7 +5552,7 @@
     "test": false
    },
    {
-    "centrality": 0.0026,
+    "centrality": 0.00244,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 7,
     "fan_out": 6,
@@ -5372,7 +5564,7 @@
     "test": false
    },
    {
-    "centrality": 0.00098,
+    "centrality": 0.00093,
     "directory": "packages/engine/src/sentinel_engine/rules",
     "fan_in": 4,
     "fan_out": 2,
@@ -5396,7 +5588,7 @@
     "test": false
    },
    {
-    "centrality": 0.00408,
+    "centrality": 0.00383,
     "directory": "packages/engine/src/sentinel_engine/security",
     "fan_in": 3,
     "fan_out": 4,
@@ -5408,7 +5600,7 @@
     "test": false
    },
    {
-    "centrality": 0.00018,
+    "centrality": 0.00017,
     "directory": "packages/engine/src/sentinel_engine/security",
     "fan_in": 2,
     "fan_out": 3,
@@ -5420,7 +5612,7 @@
     "test": false
    },
    {
-    "centrality": 0.00043,
+    "centrality": 0.0004,
     "directory": "packages/engine/src/sentinel_engine/security",
     "fan_in": 3,
     "fan_out": 4,
@@ -5444,7 +5636,7 @@
     "test": false
    },
    {
-    "centrality": 0.00028,
+    "centrality": 0.00026,
     "directory": "packages/engine/src/sentinel_engine/security",
     "fan_in": 3,
     "fan_out": 3,
@@ -5456,7 +5648,7 @@
     "test": false
    },
    {
-    "centrality": 0.00105,
+    "centrality": 0.00099,
     "directory": "packages/engine/tests",
     "fan_in": 2,
     "fan_out": 2,
@@ -5572,14 +5764,14 @@
     "in_cycle": false,
     "instability": 1.0,
     "language": "python",
-    "loc": 68,
+    "loc": 74,
     "test": false
    }
   ]
  },
  "origin": {
-  "deterministic": 51,
-  "heuristic": 22
+  "deterministic": 52,
+  "heuristic": 25
  },
  "rules": [
   {
@@ -5803,21 +5995,21 @@
     "weight": 30
    },
    {
-    "detail": "7.9 penalty points per 1,000 lines",
+    "detail": "7.7 penalty points per 1,000 lines",
     "name": "complexity",
-    "score": 56.0,
+    "score": 56.5,
     "weight": 20
    },
    {
-    "detail": "0.5 penalty points per 1,000 lines",
+    "detail": "0.4 penalty points per 1,000 lines",
     "name": "smells",
-    "score": 95.7,
+    "score": 95.8,
     "weight": 15
    },
    {
     "detail": "0.1 penalty points per 1,000 lines",
     "name": "dependencies",
-    "score": 98.7,
+    "score": 98.8,
     "weight": 10
    },
    {
@@ -5839,8 +6031,8 @@
     "weight": 10
    }
   ],
-  "grade": "B",
-  "value": 89
+  "grade": "A",
+  "value": 90
  },
  "score_method": {
   "half_points": {
@@ -5871,23 +6063,23 @@
  "severity": {
   "critical": 0,
   "high": 0,
-  "info": 15,
-  "low": 13,
-  "medium": 45
+  "info": 17,
+  "low": 14,
+  "medium": 46
  },
  "summary": {
-  "analysed_files": 162,
-  "average_cognitive": 3.2,
-  "average_cyclomatic": 3.55,
+  "analysed_files": 167,
+  "average_cognitive": 3.18,
+  "average_cyclomatic": 3.52,
   "classes": 86,
   "coverage_percent": null,
   "cycles": 0,
   "duplicated_percent": 0.0,
-  "files": 219,
-  "functions": 649,
-  "loc": 11014,
+  "files": 224,
+  "functions": 682,
+  "loc": 11509,
   "max_cyclomatic": 17,
-  "source_files": 144,
+  "source_files": 149,
   "test_files": 18
  },
  "thresholds": {
@@ -5946,10 +6138,15 @@
   "apps/web/src/components/app/history.tsx": "medium",
   "apps/web/src/components/app/repository-page.tsx": "medium",
   "apps/web/src/components/app/security.tsx": "medium",
+  "apps/web/src/components/app/shell.tsx": "medium",
   "apps/web/src/components/charts/score.tsx": "info",
   "apps/web/src/components/charts/trend.tsx": "medium",
+  "apps/web/src/components/landing/elevation.tsx": "info",
+  "apps/web/src/components/landing/evidence.tsx": "info",
+  "apps/web/src/components/landing/header.tsx": "medium",
   "apps/web/src/components/micro/globe.tsx": "info",
-  "apps/web/src/components/micro/marks.tsx": "medium",
+  "apps/web/src/components/micro/marks.tsx": "info",
+  "apps/web/src/components/micro/particles.tsx": "info",
   "apps/web/src/components/ui/panel.tsx": "info",
   "apps/web/src/lib/graph.ts": "medium",
   "packages/engine/src/sentinel_engine/coverage.py": "medium",
