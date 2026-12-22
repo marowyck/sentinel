@@ -1,6 +1,6 @@
 alembic>=1.16,<2
 argon2-cffi>=25,<26
-anthropic>=0.75
+anthropic>=2.25,<3
 cryptography>=46
 dramatiq[redis]>=2,<3
 fastapi>=0.120,<1
