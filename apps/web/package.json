@@ -1,12 +1,15 @@
 {
-  "name": "web",
+  "name": "@sentinel/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@xyflow/react": "^13.1.0",
@@ -41,5 +44,6 @@
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@10.28.2"
+  "packageManager": "pnpm@10.28.2",
+  "license": "Apache-2.0"
 }
