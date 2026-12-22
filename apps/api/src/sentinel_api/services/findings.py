@@ -113,7 +113,9 @@ def _move(
     finding.status = status
 
 
-def suppress_rule(db: Session, repository_id: uuid.UUID, rule_id: str, user: User, why: str) -> None:
+def suppress_rule(
+    db: Session, repository_id: uuid.UUID, rule_id: str, user: User, why: str
+) -> None:
     for finding in _of_rule(db, repository_id, rule_id, ("open", "in_progress")):
         _move(db, finding, "ignored", user.id, "rule_disabled", why)
 

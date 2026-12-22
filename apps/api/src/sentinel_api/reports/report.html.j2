@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel report: {{ repository.name }}</title>
+<style>
+{% if font %}@font-face { font-family: "Martian Mono"; src: url("{{ font }}"); }{% endif %}
+@page { size: A4; margin: 18mm 16mm; @bottom-right { content: counter(page) " / " counter(pages); font: 7pt "Martian Mono", monospace; color: #667; } }
+* { box-sizing: border-box; }
+body { font: 9pt/1.55 "Martian Mono", ui-monospace, Menlo, Consolas, monospace; color: #191a19; background: #fff; max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+@media print { body { padding: 0; } }
+h1 { font-size: 17pt; line-height: 1.2; margin: 0 0 4pt; overflow-wrap: anywhere; }
+h2 { font-size: 11pt; margin: 22pt 0 8pt; padding-bottom: 4pt; border-bottom: 1pt solid #191a19; break-after: avoid; }
+h3 { font-size: 9pt; margin: 0 0 3pt; }
+table { width: 100%; border-collapse: collapse; font-size: 7.5pt; }
+th, td { text-align: left; padding: 4pt 6pt 4pt 0; border-bottom: .5pt solid #cdd2cd; vertical-align: top; overflow-wrap: anywhere; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.muted { color: #5b625c; }
+.head { display: flex; justify-content: space-between; gap: 16pt; }
+.score { font-size: 30pt; line-height: 1; text-align: right; white-space: nowrap; }
+.score small { font-size: 9pt; display: block; margin-top: 4pt; }
+.finding { padding: 8pt 0; border-bottom: .5pt solid #cdd2cd; }
+.finding p { margin: 2pt 0; font-size: 8pt; }
+.sev { display: inline-block; min-width: 58pt; font-weight: 700; }
+.critical { color: #a3142c; } .high { color: #b0410e; } .medium { color: #80600a; } .low { color: #2a5f86; } .info { color: #5b625c; }
+pre { font: inherit; font-size: 7pt; margin: 5pt 0 0; padding: 6pt; background: #f2f4f2; white-space: pre-wrap; overflow-wrap: anywhere; }
+li { margin-bottom: 4pt; } ul { padding-left: 14pt; }
+</style>
+</head>
+<body>
+<div class="head">
+  <div>
+    <p class="muted">SENTINEL REPORT</p>
+    <h1>{{ repository.name }}</h1>
+    <p class="muted">{{ analysis.date }}<br>
+      Commit {{ analysis.commit or "not available" }}<br>
+      Branch {{ analysis.branch or "not available" }}, engine {{ analysis.engine_version }}</p>
+  </div>
+  <div class="score">{{ score.value if score.value is not none else "n/a" }}<small>{% if score.grade %}Health, grade {{ score.grade }}{% else %}No source code{% endif %}</small></div>
+</div>
+{% if analysis.partial %}<p><strong>Partial analysis.</strong> At least one scanner did not run; see Limitations.</p>{% endif %}
+
+<h2>Health score</h2>
+<table>
+<tr><th>Component</th><th class="n">Weight</th><th class="n">Score</th><th>Basis</th></tr>
+{% for c in score.components %}
+<tr><td>{{ c.name }}</td><td class="n">{{ c.weight }}</td><td class="n">{{ c.score if c.score is not none else "n/a" }}</td><td>{{ c.detail }}</td></tr>
+{% endfor %}
+</table>
+{% if score.cap %}<p>Limited to {{ score.cap.limit }}: {{ score.cap.reason }}.</p>{% endif %}
+
+<h2>Metrics</h2>
+<table>
+{% for name, value in summary.items() %}
+<tr><td>{{ name.replace("_", " ") }}</td><td class="n">{{ value if value is not none else "n/a" }}</td></tr>
+{% endfor %}
+</table>
+
+{% if most_complex_files %}
+<h2>Most complex files</h2>
+<table>
+<tr><th>File</th><th class="n">Lines</th><th class="n">Complexity</th><th class="n">Maintainability</th></tr>
+{% for f in most_complex_files %}
+<tr><td>{{ f.path }}</td><td class="n">{{ f.loc }}</td><td class="n">{{ f.cyclomatic }}</td><td class="n">{{ f.maintainability }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+
+<h2>Findings ({{ findings|length }})</h2>
+<p>{% for name, count in counts.items() %}<span class="{{ name }}">{{ count }} {{ name }}</span>{{ ", " if not loop.last }}{% endfor %}</p>
+{% for f in shown %}
+<div class="finding">
+  <h3><span class="sev {{ f.severity }}">{{ f.severity|upper }}</span> {{ f.title }}</h3>
+  <p class="muted">{{ f.rule_id }}, {{ f.origin }}, confidence {{ "%.0f"|format(f.confidence * 100) }}%, {{ f.status.replace("_", " ") }}</p>
+  <p>{{ f.path }}:{{ f.start_line }}</p>
+  <p>{{ f.message }}</p>
+  <p><strong>Do:</strong> {{ f.recommendation }}</p>
+  {% if f.evidence %}<pre>{{ f.evidence }}</pre>{% endif %}
+</div>
+{% else %}
+<p>No findings.</p>
+{% endfor %}
+{% if shown|length < findings|length %}<p>{{ findings|length - shown|length }} more findings are in the HTML, Markdown and JSON reports.</p>{% endif %}
+
+{% if architecture_rules %}
+<h2>Architecture rules</h2>
+<table>
+<tr><th>Rule</th><th>Scope</th><th>Result</th><th class="n">Violations</th></tr>
+{% for r in architecture_rules %}
+<tr><td>{{ r.id }} {{ r.name }}</td><td>{{ r.source }} {{ r.condition.replace("_", " ") }} {{ r.target }}</td><td>{{ r.status.replace("_", " ") }}</td><td class="n">{{ r.violations }}</td></tr>
+{% endfor %}
+</table>
+{% endif %}
+
+<h2>Methodology</h2>
+<ul>{% for text in methodology %}<li>{{ text }}</li>{% endfor %}</ul>
+<table>
+<tr><th>Tool</th><th>Version</th><th>Status</th></tr>
+{% for t in tools %}<tr><td>{{ t.tool }}</td><td>{{ t.version or "n/a" }}</td><td>{{ t.status }}{% if t.reason %}: {{ t.reason }}{% endif %}</td></tr>{% endfor %}
+</table>
+
+<h2>Limitations</h2>
+<ul>{% for text in limitations %}<li>{{ text }}</li>{% endfor %}</ul>
+</body>
+</html>

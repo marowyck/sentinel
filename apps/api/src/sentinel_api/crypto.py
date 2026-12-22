@@ -37,7 +37,9 @@ def hash_token(token: str) -> str:
 
 
 def _fernet() -> Fernet:
-    key = hashlib.sha256(b"sentinel-credentials|" + get_settings().secret_key.get_secret_value().encode())
+    key = hashlib.sha256(
+        b"sentinel-credentials|" + get_settings().secret_key.get_secret_value().encode()
+    )
     return Fernet(base64.urlsafe_b64encode(key.digest()))
 
 

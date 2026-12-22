@@ -15,6 +15,7 @@ packages = ["src/sentinel_api"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["semgrep: runs the real Semgrep"]
 
 [tool.ruff]
 line-length = 100

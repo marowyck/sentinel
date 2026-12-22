@@ -6,11 +6,9 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Index, String, Text, UniqueConstraint
+from sqlalchemy import DateTime, ForeignKey, Index, String, Text, UniqueConstraint, Uuid
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, deferred, mapped_column, relationship
-
-Json = JSON().with_variant(JSONB(), "postgresql")
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 def now() -> datetime:
@@ -20,8 +18,8 @@ def now() -> datetime:
 class Base(DeclarativeBase):
     type_annotation_map = {
         datetime: DateTime(timezone=True),
-        dict[str, Any]: Json,
-        list[Any]: Json,
+        dict[str, Any]: JSONB,
+        list[Any]: JSONB,
     }
 
 
@@ -51,7 +49,7 @@ class User(Identified, Base):
 class LoginSession(Identified, Base):
     __tablename__ = "sessions"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(_cascade("users.id"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("users.id"), index=True)
     token_hash: Mapped[str] = mapped_column(String(64), unique=True)
     csrf_token: Mapped[str] = mapped_column(String(64))
     expires_at: Mapped[datetime]
@@ -61,7 +59,7 @@ class LoginSession(Identified, Base):
 class ApiToken(Identified, Base):
     __tablename__ = "api_tokens"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(_cascade("users.id"), index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("users.id"), index=True)
     name: Mapped[str] = mapped_column(String(100))
     prefix: Mapped[str] = mapped_column(String(12))
     token_hash: Mapped[str] = mapped_column(String(64), unique=True)
@@ -72,7 +70,7 @@ class ApiToken(Identified, Base):
 class Repository(Identified, Base):
     __tablename__ = "repositories"
 
-    owner_id: Mapped[uuid.UUID] = mapped_column(_cascade("users.id"), index=True)
+    owner_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("users.id"), index=True)
     name: Mapped[str] = mapped_column(String(200))
     source: Mapped[str] = mapped_column(String(20))  # github or upload
     url: Mapped[str | None] = mapped_column(String(300))
@@ -86,7 +84,7 @@ class DisabledRule(Identified, Base):
     __tablename__ = "disabled_rules"
     __table_args__ = (UniqueConstraint("repository_id", "rule_id"),)
 
-    repository_id: Mapped[uuid.UUID] = mapped_column(_cascade("repositories.id"))
+    repository_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("repositories.id"))
     rule_id: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(String(500))
 
@@ -95,7 +93,7 @@ class ArchitectureRule(Identified, Base):
     __tablename__ = "architecture_rules"
     __table_args__ = (UniqueConstraint("repository_id", "key"),)
 
-    repository_id: Mapped[uuid.UUID] = mapped_column(_cascade("repositories.id"))
+    repository_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("repositories.id"))
     key: Mapped[str] = mapped_column(String(40))
     name: Mapped[str] = mapped_column(String(120))
     description: Mapped[str] = mapped_column(String(500), default="")
@@ -110,7 +108,7 @@ class Analysis(Identified, Base):
     __tablename__ = "analyses"
     __table_args__ = (Index("ix_analyses_repository_created", "repository_id", "created_at"),)
 
-    repository_id: Mapped[uuid.UUID] = mapped_column(_cascade("repositories.id"))
+    repository_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("repositories.id"))
     status: Mapped[str] = mapped_column(String(12), default="queued")
     stage: Mapped[str] = mapped_column(String(30), default="queued")
     progress: Mapped[int] = mapped_column(default=0)
@@ -131,10 +129,10 @@ class Analysis(Identified, Base):
     tools: Mapped[list[Any]] = mapped_column(default=list)
     limitations: Mapped[list[Any]] = mapped_column(default=list)
     thresholds: Mapped[dict[str, Any]] = mapped_column(default=dict)
-    inventory: Mapped[dict[str, Any]] = deferred(mapped_column(default=dict))
-    files: Mapped[list[Any]] = deferred(mapped_column(default=list))
-    graph: Mapped[dict[str, Any]] = deferred(mapped_column(default=dict))
-    architecture: Mapped[dict[str, Any]] = deferred(mapped_column(default=dict))
+    inventory: Mapped[dict[str, Any]] = mapped_column(default=dict, deferred=True)
+    files: Mapped[list[Any]] = mapped_column(default=list, deferred=True)
+    graph: Mapped[dict[str, Any]] = mapped_column(default=dict, deferred=True)
+    architecture: Mapped[dict[str, Any]] = mapped_column(default=dict, deferred=True)
     repository: Mapped[Repository] = relationship()
 
 
@@ -147,7 +145,7 @@ class Finding(Identified, Base):
         Index("ix_findings_repository_status", "repository_id", "status"),
     )
 
-    repository_id: Mapped[uuid.UUID] = mapped_column(_cascade("repositories.id"))
+    repository_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("repositories.id"))
     fingerprint: Mapped[str] = mapped_column(String(32))
     rule_id: Mapped[str] = mapped_column(String(20), index=True)
     title: Mapped[str] = mapped_column(String(200))
@@ -176,9 +174,9 @@ class AnalysisFinding(Base):
 
     __tablename__ = "analysis_findings"
 
-    analysis_id: Mapped[uuid.UUID] = mapped_column(_cascade("analyses.id"), primary_key=True)
+    analysis_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("analyses.id"), primary_key=True)
     finding_id: Mapped[uuid.UUID] = mapped_column(
-        _cascade("findings.id"), primary_key=True, index=True
+        Uuid, _cascade("findings.id"), primary_key=True, index=True
     )
     severity: Mapped[str] = mapped_column(String(10))
     path: Mapped[str] = mapped_column(Text)
@@ -191,8 +189,10 @@ class AnalysisFinding(Base):
 class FindingEvent(Identified, Base):
     __tablename__ = "finding_events"
 
-    finding_id: Mapped[uuid.UUID] = mapped_column(_cascade("findings.id"), index=True)
-    actor_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    finding_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("findings.id"), index=True)
+    actor_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL")
+    )
     kind: Mapped[str] = mapped_column(String(20))
     from_status: Mapped[str | None] = mapped_column(String(15))
     to_status: Mapped[str | None] = mapped_column(String(15))
@@ -205,7 +205,9 @@ class SourceFile(Base):
 
     __tablename__ = "source_files"
 
-    repository_id: Mapped[uuid.UUID] = mapped_column(_cascade("repositories.id"), primary_key=True)
+    repository_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, _cascade("repositories.id"), primary_key=True
+    )
     path: Mapped[str] = mapped_column(Text, primary_key=True)
     content: Mapped[str] = mapped_column(Text)
 
@@ -213,8 +215,8 @@ class SourceFile(Base):
 class AiReview(Identified, Base):
     __tablename__ = "ai_reviews"
 
-    repository_id: Mapped[uuid.UUID] = mapped_column(_cascade("repositories.id"), index=True)
-    finding_id: Mapped[uuid.UUID | None] = mapped_column(_cascade("findings.id"))
+    repository_id: Mapped[uuid.UUID] = mapped_column(Uuid, _cascade("repositories.id"), index=True)
+    finding_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, _cascade("findings.id"))
     kind: Mapped[str] = mapped_column(String(20))  # finding, file or architecture
     path: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(12), default="queued")

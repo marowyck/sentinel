@@ -8,13 +8,13 @@ import uuid
 from datetime import timedelta
 from pathlib import Path
 
-from sqlalchemy import select, update
-from sqlalchemy.orm import Session
-from sqlalchemy.orm.attributes import set_committed_value
-
+from dramatiq.middleware import Interrupt
 from sentinel_engine.config import ArchitectureRule as EngineRule
 from sentinel_engine.config import Config, ConfigError, load
 from sentinel_engine.pipeline import Options, analyse
+from sqlalchemy import select, update
+from sqlalchemy.orm import Session
+from sqlalchemy.orm.attributes import set_committed_value
 
 from ..crypto import decrypt
 from ..db import new_session
@@ -46,7 +46,9 @@ def execute(analysis_id: uuid.UUID) -> None:
             return
         analysis.attempts += 1
         if analysis.attempts > _MAX_ATTEMPTS:
-            _finish(db, analysis, "failed", "The worker stopped several times during this analysis.")
+            _finish(
+                db, analysis, "failed", "The worker stopped several times during this analysis."
+            )
             return
         analysis.status, analysis.started_at, analysis.error = "running", now(), None
         analysis.heartbeat_at = now()
@@ -60,6 +62,9 @@ def execute(analysis_id: uuid.UUID) -> None:
         except (IngestError, ConfigError) as error:
             db.rollback()
             _finish(db, analysis, "failed", str(error))
+        except Interrupt:  # raised by the worker, not a subclass of Exception
+            db.rollback()
+            _finish(db, analysis, "failed", "The analysis took too long and was stopped.")
         except Exception:
             log.exception("analysis crashed", extra={"analysis_id": str(analysis_id)})
             db.rollback()
@@ -168,5 +173,3 @@ def fail_stale(db: Session, repository_id: uuid.UUID) -> None:
 def discard_uploads(names: list[str]) -> None:
     for name in names:
         (uploads_dir() / name).unlink(missing_ok=True)
-
-

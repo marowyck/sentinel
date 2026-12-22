@@ -1,0 +1,94 @@
+name: sentinel
+
+x-hardening: &hardening
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+
+x-backend: &backend
+  <<: *hardening
+  image: sentinel-api
+  environment:
+    SENTINEL_DATABASE_URL: postgresql+psycopg://sentinel:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/sentinel
+    SENTINEL_REDIS_URL: redis://redis:6379/0
+    SENTINEL_SECRET_KEY: ${SENTINEL_SECRET_KEY:?set it in .env}
+    SENTINEL_PUBLIC_URL: ${SENTINEL_PUBLIC_URL:-http://localhost:3000}
+    SENTINEL_ALLOW_REGISTRATION: ${SENTINEL_ALLOW_REGISTRATION:-true}
+    SENTINEL_GITHUB_CLIENT_ID: ${SENTINEL_GITHUB_CLIENT_ID:-}
+    SENTINEL_GITHUB_CLIENT_SECRET: ${SENTINEL_GITHUB_CLIENT_SECRET:-}
+    SENTINEL_AI_COMPATIBLE_BASE_URL: ${SENTINEL_AI_COMPATIBLE_BASE_URL:-}
+  volumes: ["data:/data"]
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_DB: sentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  migrate:
+    <<: *backend
+    build: { context: ., dockerfile: apps/api/Dockerfile, target: runtime }
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    tmpfs: ["/tmp"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    tmpfs: ["/tmp:size=256m"]
+    mem_limit: 1g
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 5s
+      retries: 20
+
+  # Reads untrusted code: no capabilities, no root, read-only system, bounded resources.
+  worker:
+    <<: *backend
+    command: ["dramatiq", "sentinel_api.worker", "--processes", "2", "--threads", "1"]
+    tmpfs: ["/tmp:size=2g,mode=1777"]
+    mem_limit: 4g
+    cpus: 2
+    pids_limit: 256
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  web:
+    <<: *hardening
+    image: sentinel-web
+    build: { context: apps/web }
+    environment:
+      SENTINEL_API_URL: http://api:8000
+    tmpfs: ["/tmp", "/app/.next/cache"]
+    ports: ["127.0.0.1:${SENTINEL_PORT:-3000}:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  postgres:
+  redis:
+  data:
