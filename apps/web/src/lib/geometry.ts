@@ -41,8 +41,3 @@ export function path(points: readonly Point2[], close = false): string {
   const body = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
   return close ? `${body}Z` : body;
 }
-
-/** Radius of the funnel at a height from -1 to 1. */
-export function funnelRadius(t: number, neck: number): number {
-  return neck + (1 - neck) * Math.pow(Math.abs(t), 2.6);
-}

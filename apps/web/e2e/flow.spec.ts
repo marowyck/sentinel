@@ -27,6 +27,13 @@ test("landing page", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Audit the code");
+  const medium = page.getByRole("button", { name: /^Medium, / });
+  await medium.click();
+  await expect(medium).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("slider", { name: "Choose a file" }).fill("0");
+  await expect(page.getByRole("slider", { name: "Choose a file" })).toHaveAttribute("aria-valuetext", /^apps\//);
+  await page.getByRole("button", { name: /Run the scanners/ }).click();
+  await expect(page.locator("#process")).toContainText("gitleaks");
   await page.locator("#graph").scrollIntoViewIfNeeded();
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
   await check(page, "landing");

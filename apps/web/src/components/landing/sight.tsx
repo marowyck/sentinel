@@ -8,7 +8,7 @@ export function Sight() {
   const area = useRef<HTMLDivElement>(null);
   return (
     <div ref={area} aria-hidden className="absolute inset-0 z-10 hidden overflow-hidden pointer-fine:block">
-      <Crosshair containerRef={area} color="#e4eee2" opacity={0.6} lineStyle="dashed" gap={14} showCoordinates hideCursor={false} />
+      <Crosshair containerRef={area} color="#c9f7bd" opacity={0.6} lineStyle="dashed" gap={14} showCoordinates hideCursor={false} />
     </div>
   );
 }

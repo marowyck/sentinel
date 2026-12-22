@@ -16,10 +16,10 @@ export function Panel({
   flush?: boolean;
 }) {
   return (
-    <section className={cn("min-w-0 border bg-panel", className)}>
+    <section className={cn("min-w-0 rounded-md border bg-panel", className)}>
       {title && (
         <header className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-2">
-          <h2 className="font-medium">{title}</h2>
+          <h2 className="tag text-xs">{title}</h2>
           {aside && <div className="text-xs text-muted">{aside}</div>}
         </header>
       )}
@@ -30,18 +30,21 @@ export function Panel({
 
 export function PageHeader({
   title,
+  literal,
   description,
   children,
 }: {
   title: string;
+  /** Keep the letters as they are, for names of repositories. */
+  literal?: boolean;
   description?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="wide break-words text-xl font-medium">{title}</h1>
-        {description && <div className="mt-1 text-muted">{description}</div>}
+        <h1 className={cn("display break-words text-3xl sm:text-[2.6rem]", literal && "normal-case")}>{title}</h1>
+        {description && <div className="mt-2.5 text-muted">{description}</div>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </div>
@@ -51,8 +54,8 @@ export function PageHeader({
 export function Stat({ label, value, note }: { label: string; value: React.ReactNode; note?: React.ReactNode }) {
   return (
     <div className="min-w-0 bg-panel p-4">
-      <p className="text-xs text-muted">{label}</p>
-      <p className="dot mt-1 text-3xl leading-none">{value}</p>
+      <p className="tag text-muted">{label}</p>
+      <p className="dot mt-2 text-4xl leading-none">{value}</p>
       {note && <p className="mt-2 text-[11px] text-muted">{note}</p>}
     </div>
   );

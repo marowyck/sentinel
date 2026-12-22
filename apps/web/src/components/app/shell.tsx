@@ -22,6 +22,7 @@ import { api, forgetEverything, useUser } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Logo } from "../micro/marks";
 import { Button } from "../ui/button";
+import { Led } from "../ui/device";
 import { Select } from "../ui/field";
 import { Failure, Loading } from "../ui/panel";
 import { useRepository } from "./repository";
@@ -98,7 +99,7 @@ function Brand() {
   return (
     <Link href="/overview" className="flex items-center gap-2.5">
       <Logo className="glow size-7" />
-      <span className="wide text-sm font-medium">Sentinel</span>
+      <span className="tag text-xs">Sentinel</span>
     </Link>
   );
 }
@@ -117,7 +118,7 @@ function Navigation({ pathname, onNavigate }: { pathname: string; onNavigate: ()
     <nav aria-label="Main" className="flex-1 px-3 py-2">
       {repositories && repositories.length > 0 && (
         <div className="mb-4 px-2">
-          <label htmlFor="repository" className="mb-1.5 block text-[11px] text-muted">
+          <label htmlFor="repository" className="tag mb-2 block text-muted">
             Repository
           </label>
           <Select id="repository" value={repository?.id ?? ""} onChange={(e) => choose(e.target.value)} className="narrow">
@@ -129,7 +130,7 @@ function Navigation({ pathname, onNavigate }: { pathname: string; onNavigate: ()
           </Select>
         </div>
       )}
-      <ul>
+      <ul className="space-y-1">
         {LINKS.map(({ href, text, icon: Icon, scoped: needsRepository }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -138,13 +139,15 @@ function Navigation({ pathname, onNavigate }: { pathname: string; onNavigate: ()
                 href={needsRepository && repository ? `${href}?repo=${repository.id}` : href}
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
+                data-on={active || undefined}
                 className={cn(
-                  "flex h-9 items-center gap-3 border-l px-3 text-xs transition-colors",
-                  active ? "border-ink bg-raised text-ink" : "border-transparent text-muted hover:text-ink",
+                  "tag flex h-10 items-center gap-3 rounded-md px-3",
+                  active ? "key" : "border border-transparent text-muted hover:text-ink",
                 )}
               >
                 <Icon className="size-3.5" aria-hidden />
                 {text}
+                {active && <Led on className="ml-auto" />}
               </Link>
             </li>
           );

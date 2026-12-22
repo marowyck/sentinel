@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Toaster
           theme="dark"
           position="bottom-right"
-          toastOptions={{ style: { background: "#272a27", border: "1px solid #5d655d", color: "#e4eee2", borderRadius: 3, fontFamily: "var(--font-martian)" } }}
+          toastOptions={{ style: { background: "#191c19", border: "1px solid #626b62", color: "#e6f0e4", borderRadius: 3, fontFamily: "var(--font-martian)" } }}
         />
       </body>
     </html>

@@ -1,7 +1,9 @@
 import { Evidence } from "@/components/landing/evidence";
 import { Examples } from "@/components/landing/examples";
-import { Closing, Footer, Header } from "@/components/landing/frame";
+import { Elevation } from "@/components/landing/elevation";
+import { Closing, Footer } from "@/components/landing/frame";
 import { GraphSection } from "@/components/landing/graph-section";
+import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
 import { Install } from "@/components/landing/install";
 import { Isolation } from "@/components/landing/isolation";
@@ -10,10 +12,11 @@ import { ScoreSection } from "@/components/landing/score-section";
 
 export default function LandingPage() {
   return (
-    <>
+    <div className="grain">
       <Header />
       <main>
         <Hero />
+        <Elevation />
         <Process />
         <Evidence />
         <Examples />
@@ -24,6 +27,6 @@ export default function LandingPage() {
         <Closing />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

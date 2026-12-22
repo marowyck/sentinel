@@ -1,5 +1,5 @@
 import { Chamber } from "../micro/marks";
-import { Heading, Section } from "./section";
+import { Section } from "./section";
 
 const FACTS = [
   ["Never runs your code", "No installs, no build scripts, no git hooks. Files are read as text and that is all."],
@@ -11,11 +11,11 @@ const FACTS = [
 
 export function Isolation() {
   return (
-    <Section>
+    <Section name="Isolation" note="Every repository is hostile">
       <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
         <Chamber className="mx-auto w-full max-w-lg" title="A file inside four walls whose openings never line up" />
         <div>
-          <Heading>It treats every repository as hostile.</Heading>
+          <h2 className="display text-[2rem] sm:text-5xl">Your code is read. Never run.</h2>
           <dl className="mt-10 divide-y border-y">
             {FACTS.map(([title, text]) => (
               <div key={title} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[13rem_1fr]">

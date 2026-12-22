@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { buildView } from "@/lib/graph";
 import { selfScan } from "@/lib/self-scan";
 import { formatNumber, plural } from "@/lib/utils";
+import { Device } from "../ui/device";
 import { Loading } from "../ui/panel";
 import { Heading, Section } from "./section";
 
@@ -33,11 +34,11 @@ export function GraphSection() {
   const uses = view.edges.filter((e) => e.source === selected);
   const usedBy = view.edges.filter((e) => e.target === selected);
   return (
-    <Section id="graph">
+    <Section id="graph" name="Dependency graph" note="packages/engine">
       <Heading text="The files of the analysis engine and the imports between them. Drag to move around, and select a file to see what depends on it.">
         See what breaks before you touch it.
       </Heading>
-      <div className="mt-14 border">
+      <Device name="Imports" note={plural(view.edges.length, "import")} className="mt-14">
         <div className="h-96 sm:h-[36rem]">
           <GraphCanvas view={view} selected={selected} onSelect={setSelected} embedded />
         </div>
@@ -48,7 +49,7 @@ export function GraphSection() {
               ? "No import cycles in the engine."
               : `${plural(graph.cycles.length, "import cycle")} in the engine, drawn in orange.`}
         </p>
-      </div>
+      </Device>
     </Section>
   );
 }

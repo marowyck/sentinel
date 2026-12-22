@@ -158,7 +158,7 @@ function FilterBar({ read, status, onChange }: { read: (name: string) => string;
         <Select aria-label="Sort by" value={read("sort") || "severity"} onChange={(e) => onChange({ sort: e.target.value })}>
           {Object.entries(SORTS).map(([value, text]) => (
             <option key={value} value={value}>
-              Sort: {text}
+              By {text.toLowerCase()}
             </option>
           ))}
         </Select>

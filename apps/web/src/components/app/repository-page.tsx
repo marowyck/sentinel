@@ -37,7 +37,7 @@ export function RepositoryPage({ id }: { id: string }) {
 
   return (
     <div className="space-y-6">
-      <PageHeader
+      <PageHeader literal
         title={repository.name}
         description={
           repository.url ? (

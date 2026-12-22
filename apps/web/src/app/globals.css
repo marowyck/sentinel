@@ -2,13 +2,15 @@
 
 /* static: charts use these variables directly, so all of them have to be in the output. */
 @theme static {
-  --color-ground: #191a19;
-  --color-panel: #1e201e;
-  --color-raised: #272a27;
-  --color-line: #363b36;
-  --color-edge: #5d655d;
-  --color-muted: #9ba69b;
-  --color-ink: #e4eee2;
+  --color-ground: #070807;
+  --color-panel: #0d0f0d;
+  --color-raised: #191c19;
+  --color-line: #2b302b;
+  --color-edge: #626b62;
+  --color-muted: #a3aea3;
+  --color-ink: #e6f0e4;
+  /* The one solid colour: buttons, lamps and the band behind the instrument. */
+  --color-phosphor: #c9f7bd;
 
   --color-critical: #f03a6a;
   --color-high: #f58f2e;
@@ -91,6 +93,136 @@
   font-stretch: 75%;
 }
 
+/* Large headings. */
+@utility display {
+  font-weight: 500;
+  font-stretch: 80%;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+/* Small technical labels. */
+@utility tag {
+  font-size: 0.6875rem;
+  font-stretch: 82%;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+@utility sheet {
+  margin-inline: auto;
+  max-width: 96rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility signal {
+  background-color: var(--color-phosphor);
+  color: var(--color-ground);
+
+  :focus-visible,
+  &:focus-visible {
+    outline-color: var(--color-ground);
+  }
+}
+
+/* Housing, screen and keys of the instruments. */
+@utility body {
+  border: 1px solid var(--color-edge);
+  background: linear-gradient(180deg, #1f231f, #121412);
+  box-shadow:
+    inset 0 1px 0 rgb(230 240 228 / 0.16),
+    0 24px 60px -20px rgb(0 0 0 / 0.9);
+}
+
+@utility screen {
+  background: var(--color-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    inset 0 2px 14px rgb(0 0 0 / 0.9);
+}
+
+@utility key {
+  border: 1px solid #3b413b;
+  background: linear-gradient(180deg, #2b302b, #1b1e1b);
+  color: var(--color-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(230 240 228 / 0.14),
+    0 2px 0 #040504;
+  transition:
+    transform 0.08s,
+    background-color 0.15s;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-edge);
+  }
+
+  &:active:not(:disabled),
+  &[data-on] {
+    transform: translateY(2px);
+    background: #0b0d0b;
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.9);
+  }
+
+  &[data-on] {
+    border-color: var(--color-edge);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+@utility fader {
+  appearance: none;
+  min-width: 0;
+  height: 1.75rem;
+  background: transparent;
+  cursor: grab;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  &::-webkit-slider-runnable-track {
+    block-size: 4px;
+    border-radius: 2px;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--color-edge);
+  }
+
+  &::-moz-range-track {
+    block-size: 4px;
+    border-radius: 2px;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--color-edge);
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: 14px;
+    block-size: 26px;
+    margin-block-start: -11px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: var(--color-phosphor);
+    box-shadow: 0 0 10px rgb(201 247 189 / 0.35);
+  }
+
+  &::-moz-range-thumb {
+    inline-size: 14px;
+    block-size: 26px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: var(--color-phosphor);
+  }
+}
+
 @utility glow {
   filter: var(--glow);
 }
@@ -118,6 +250,39 @@
     linear-gradient(var(--color-ink) 0 0) 100% 100% / var(--t) 1px,
     linear-gradient(var(--color-ink) 0 0) 100% 100% / 1px var(--t);
   background-repeat: no-repeat;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes develop {
+  from {
+    opacity: 0;
+    filter: brightness(2.5) blur(5px);
+  }
+}
+
+.marquee {
+  width: max-content;
+  animation: marquee 90s linear infinite;
+}
+
+.develop {
+  animation: develop 0.45s ease-out;
+}
+
+/* Fine film grain over the landing page. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 1 0 0 0 0 .9 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @keyframes spin-slow {

@@ -16,7 +16,7 @@ interface GlobeProps {
   className?: string;
 }
 
-const INK = "228, 238, 226";
+const INK = "230, 240, 228";
 const COLORS: Record<Severity, string> = {
   critical: "240, 58, 106",
   high: "245, 143, 46",
@@ -30,6 +30,7 @@ const TURN_PER_MS = 0.00011;
 /** A dependency graph on a wireframe sphere: every point is a file, every arc an import. */
 export function Globe({ nodes, edges, label, className }: GlobeProps) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const yaw = useRef(0.6); // kept when the points change, so the sphere does not jump
 
   useEffect(() => {
     const canvas = ref.current;
@@ -39,7 +40,6 @@ export function Globe({ nodes, edges, label, className }: GlobeProps) {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     let visible = true;
-    let yaw = 0.6;
     let before = 0;
 
     const resize = () => {
@@ -47,12 +47,12 @@ export function Globe({ nodes, edges, label, className }: GlobeProps) {
       canvas.width = canvas.clientWidth * scale;
       canvas.height = canvas.clientHeight * scale;
       context.setTransform(scale, 0, 0, scale, 0, 0);
-      draw(context, canvas.clientWidth, canvas.clientHeight, scene, yaw);
+      draw(context, canvas.clientWidth, canvas.clientHeight, scene, yaw.current);
     };
     const tick = (time: number) => {
-      yaw += before ? Math.min(time - before, 50) * TURN_PER_MS : 0;
+      yaw.current += before ? Math.min(time - before, 50) * TURN_PER_MS : 0;
       before = time;
-      draw(context, canvas.clientWidth, canvas.clientHeight, scene, yaw);
+      draw(context, canvas.clientWidth, canvas.clientHeight, scene, yaw.current);
       frame = visible ? requestAnimationFrame(tick) : 0;
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -101,6 +101,7 @@ function prepare(nodes: GlobeNode[], edges: [number, number][]): Scene {
 
 function draw(context: CanvasRenderingContext2D, width: number, height: number, scene: Scene, yaw: number) {
   const radius = Math.min(width, height) * 0.4;
+  const small = radius < 180;
   const place = (point: Point3) => {
     const [x, y, z] = rotate(point, yaw, PITCH);
     return [width / 2 + x * radius, height / 2 - y * radius, z] as const;
@@ -127,15 +128,16 @@ function draw(context: CanvasRenderingContext2D, width: number, height: number, 
   context.stroke();
   context.shadowBlur = 0;
   context.lineWidth = 1;
-  for (const curve of scene.arcs) line(curve, INK, 0.6, 0.08);
+  for (const curve of scene.arcs) line(curve, INK, small ? 0.36 : 0.6, 0.06);
   for (const { at, color, marked } of scene.points) {
     const [x, y, z] = place(at);
     context.fillStyle = `rgba(${color}, ${z > 0 ? 1 : 0.25})`;
-    const size = marked ? 3.6 : 2;
+    const size = (marked ? 3.6 : 2) * (small ? 0.75 : 1);
     context.fillRect(x - size, y - size, size * 2, size * 2);
     if (marked && z > 0) {
       context.strokeStyle = `rgba(${color}, 0.75)`;
-      context.strokeRect(x - 7.5, y - 7.5, 15, 15);
+      const box = size * 2;
+      context.strokeRect(x - box, y - box, box * 2, box * 2);
     }
   }
 }

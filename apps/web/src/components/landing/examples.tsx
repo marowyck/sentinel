@@ -14,12 +14,12 @@ export function Examples() {
   const [active, setActive] = useState(0);
   const finding = examples[active];
   return (
-    <Section id="rules">
+    <Section id="rules" name="Findings" note="Real, from its own code">
       <Heading text="We point Sentinel at itself too. These are real findings from that run, with nothing cleaned up for the picture.">
         It does not spare its own code.
       </Heading>
       {finding && (
-        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] border lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] rounded-md border lg:grid-cols-[22rem_minmax(0,1fr)]">
           <ul className="divide-y border-b lg:border-b-0 lg:border-r">
             {examples.map((item, i) => (
               <li key={item.rule_id}>
@@ -47,7 +47,7 @@ export function Examples() {
                   {finding.path}:{finding.start_line}
                 </span>
               </div>
-              <p className="mt-3">{finding.message}</p>
+              <p className="mt-3">{finding.message.replaceAll("`", "")}</p>
               <p className="mt-2 text-muted">{finding.recommendation}</p>
             </div>
             <Code start={finding.start_line} lines={finding.lines} from={finding.start_line} to={finding.end_line} label={`Source of ${finding.path}`} />
@@ -55,13 +55,13 @@ export function Examples() {
         </div>
       )}
       <div className="mt-16">
-        <p className="wide text-lg font-medium">{rules.length} rules, all documented</p>
+        <p className="display text-3xl">{rules.length} rules, all documented</p>
         <div className="mt-6 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((category) => {
             const members = rules.filter((r) => r.category === category);
             return members.length === 0 ? null : (
               <div key={category}>
-                <h3 className="border-b border-edge pb-2 text-xs">{label(category)}</h3>
+                <h3 className="tag border-b border-edge pb-2">{label(category)}</h3>
                 <ul className="narrow mt-3 space-y-1.5 text-xs text-muted">
                   {members.map((rule) => (
                     <li key={rule.id} className="flex items-baseline gap-2">

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { PartialNotice } from "@/components/app/analysis-status";
@@ -8,6 +8,7 @@ import { StatusDialog } from "@/components/app/status-dialog";
 import { SeverityBars } from "@/components/charts/bars";
 import { ScoreDial, ScoreTable } from "@/components/charts/score";
 import { Trend } from "@/components/charts/trend";
+import { ScoreSection } from "@/components/landing/score-section";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { OriginMark } from "@/components/ui/marks";
 import type { Analysis, Finding } from "@/lib/types";
@@ -111,4 +112,19 @@ describe("charts", () => {
 it("marks AI text as AI", () => {
   render(<OriginMark origin="ai" />);
   expect(screen.getByText("AI suggestion")).toHaveAttribute("title", "Written by a language model");
+});
+
+it("recalculates the score desk, limits it and resets it", async () => {
+  render(<ScoreSection />);
+  const result = screen.getByRole("status");
+  const before = result.textContent;
+  fireEvent.change(screen.getByRole("slider", { name: /^Security/ }), { target: { value: "0" } });
+  expect(result.textContent).not.toBe(before);
+  await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+  expect(result.textContent).toBe(before);
+  await userEvent.click(screen.getByRole("button", { name: "Critical open" }));
+  expect(result).toHaveTextContent("59");
+  expect(screen.getByRole("slider", { name: /^Testing/ })).toBeDisabled();
+  await userEvent.click(screen.getByRole("button", { name: "Measure testing" }));
+  expect(screen.getByRole("slider", { name: /^Testing/ })).toBeEnabled();
 });

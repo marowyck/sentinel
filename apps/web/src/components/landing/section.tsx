@@ -1,18 +1,33 @@
 import { cn } from "@/lib/utils";
 
-export function Section({ id, className, children }: { id?: string; className?: string; children: React.ReactNode }) {
+interface SectionProps {
+  id?: string;
+  /** Short name in the strip above the section. */
+  name: string;
+  note?: React.ReactNode;
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function Section({ id, name, note, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-16 border-t", className)}>
-      <div className="mx-auto max-w-[88rem] px-5 py-20 sm:px-10 lg:py-28">{children}</div>
+    <section id={id} className="scroll-mt-16 border-t">
+      <div className="sheet">
+        <div className="tag flex justify-between gap-6 border-b py-4">
+          <span>{name}</span>
+          {note && <span className="text-right text-muted">{note}</span>}
+        </div>
+        <div className={cn("py-16 lg:py-24", className)}>{children}</div>
+      </div>
     </section>
   );
 }
 
-export function Heading({ children, text }: { children: React.ReactNode; text?: React.ReactNode }) {
+export function Heading({ children, text, className }: { children: React.ReactNode; text?: React.ReactNode; className?: string }) {
   return (
-    <div className="max-w-3xl">
-      <h2 className="wide text-2xl font-medium leading-tight sm:text-4xl">{children}</h2>
-      {text && <p className="mt-5 max-w-2xl text-sm text-muted">{text}</p>}
+    <div className={cn("grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.5fr_1fr]", className)}>
+      <h2 className="display text-[2rem] sm:text-5xl xl:text-6xl">{children}</h2>
+      {text && <p className="max-w-lg text-muted">{text}</p>}
     </div>
   );
 }

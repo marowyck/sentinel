@@ -3,11 +3,11 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const styles = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border font-medium transition-colors disabled:opacity-45 [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border font-medium uppercase tracking-[0.02em] [font-stretch:80%] transition-colors disabled:opacity-45 [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "border-ink bg-ink text-ground hover:bg-white",
+        primary: "border-phosphor bg-phosphor text-ground hover:border-white hover:bg-white",
         outline: "border-edge bg-transparent text-ink hover:border-ink hover:bg-raised",
         quiet: "border-transparent bg-transparent text-muted hover:bg-raised hover:text-ink",
         danger: "border-critical bg-transparent text-ink hover:bg-critical/20",

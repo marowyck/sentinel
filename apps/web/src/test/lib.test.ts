@@ -6,6 +6,8 @@ import { niceCeiling } from "@/components/charts/trend";
 import { api, query, rememberUser } from "@/lib/api";
 import { arc, rotate, spread } from "@/lib/geometry";
 import { buildView, type GraphFilter } from "@/lib/graph";
+import { total } from "@/lib/score";
+import { selfScan } from "@/lib/self-scan";
 import type { Analysis, FileMetrics, Graph, GraphNode, User } from "@/lib/types";
 import { duration, formatNumber, plural } from "@/lib/utils";
 
@@ -136,4 +138,20 @@ it("keeps globe geometry on the sphere", () => {
   const curve = arc(points[0], points[9]);
   expect(Math.hypot(...curve[0])).toBeCloseTo(1);
   expect(Math.hypot(...curve[7])).toBeGreaterThan(1.1);
+});
+
+describe("score desk", () => {
+  const parts = selfScan.score.components;
+
+  it("gives the same result as the engine for the same parts", () => {
+    expect(total(parts, "none")).toEqual({ value: selfScan.score.value, grade: selfScan.score.grade });
+  });
+
+  it("leaves out what was not measured and applies the limits", () => {
+    const all = parts.map((part) => ({ ...part, score: 100 as number | null }));
+    expect(total(all, "high")).toEqual({ value: 79, grade: "C" });
+    expect(total(all, "critical")).toEqual({ value: 59, grade: "F" });
+    expect(total([{ ...all[0], score: 50 }, { ...all[1], score: null }], "none")?.value).toBe(50);
+    expect(total([{ ...all[0], score: null }], "none")).toBeNull();
+  });
 });

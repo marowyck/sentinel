@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, forgetEverything, rememberUser, useApi } from "@/lib/api";
 import type { User } from "@/lib/types";
-import { Funnel, Logo } from "../micro/marks";
+import { Logo } from "../micro/marks";
+import { Particles } from "../micro/particles";
 import { Button } from "../ui/button";
 import { Field, FormError, Input } from "../ui/field";
 import { useAction } from "../ui/use-action";
@@ -41,10 +42,10 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <Link href="/" className="flex items-center gap-2.5 self-start">
           <Logo className="glow size-7" />
-          <span className="wide text-sm font-medium">Sentinel</span>
+          <span className="tag text-xs">Sentinel</span>
         </Link>
         <div className="my-auto w-full max-w-sm self-center py-12">
-          <h1 className="wide text-2xl font-medium">{registering ? "Create your account" : "Sign in"}</h1>
+          <h1 className="display text-4xl">{registering ? "Create your account" : "Sign in"}</h1>
           <form
             className="mt-8 space-y-5"
             onSubmit={(event) => {
@@ -92,8 +93,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           </p>
         </div>
       </div>
-      <div className="hidden place-items-center border-l lg:grid">
-        <Funnel className="w-3/5" />
+      <div className="grain hidden place-items-center border-l lg:grid">
+        <Particles className="h-[26rem] w-4/5" />
       </div>
     </main>
   );

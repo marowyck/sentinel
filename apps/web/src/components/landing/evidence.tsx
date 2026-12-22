@@ -1,68 +1,107 @@
-"use client";
-
-import { useState } from "react";
-import type { Origin } from "@/lib/types";
+import { selfScan } from "@/lib/self-scan";
 import { cn } from "@/lib/utils";
-import { Discs } from "../micro/marks";
-import { OriginMark } from "../ui/marks";
 import { Heading, Section } from "./section";
 
-const KINDS: { origin: Origin; title: string; text: string; example: string; effect: string }[] = [
+const { origin, thresholds } = selfScan;
+
+const KINDS = [
   {
-    origin: "deterministic",
     title: "Measured",
+    label: "Deterministic",
     text: "Counted or matched exactly. Run it twice and you get the same answer.",
-    example: "This function has 23 independent paths. The limit is 10.",
-    effect: "Counts in full towards the score",
+    example: `This function has 23 independent paths. The limit is ${thresholds.cyclomatic}.`,
+    effect: "Counts in full",
+    figure: <Paths />,
   },
   {
-    origin: "heuristic",
     title: "Inferred",
+    label: "Heuristic",
     text: "Read from the shape of the code. Usually right, sometimes not, so it carries a confidence.",
-    example: "Nothing imports this function. It may be dead code.",
+    example: "Nothing uses this function. It may be dead code.",
     effect: "Counts for half, times its confidence",
+    figure: <Confidence />,
   },
   {
-    origin: "ai",
     title: "Suggested",
+    label: "AI",
     text: "Written by a language model, only when you ask and only after you see what will be sent.",
     example: "Splitting this service by responsibility could make it easier to test.",
     effect: "Never counts",
+    figure: <Haze />,
   },
 ];
 
 export function Evidence() {
-  const [active, setActive] = useState(0);
   return (
-    <Section id="evidence">
-      <Heading text="Most tools mix facts with guesses. Here every finding is labelled, from the list to the exported report.">
-        A guess is never dressed up as a fact.
-      </Heading>
-      <div className="mt-14 grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
-        <ul className="space-y-3">
-          {KINDS.map((kind, i) => (
-            <li key={kind.origin}>
-              <button
-                type="button"
-                aria-pressed={active === i}
-                onClick={() => setActive(i)}
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-                className={cn("block w-full border p-5 text-left transition-colors sm:p-6", active === i ? "border-ink bg-panel" : "border-line")}
-              >
-                <span className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="wide text-lg font-medium">{kind.title}</span>
-                  <OriginMark origin={kind.origin} />
-                </span>
-                <span className="mt-3 block text-muted">{kind.text}</span>
-                <span className="mt-4 block border-l border-edge pl-4">{kind.example}</span>
-                <span className="narrow mt-4 block text-xs text-muted">{kind.effect}</span>
-              </button>
+    <Section id="evidence" name="Three kinds of evidence" note={`${origin.deterministic} measured and ${origin.heuristic} inferred in Sentinel`}>
+      <Heading text="Most tools mix facts with guesses. Here every finding is labelled, from the list to the exported report.">A guess is never dressed up as a fact.</Heading>
+      <ul className="mt-14 grid gap-5 lg:grid-cols-3">
+        {KINDS.map((kind, i) => {
+          const solid = i === 1;
+          return (
+            <li key={kind.title} className={cn("flex flex-col rounded-md border p-5 sm:p-6", solid ? "signal border-phosphor" : "bg-panel")}>
+              <div className={cn("h-56 overflow-hidden", !solid && "border")}>{kind.figure}</div>
+              <h3 className={cn("display mt-6 border-t pt-6 text-3xl", solid && "border-ground/40")}>{kind.title}</h3>
+              <p className={cn("tag mt-2", !solid && "text-muted")}>{kind.label}</p>
+              <p className="mt-5">{kind.text}</p>
+              <p className={cn("mb-8 mt-5 border-l pl-4", solid ? "border-ground" : "border-edge text-muted")}>{kind.example}</p>
+              <p className="tag mt-auto">{kind.effect}</p>
             </li>
-          ))}
-        </ul>
-        <Discs active={active} className="mx-auto w-full max-w-md" title="Three discs, one for each kind of evidence" />
-      </div>
+          );
+        })}
+      </ul>
     </Section>
+  );
+}
+
+/** Branches of a function on a grid, all of them countable. */
+function Paths() {
+  const ends = Array.from({ length: 12 }, (_, i) => 14 + i * 16);
+  return (
+    <svg aria-hidden viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" className="size-full">
+      <path d={`${Array.from({ length: 21 }, (_, i) => `M${i * 16} 0V200`).join("")}${Array.from({ length: 13 }, (_, i) => `M0 ${i * 16 + 4}H320`).join("")}`} className="text-line" />
+      {ends.map((y) => (
+        <g key={y}>
+          <path d={`M32 100H72L${120 + Math.abs(100 - y) * 0.5} ${y}H288`} />
+          <rect x="286" y={y - 2.5} width="5" height="5" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+      <rect x="26" y="94" width="12" height="12" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/** The multiplier of a heuristic finding, set large. */
+function Confidence() {
+  return (
+    <div aria-hidden className="flex h-full items-center justify-between gap-6">
+      <span className="display -ml-1 text-[8.5rem] leading-none">.5</span>
+      <span className="tag text-right leading-loose">
+        points
+        <br />× {selfScan.score_method.heuristic_factor}
+        <br />× confidence
+      </span>
+    </div>
+  );
+}
+
+/** A fixed sequence, so the server and the browser draw the same dots. */
+function haze(count: number): string {
+  let seed = 7;
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: count }, () => {
+    const angle = next() * Math.PI * 2;
+    const radius = (next() + next() + next()) / 3;
+    return `M${(160 + Math.cos(angle) * radius * 190).toFixed(1)} ${(100 + Math.sin(angle) * radius * 115).toFixed(1)}h1.2`;
+  }).join("");
+}
+const HAZE = haze(1500);
+
+/** Dots that thin out: something is there, but no edge can be drawn. */
+function Haze() {
+  return (
+    <svg aria-hidden viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" strokeWidth={1.3} className="size-full">
+      <path d={HAZE} />
+    </svg>
   );
 }
