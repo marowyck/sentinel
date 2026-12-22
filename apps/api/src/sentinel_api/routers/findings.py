@@ -4,6 +4,7 @@ import uuid
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field
 from sqlalchemy import Select, case, func, or_, select
 from sqlalchemy.orm import joinedload
 
@@ -25,77 +26,79 @@ _GROUPS = {"rule": Finding.rule_id, "file": Finding.path, "category": Finding.ca
            "severity": Finding.severity}  # fmt: skip
 _CONTEXT_LINES = 8
 _MAX_LINES = 120
-Many = Annotated[list[str] | None, Query(max_length=20)]
+_MAX_GROUPS = 200
 
 
-def _filtered(
-    query: Select, user_id: uuid.UUID, repository_id: uuid.UUID | None, severity: list | None,
-    status: list | None, category: Many, origin: Many, rule: str | None, path: str | None,
-    q: str | None,
-) -> Select:  # fmt: skip
+class Filters(BaseModel):
+    repository_id: uuid.UUID | None = None
+    severity: list[SeverityName] = []
+    status: list[Status] = []
+    category: list[str] = Field([], max_length=20)
+    origin: list[str] = Field([], max_length=20)
+    rule: str | None = None
+    path: str | None = None
+    q: str | None = Field(None, max_length=200)
+
+
+class Listing(Filters):
+    sort: Literal["severity", "path", "rule", "created"] = "severity"
+    group: Literal["rule", "file", "category", "severity"] | None = None
+    page: int = Field(1, ge=1, le=10_000)
+    size: int = Field(50, ge=1, le=100)
+
+
+def _filtered(query: Select, user_id: uuid.UUID, filters: Filters) -> Select:
     query = query.join(Repository, Finding.repository_id == Repository.id)
     query = query.where(Repository.owner_id == user_id)
-    if repository_id:
-        query = query.where(Finding.repository_id == repository_id)
-    if rule:
-        query = query.where(Finding.rule_id == rule)
-    if path:
-        query = query.where(Finding.path == path)
-    pairs = ((Finding.severity, severity), (Finding.status, status),
-             (Finding.category, category), (Finding.origin, origin))  # fmt: skip
-    for column, values in pairs:
-        if values:
-            query = query.where(column.in_(values))
-    if q:
+    for name in ("repository_id", "rule", "path"):
+        if value := getattr(filters, name):
+            query = query.where(getattr(Finding, "rule_id" if name == "rule" else name) == value)
+    for name in ("severity", "status", "category", "origin"):
+        if values := getattr(filters, name):
+            query = query.where(getattr(Finding, name).in_(values))
+    if filters.q:
         columns = (Finding.title, Finding.message, Finding.path, Finding.rule_id, Finding.symbol)
-        query = query.where(or_(*(c.icontains(q, autoescape=True) for c in columns)))
+        matches = (c.icontains(filters.q, autoescape=True) for c in columns)
+        query = query.where(or_(*matches))
     return query
 
 
 @router.get("")
 def list_findings(
-    user: CurrentUser,
-    db: Db,
-    repository_id: uuid.UUID | None = None,
-    severity: Annotated[list[SeverityName] | None, Query()] = None,
-    status: Annotated[list[Status] | None, Query()] = None,
-    category: Many = None,
-    origin: Many = None,
-    rule: str | None = None,
-    path: str | None = None,
-    q: Annotated[str | None, Query(max_length=200)] = None,
-    sort: Literal["severity", "path", "rule", "created"] = "severity",
-    group: Literal["rule", "file", "category", "severity"] | None = None,
-    page: Annotated[int, Query(ge=1, le=10_000)] = 1,
-    size: Annotated[int, Query(ge=1, le=100)] = 50,
+    user: CurrentUser, db: Db, options: Annotated[Listing, Query()]
 ) -> dict[str, Any]:
-    filters = (user.id, repository_id, severity, status, category, origin, rule, path, q)
-    counts = _filtered(select(Finding.severity, func.count()), *filters).group_by(Finding.severity)
+    severities = select(Finding.severity, func.count())
+    counts = _filtered(severities, user.id, options).group_by(Finding.severity)
     by_severity: dict[str, int] = dict(db.execute(counts).tuples().all())
-    groups = []
-    if group:
-        column = _GROUPS[group]
-        grouped = _filtered(
-            select(column, func.max(Finding.title), func.count(), func.min(_RANK)), *filters
-        )
-        rows = db.execute(
-            grouped.group_by(column).order_by(func.min(_RANK), func.count().desc()).limit(200)
-        )
-        groups = [
-            {"key": key, "label": title if group == "rule" else key, "count": count,
-             "worst": SEVERITIES[rank]}
-            for key, title, count, rank in rows
-        ]  # fmt: skip
-    query = _filtered(select(Finding), *filters).options(joinedload(Finding.repository))
-    query = query.order_by(*_SORTS[sort], Finding.id).offset((page - 1) * size).limit(size)
+    query = _filtered(select(Finding), user.id, options).options(joinedload(Finding.repository))
+    query = query.order_by(*_SORTS[options.sort], Finding.id)
+    query = query.offset((options.page - 1) * options.size).limit(options.size)
     return {
         "items": [finding_out(finding) for finding in db.scalars(query)],
         "total": sum(by_severity.values()),
         "severity": by_severity,
-        "groups": groups,
-        "page": page,
-        "size": size,
+        "groups": _groups(db, user.id, options),
+        "page": options.page,
+        "size": options.size,
     }
+
+
+def _groups(db: Db, user_id: uuid.UUID, options: Listing) -> list[dict[str, Any]]:
+    if options.group is None:
+        return []
+    column = _GROUPS[options.group]
+    query = select(column, func.max(Finding.title), func.count(), func.min(_RANK))
+    query = _filtered(query, user_id, options).group_by(column)
+    rows = db.execute(query.order_by(func.min(_RANK), func.count().desc()).limit(_MAX_GROUPS))
+    return [
+        {
+            "key": key,
+            "label": title if options.group == "rule" else key,
+            "count": count,
+            "worst": SEVERITIES[rank],
+        }
+        for key, title, count, rank in rows
+    ]
 
 
 @router.get("/{finding_id}")

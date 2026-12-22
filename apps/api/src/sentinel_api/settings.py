@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     public_url: str = "http://localhost:3000"
     data_dir: Path = Path("/data")
     allow_registration: bool = True
-    trust_proxy: bool = True
+    proxies_in_front: int = 0  # reverse proxies between visitors and the web container
     session_days: int = 14
 
     max_upload_bytes: int = 100 * 1024 * 1024

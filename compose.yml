@@ -15,6 +15,7 @@ x-backend: &backend
     SENTINEL_SECRET_KEY: ${SENTINEL_SECRET_KEY:?set it in .env}
     SENTINEL_PUBLIC_URL: ${SENTINEL_PUBLIC_URL:-http://localhost:3000}
     SENTINEL_ALLOW_REGISTRATION: ${SENTINEL_ALLOW_REGISTRATION:-true}
+    SENTINEL_PROXIES_IN_FRONT: ${SENTINEL_PROXIES_IN_FRONT:-0}
     SENTINEL_GITHUB_CLIENT_ID: ${SENTINEL_GITHUB_CLIENT_ID:-}
     SENTINEL_GITHUB_CLIENT_SECRET: ${SENTINEL_GITHUB_CLIENT_SECRET:-}
     SENTINEL_AI_COMPATIBLE_BASE_URL: ${SENTINEL_AI_COMPATIBLE_BASE_URL:-}
@@ -81,8 +82,6 @@ services:
     <<: *hardening
     image: sentinel-web
     build: { context: apps/web }
-    environment:
-      SENTINEL_API_URL: http://api:8000
     tmpfs: ["/tmp", "/app/.next/cache"]
     ports: ["127.0.0.1:${SENTINEL_PORT:-3000}:3000"]
     depends_on:

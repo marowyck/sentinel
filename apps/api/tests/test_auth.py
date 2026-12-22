@@ -1,8 +1,11 @@
 import pytest
 from conftest import upload, zip_fixture
+from starlette.requests import Request
 
 from sentinel_api import crypto
+from sentinel_api.deps import client_address
 from sentinel_api.models import LoginSession, User
+from sentinel_api.settings import get_settings
 
 LOGIN = {"email": "ana@example.com", "password": "correct horse battery"}
 
@@ -189,3 +192,21 @@ def test_private_access_is_a_separate_grant_and_is_encrypted(client, github, db)
 def test_github_is_hidden_when_not_configured(anonymous):
     assert anonymous.get("/api/v1/auth/config").json()["github"] is False
     assert anonymous.get("/api/v1/auth/github/start").status_code == 404
+
+
+def test_invented_addresses_do_not_escape_the_limits():
+    def seen(forwarded: str | None) -> str:
+        headers = [(b"x-forwarded-for", forwarded.encode())] if forwarded else []
+        return client_address(
+            Request({"type": "http", "headers": headers, "client": ("10.0.0.1", 1)})
+        )
+
+    assert seen("6.6.6.6, 7.7.7.7, 203.0.113.9") == "203.0.113.9"
+    assert seen(None) == "10.0.0.1"
+
+
+def test_address_behind_a_reverse_proxy(monkeypatch):
+    monkeypatch.setattr(get_settings(), "proxies_in_front", 1)
+    headers = [(b"x-forwarded-for", b"6.6.6.6, 203.0.113.9, 10.0.0.2")]
+    request = Request({"type": "http", "headers": headers, "client": ("10.0.0.1", 1)})
+    assert client_address(request) == "203.0.113.9"

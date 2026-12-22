@@ -99,10 +99,14 @@ def get_redis() -> redis.Redis:
 
 
 def client_address(request: Request) -> str:
-    """The last forwarded entry is the one our own proxy added."""
-    forwarded = request.headers.get("x-forwarded-for", "")
-    if get_settings().trust_proxy and forwarded:
-        return forwarded.split(",")[-1].strip()
+    """Entries on the left can be invented by the visitor, so count from the right.
+
+    The web container adds the last one, and each reverse proxy in front adds one more.
+    """
+    forwarded = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",")]
+    position = get_settings().proxies_in_front + 1
+    if forwarded[0] and len(forwarded) >= position:
+        return forwarded[-position]
     return request.client.host if request.client else "unknown"
 
 
