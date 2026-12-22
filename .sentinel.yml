@@ -1,0 +1,22 @@
+# Sentinel analyses itself with these settings.
+exclude:
+  - fixtures/**
+  - apps/web/src/components/reactbits/**
+  - apps/web/src/data/**
+  - apps/api/migrations/versions/**
+
+architecture:
+  - id: engine-is-standalone
+    name: The engine does not know the API
+    source: packages/engine/**
+    target: apps/**
+    condition: must_not_import
+    severity: high
+    description: The engine has to work on its own, from the CLI and in CI.
+  - id: ui-kit-is-generic
+    name: UI primitives do not import pages
+    source: apps/web/src/components/ui/**
+    target: apps/web/src/components/app/**
+    condition: must_not_import
+    severity: medium
+    description: Primitives are shared by every page.
