@@ -60,7 +60,7 @@ someone opens the repository. It can then be started again.
 
 ```mermaid
 flowchart LR
-  inventory --> parse --> metrics --> resolve[resolve imports] --> graph --> duplication --> rules --> security --> score
+  inventory --> parse --> metrics --> resolve[resolve imports] --> imports[import graph] --> duplication --> rules --> security --> score
 ```
 
 Each language has an adapter that turns its Tree-sitter syntax tree into one common model:

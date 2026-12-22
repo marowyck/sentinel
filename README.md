@@ -91,10 +91,10 @@ Every result has an origin, and the origin decides how much it counts.
 flowchart LR
   source[GitHub, ZIP<br/>or folder] --> parse[Syntax trees]
   parse --> metrics[Metrics]
-  parse --> graph[Import graph]
+  parse --> imports[Import graph]
   source --> scanners[Gitleaks<br/>OSV-Scanner<br/>Semgrep]
   metrics --> rules[Rules]
-  graph --> rules
+  imports --> rules
   rules --> findings[Findings]
   scanners --> findings
   findings --> score[Score and report]
